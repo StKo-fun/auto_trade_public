@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_iso": "2026-12-11T14:26:16+09:00",
-    "generated_at_jst": "2026-12-11 14:26:16 JST",
+    "generated_at_iso": "2026-12-11T14:48:04+09:00",
+    "generated_at_jst": "2026-12-11 14:48:04 JST",
     "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
     "discord_retired": true,
     "auto_trade_commit": "d856f3d feat(iter8): complete LGBM HPO Block 3 (L1) & Block 4 (L2 5-seed PF 1.05)"
@@ -11,10 +11,10 @@
     "detail": "2回で目標達成により終了しました。",
     "updated_at": "2026-12-11 12:41:10 JST",
     "agy_usage": {
-      "summary": "Gemini | 5時間枠: 残94% (リセット 12/11 17:32) / 週次枠: 残78% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
+      "summary": "Gemini | 5時間枠: 残94% (リセット 12/11 17:32) / 週次枠: 残77% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
       "five_hour_pct": 94.0,
       "five_hour_reset": "12/11 17:32",
-      "weekly_pct": 78.0,
+      "weekly_pct": 77.0,
       "weekly_reset": "12/13 20:23"
     }
   },
@@ -11129,6 +11129,37 @@
     }
   ],
   "news_feed": [
+    {
+      "logged_at": "2026-12-11T14:48:04",
+      "published": "Fri, 11 Dec 2026 05:30:43 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "為替",
+      "title": "NZドル17年ぶり安値、米利上げペースがNZ上回るとの見方＝オセアニア為替概況 - みんかぶ FX/為替",
+      "actor": "FED",
+      "stance": "hawkish",
+      "surprise_level": 2,
+      "nikkei_bias": "bearish",
+      "fx_bias": "yen_weak",
+      "impact_score": -2,
+      "positive_sectors": [
+        "輸出",
+        "銀行"
+      ],
+      "negative_sectors": [
+        "グロース",
+        "半導体"
+      ],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上"
+      ],
+      "mentioned_companies": [],
+      "summary": "NZドル17年ぶり安値、米利上げペース上回る見通し",
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE50Y2R4eFNGNXR2UHRUVGdoTEpBcmI5MXV1X1UtZjNXdGJIZUVoNF9HSjR0ampXY2JRY0t3SWJHLUR5SjlTdVVaSA?oc=5"
+    },
     {
       "logged_at": "2026-12-11T14:26:16",
       "published": "Fri, 11 Dec 2026 03:40:09 GMT",

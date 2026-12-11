@@ -1,20 +1,20 @@
 {
   "meta": {
-    "generated_at_iso": "2026-12-11T12:18:26+09:00",
-    "generated_at_jst": "2026-12-11 12:18:26 JST",
+    "generated_at_iso": "2026-12-11T12:19:12+09:00",
+    "generated_at_jst": "2026-12-11 12:19:12 JST",
     "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
     "discord_retired": true,
     "auto_trade_commit": "ee76f8d Iter 7: Adopt L1 HPO Block1+2 (d5/l19/a2/l3/s0.7, PF 1.66, Sharpe 4.40, 300k 305.5k)"
   },
   "system_status": {
-    "event": "Antigravity 自動再開ループ開始（残量%制御）",
-    "detail": "対象: `Gemini` / 5h停止ライン: `20.0%` / 週次停止ライン: `20.0%`\n\n**現在の残りリソース:**\n```\nGemini Models\tWeekly Limit Remaining\t80%\t2026-12-13T11:23:55Z\nGemini Models\tFive Hour Limit Remaining\t87%\t2026-12-11T03:32:10Z\nClaude and GPT models\tWeekly Limit Remaining\t50%\t2026-12-13T11:45:43Z\nClaude and GPT models\tFive Hour Limit Remaining\t100%\n```",
-    "updated_at": "2026-12-11 11:49:34 JST",
+    "event": "ループ実行完了 (1/30) - 29.3分",
+    "detail": "**最新コミット:** `ee76f8d Iter 7: Adopt L1 HPO Block1+2 (d5/l19/a2/l3/s0.7, PF 1.66, Sharpe 4.40, 300k 305.5k)`\n**ログ:** `agy_iter_20261211_114948.log`\n\n**出力末尾:**\n```\n Layer 1 + Layer 2 正常ロード）。\n- **サイト更新確認**: [notify_discord.py](file:///C:/auto_trade/utils/notify_discord.py) の `send_iteration_report()` 実行成功 → `auto_trade_public` にコミット・Push済み（`84e7d82 chore(data): Iteration 7 (ADOPTED)`）。`site_data.json` に Layer 1 Iter 7、HPO Block 1（16点）・Block 2（27点・`is_selected=True`）、`agy usage` 残量、Iteration 1〜7 履歴が反映され、ローカルパス・機密情報混入がないことを確認済みです。\n\n※ 次回 Iteration 8 以降で **Block 3（Layer 1 学習率×本数・Huber `alpha`・カタリスト重み・`top_quantile`）** および **Block 4（Layer 2 場中5分足 LightGBM グリッド）** が残っているため、今回は `[ALL_DONE]` は出力せず終了します。\n\nroot agent idle; waiting for 1 background task(s) to finish\n```\n**残りリソース:**\n```\nGemini Models\tWeekly Limit Remaining\t79%\t2026-12-13T11:23:55Z\nGemini Models\tFive Hour Limit Remaining\t85%\t2026-12-11T03:32:10Z\nClaude and GPT models\tWeekly Limit Remaining\t50%\t2026-12-13T11:45:43Z\nClaude and GPT models\tFive Hour Limit Remaining\t100%\n```",
+    "updated_at": "2026-12-11 12:19:12 JST",
     "agy_usage": {
-      "summary": "Gemini | 5時間枠: 残85% (リセット 12/11 12:32) / 週次枠: 残80% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
+      "summary": "Gemini | 5時間枠: 残85% (リセット 12/11 12:32) / 週次枠: 残79% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
       "five_hour_pct": 85.0,
       "five_hour_reset": "12/11 12:32",
-      "weekly_pct": 80.0,
+      "weekly_pct": 79.0,
       "weekly_reset": "12/13 20:23"
     }
   },

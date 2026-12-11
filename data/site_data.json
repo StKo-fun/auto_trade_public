@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_iso": "2026-12-11T13:57:58+09:00",
-    "generated_at_jst": "2026-12-11 13:57:58 JST",
+    "generated_at_iso": "2026-12-11T14:00:15+09:00",
+    "generated_at_jst": "2026-12-11 14:00:15 JST",
     "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
     "discord_retired": true,
     "auto_trade_commit": "d856f3d feat(iter8): complete LGBM HPO Block 3 (L1) & Block 4 (L2 5-seed PF 1.05)"
@@ -11,10 +11,10 @@
     "detail": "2回で目標達成により終了しました。",
     "updated_at": "2026-12-11 12:41:10 JST",
     "agy_usage": {
-      "summary": "Gemini | 5時間枠: 残97% (リセット 12/11 17:32) / 週次枠: 残79% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
-      "five_hour_pct": 97.0,
+      "summary": "Gemini | 5時間枠: 残96% (リセット 12/11 17:32) / 週次枠: 残78% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
+      "five_hour_pct": 96.0,
       "five_hour_reset": "12/11 17:32",
-      "weekly_pct": 79.0,
+      "weekly_pct": 78.0,
       "weekly_reset": "12/13 20:23"
     }
   },
@@ -10161,6 +10161,74 @@
     }
   ],
   "tdnet_feed": [
+    {
+      "logged_at": "2026-12-11T14:00:15",
+      "pub_time": "14:00",
+      "code": "211A",
+      "company": "カドス",
+      "title": "2027年７月期　第１四半期決算短信〔日本基準〕（非連結）",
+      "category": "earnings",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "四半期純利益減、配当変化なし",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261209593664.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-11T14:00:13",
+      "pub_time": "14:00",
+      "code": "2991",
+      "company": "ランドネット",
+      "title": "2027年７月期　第１四半期決算短信〔日本基準〕(連結)",
+      "category": "earnings",
+      "sentiment": "negative",
+      "impact_score": -3,
+      "summary": "四半期純利益大幅減",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261211595314.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-11T14:00:12",
+      "pub_time": "14:00",
+      "code": "4189",
+      "company": "ＫＨネオケム",
+      "title": "自己株式の消却完了に関するお知らせ",
+      "category": "dividend",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "自己株式消却完了",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261211595169.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-11T14:00:11",
+      "pub_time": "14:00",
+      "code": "6336",
+      "company": "石井表記",
+      "title": "2027年１月期 第３四半期決算短信〔日本基準〕（連結）",
+      "category": "earnings",
+      "sentiment": "positive",
+      "impact_score": 2,
+      "summary": "四半期純利益増、配当変化なし",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261211594974.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
     {
       "logged_at": "2026-12-11T13:30:06",
       "pub_time": "13:30",

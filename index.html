@@ -2,7 +2,8 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#030712" />
   <title>ASTRAL QUANT // 日本株イベントドリブンAI 統合テレメトリ</title>
   <link rel="icon" href="./assets/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
@@ -20,45 +21,57 @@
   <div class="scanline-overlay" aria-hidden="true"></div>
 
   <header class="top-hud">
-    <div class="brand">
-      <img src="./assets/icon-192.png" alt="ASTRAL QUANT Icon" class="brand-icon" />
-      <div class="brand-text">
-        <div class="brand-title">ASTRAL QUANT <span class="ver-tag">V2 TELEMETRY</span></div>
-        <div class="brand-sub">日本株イベントドリブンAI × TDnet / 広域ニュース監視</div>
+    <div class="top-hud-row">
+      <div class="brand">
+        <img src="./assets/icon-192.png" alt="ASTRAL QUANT Icon" class="brand-icon" />
+        <div class="brand-text">
+          <div class="brand-title">ASTRAL QUANT <span class="ver-tag">V2</span></div>
+          <div class="brand-sub">日本株イベントドリブンAI 統合テレメトリ</div>
+        </div>
+      </div>
+
+      <nav class="hud-nav" aria-label="メインナビゲーション">
+        <a href="#overview">概要</a>
+        <a href="#sim300k">30万円仮想検証</a>
+        <a href="#models">モデル &amp; HPO</a>
+        <a href="#patrol">TDnet &amp; ニュース</a>
+        <a href="#iterations">学習履歴</a>
+      </nav>
+
+      <div class="hud-status">
+        <div class="sync-pill" title="60秒ごとに site_data.json を自動ポーリング">
+          <span class="pulse-dot"></span>
+          <span class="sync-label">LIVE 60s</span>
+        </div>
+        <div class="quota-mini">
+          <span class="mono" id="last-updated-text">SYNCING...</span>
+        </div>
       </div>
     </div>
 
-    <nav class="hud-nav">
-      <a href="#overview">Overview</a>
-      <a href="#sim300k">30万円仮想検証</a>
-      <a href="#models">Model &amp; Grid HPO</a>
-      <a href="#patrol">TDnet &amp; News</a>
-      <a href="#iterations">Iterations</a>
+    <!-- スマホ専用スワイプ可能クイックナビ -->
+    <nav class="mobile-nav" aria-label="モバイルナビゲーション">
+      <a href="#overview">概要</a>
+      <a href="#sim300k">30万円仮想</a>
+      <a href="#models">モデル・HPO</a>
+      <a href="#patrol">TDnet・ニュース</a>
+      <a href="#iterations">履歴</a>
     </nav>
-
-    <div class="hud-status">
-      <div class="sync-pill" title="60秒ごとに site_data.json を自動ポーリング">
-        <span class="pulse-dot"></span>
-        <span>AUTO-SYNC 60s</span>
-      </div>
-      <div class="quota-mini" id="quota-mini">
-        <span class="mono" id="last-updated-text">SYNCING...</span>
-      </div>
-    </div>
   </header>
 
   <main class="shell">
     <!-- Hero & Status Banner -->
     <section id="overview" class="hero-section">
       <div class="hero-top">
-        <div>
-          <div class="eyebrow">COSMIC EVENT-DRIVEN QUANTUM DASHBOARD // DISCORD RETIRED → WEB TELEMETRY ACTIVE</div>
+        <div class="hero-copy">
+          <div class="eyebrow">COSMIC EVENT-DRIVEN TELEMETRY // WEB LIVE SYNC</div>
           <h1 class="hero-title">日本株イベントドリブン <span>2層予測エンジン</span></h1>
           <p class="hero-desc">
-            J-Quants業績修正（20,774件）・TDnet適時開示・広域テーマニュース・日足＆場中5分足を統合した
-            LightGBM × ローカルLLM（<code>qwen3:8b</code>）の検証テレメトリおよびリアルタイム巡回フィード。
+            J-Quants業績修正・TDnet適時開示・広域テーマニュース・日足＆場中5分足を統合した
+            LightGBM × ローカルLLM（<code>qwen3:8b</code>）の学習検証およびリアルタイム巡回レポート。
           </p>
         </div>
+
         <div class="quota-panel glass-card">
           <div class="panel-kicker">SYSTEM &amp; ANTIGRAVITY QUOTA</div>
           <div id="sys-event-title" class="sys-event-title">稼働監視・サイト同期中</div>
@@ -67,12 +80,12 @@
             <div class="q-row">
               <span>5時間枠</span>
               <div class="q-bar"><div id="q-5h-fill" class="q-fill"></div></div>
-              <span id="q-5h-val" class="mono">-</span>
+              <span id="q-5h-val" class="mono q-pct">-</span>
             </div>
             <div class="q-row">
               <span>週次枠</span>
               <div class="q-bar"><div id="q-wk-fill" class="q-fill"></div></div>
-              <span id="q-wk-val" class="mono">-</span>
+              <span id="q-wk-val" class="mono q-pct">-</span>
             </div>
           </div>
           <div id="agy-usage-raw" class="quota-meta mono">-</div>
@@ -97,12 +110,12 @@
     <section id="sim300k" class="section-block">
       <div class="section-head">
         <div>
-          <div class="eyebrow">VIRTUAL BACKTEST LEDGER // 学習・検証用 30万円×1週間（5営業日）シミュレーション</div>
+          <div class="eyebrow">VIRTUAL BACKTEST LEDGER // 30万円×1週間（5営業日）</div>
           <h2>30万円仮想取引レポート（銘柄別損益）</h2>
         </div>
         <div class="tab-group" id="sim-tabs">
           <button class="tab-btn active" data-sim="layer1_walk_forward">Layer 1 WF (65週)</button>
-          <button class="tab-btn" data-sim="layer1_holdout">Layer 1 封印Holdout (25週)</button>
+          <button class="tab-btn" data-sim="layer1_holdout">Layer 1 Holdout</button>
           <button class="tab-btn" data-sim="layer2_intraday">Layer 2 場中5分足</button>
         </div>
       </div>
@@ -122,12 +135,12 @@
     <section id="models" class="section-block">
       <div class="section-head">
         <div>
-          <div class="eyebrow">DUAL-LAYER ARCHITECTURE &amp; HYPERPARAMETER TUNING</div>
+          <div class="eyebrow">DUAL-LAYER ARCHITECTURE &amp; GRID SEARCH HPO</div>
           <h2>モデル戦略・単調性検証・LightGBM グリッドサーチ</h2>
         </div>
         <div class="tab-group" id="model-tabs">
-          <button class="tab-btn active" data-layer="layer1">Layer 1 (日足×PEAD×マクロ)</button>
-          <button class="tab-btn" data-layer="layer2">Layer 2 (5分足押し目反転×将来板API)</button>
+          <button class="tab-btn active" data-layer="layer1">Layer 1 (日足×PEAD)</button>
+          <button class="tab-btn" data-layer="layer2">Layer 2 (5分足×将来板API)</button>
         </div>
       </div>
 
@@ -135,15 +148,15 @@
 
       <div class="charts-grid">
         <div class="glass-card chart-card">
-          <div class="card-title">単調性検証：Top選定 vs Base全体 vs Bot回避（往復0.25%控除）</div>
+          <div class="card-title">単調性検証：Top vs Base vs Bot</div>
           <div id="monotonic-chart" class="chart-box"></div>
         </div>
         <div class="glass-card chart-card">
-          <div class="card-title">Walk-Forward Fold別 OOS 成績推移</div>
+          <div class="card-title">Walk-Forward Fold別 OOS 成績</div>
           <div id="folds-chart" class="chart-box"></div>
         </div>
         <div class="glass-card chart-card">
-          <div class="card-title">特徴量重要度（Top Feature Importances）</div>
+          <div class="card-title">特徴量重要度（Top 8）</div>
           <div id="importance-chart" class="chart-box"></div>
         </div>
       </div>
@@ -155,14 +168,19 @@
     <section id="patrol" class="section-block">
       <div class="section-head">
         <div>
-          <div class="eyebrow">REALTIME PATROL TELEMETRY // 適時開示 &amp; 広域テーマ・国策ニュース</div>
+          <div class="eyebrow">REALTIME PATROL TELEMETRY // 適時開示 &amp; 広域ニュース</div>
           <h2>巡回インテリジェンス・フィード</h2>
+        </div>
+        <!-- モバイル用 フィード切り替えタブ -->
+        <div class="tab-group mobile-feed-tabs" id="mobile-feed-tabs">
+          <button class="tab-btn active" data-feed-pane="news">広域ニュース</button>
+          <button class="tab-btn" data-feed-pane="tdnet">TDnet 適時開示</button>
         </div>
       </div>
 
-      <div class="patrol-grid">
+      <div class="patrol-grid" id="patrol-grid" data-mobile-pane="news">
         <!-- TDnet Column -->
-        <div class="glass-card feed-panel">
+        <div class="glass-card feed-panel" data-pane="tdnet">
           <div class="feed-header">
             <div>
               <h3>TDnet 適時開示シグナル</h3>
@@ -180,7 +198,7 @@
         </div>
 
         <!-- Wide News Column -->
-        <div class="glass-card feed-panel">
+        <div class="glass-card feed-panel" data-pane="news">
           <div class="feed-header">
             <div>
               <h3>広域テーマ・マクロニュース</h3>
@@ -213,7 +231,7 @@
   </main>
 
   <footer class="site-footer">
-    <div>ASTRAL QUANT // <code>auto_trade_public</code> — Cost-Zero Local LLM (<code>qwen3:8b</code>) × Purged Walk-Forward LightGBM</div>
+    <div>ASTRAL QUANT // <code>auto_trade_public</code> — Cost-Zero Local LLM (<code>qwen3:8b</code>) × Purged WF LightGBM</div>
     <div id="footer-commit" class="mono">Commit: -</div>
   </footer>
 

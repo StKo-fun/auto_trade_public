@@ -1,18 +1,18 @@
 {
   "meta": {
-    "generated_at_iso": "2026-12-11T15:45:23+09:00",
-    "generated_at_jst": "2026-12-11 15:45:23 JST",
+    "generated_at_iso": "2026-12-11T15:54:34+09:00",
+    "generated_at_jst": "2026-12-11 15:54:34 JST",
     "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
     "discord_retired": true,
-    "auto_trade_commit": "d856f3d feat(iter8): complete LGBM HPO Block 3 (L1) & Block 4 (L2 5-seed PF 1.05)"
+    "auto_trade_commit": "bb44e97 feat(iter9): enforce no-weekend-carry (Mon-Fri) and dual 1W/1M 300k virtual sim"
   },
   "system_status": {
     "event": "学習ループ完了",
     "detail": "2回で目標達成により終了しました。",
     "updated_at": "2026-12-11 12:41:10 JST",
     "agy_usage": {
-      "summary": "Gemini | 5時間枠: 残95% (リセット 12/11 17:32) / 週次枠: 残78% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
-      "five_hour_pct": 95.0,
+      "summary": "Gemini | 5時間枠: 残94% (リセット 12/11 17:32) / 週次枠: 残78% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
+      "five_hour_pct": 94.0,
       "five_hour_reset": "12/11 17:32",
       "weekly_pct": 78.0,
       "weekly_reset": "12/13 20:23"
@@ -12353,6 +12353,36 @@
     }
   ],
   "news_feed": [
+    {
+      "logged_at": "2026-12-11T15:54:34",
+      "published": "Fri, 11 Dec 2026 06:45:00 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "AI・データセンター",
+      "title": "ドットチャートの「Longer run」が示すFRBのAIブームへの対応方針とリスク - TBS NEWS DIG",
+      "actor": "FED",
+      "stance": "neutral",
+      "surprise_level": 2,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [
+        "AI・データセンター",
+        "半導体"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "8035 東京エレク",
+        "6857 アドバンテスト",
+        "6920 レーザーテック",
+        "6146 ディスコ",
+        "4063 信越化学",
+        "9984 ソフトバンクG"
+      ],
+      "mentioned_companies": [],
+      "summary": "FRBがAIブームへの対応を示唆",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1tdmJZcTZFNkZiNTNWZkcyRWZJNUUtR2dST19yTERpREduUTdHeEprOHNhbDJpbWswMi11S0hJd2ZTRUlXSm9ldzJDYU9rZHhvT0RsZzFRZlNFZlp4ZERIb0VtbVlBY2ZoZ0dkUnVqa0dkMmZz?oc=5"
+    },
     {
       "logged_at": "2026-12-11T15:13:23",
       "published": "Fri, 11 Dec 2026 05:55:00 GMT",

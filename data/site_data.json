@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_iso": "2026-12-11T14:00:15+09:00",
-    "generated_at_jst": "2026-12-11 14:00:15 JST",
+    "generated_at_iso": "2026-12-11T14:13:48+09:00",
+    "generated_at_jst": "2026-12-11 14:13:48 JST",
     "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
     "discord_retired": true,
     "auto_trade_commit": "d856f3d feat(iter8): complete LGBM HPO Block 3 (L1) & Block 4 (L2 5-seed PF 1.05)"
@@ -11,8 +11,8 @@
     "detail": "2回で目標達成により終了しました。",
     "updated_at": "2026-12-11 12:41:10 JST",
     "agy_usage": {
-      "summary": "Gemini | 5時間枠: 残96% (リセット 12/11 17:32) / 週次枠: 残78% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
-      "five_hour_pct": 96.0,
+      "summary": "Gemini | 5時間枠: 残95% (リセット 12/11 17:32) / 週次枠: 残78% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
+      "five_hour_pct": 95.0,
       "five_hour_reset": "12/11 17:32",
       "weekly_pct": 78.0,
       "weekly_reset": "12/13 20:23"
@@ -31,8 +31,8 @@
   },
   "models": {
     "layer1": {
-      "strategy_name": "Iter7_L1_HPO_D5L19_A2L3_S07",
-      "iteration": 7,
+      "strategy_name": "Iter9_L1_NoWknd_28f",
+      "iteration": 9,
       "objective": "huber",
       "target_mode": "cs_raw_excess",
       "hold_days": 5,
@@ -82,253 +82,253 @@
         "verbose": -1
       },
       "thresholds": {
-        "q_hi": 0.006092139256275752,
-        "q_strong": 0.009343298650988853,
-        "q_lo": -0.005199328423458479,
+        "q_hi": 0.004127024900931555,
+        "q_strong": 0.005747085001413556,
+        "q_lo": -0.002962659032513556,
         "top_quantile": 0.9,
         "catalyst_sample_weight": 5.0,
         "sl_atr_mult": 2.5,
         "min_median_turnover_jpy": 50000000.0
       },
-      "train_rows": 8747,
+      "train_rows": 9227,
       "train_max_exit_date": "2026-08-07",
       "holdout_start": "2026-08-10",
       "metrics": {
-        "pooled_rank_ic": 0.10568236765662468,
-        "mean_fold_ic": 0.06544029783768873,
+        "pooled_rank_ic": 0.14470973250598748,
+        "mean_fold_ic": 0.10075971036087035,
         "monotonic_net": true,
         "monotonic_excess": true,
-        "pos_folds_net": "4/5",
-        "pos_folds_ex": "5/5",
+        "pos_folds_net": "5/5",
+        "pos_folds_ex": "4/5",
         "top": {
-          "n": 812,
-          "win_rate": 58.49753694581281,
-          "net_ret": 1.2901056382572644,
-          "net_ex_n225": 1.040617093763878,
-          "net_ex_sec": 0.18417546398340795,
-          "pf": 1.6585538784199925,
-          "cum_ret": 1047.5657782648987
+          "n": 814,
+          "win_rate": 61.056511056511056,
+          "net_ret": 0.9170480551552148,
+          "net_ex_n225": 0.9599172407454563,
+          "net_ex_sec": -0.26314026405867696,
+          "pf": 1.7481900023387003,
+          "cum_ret": 746.4771168963448
         },
         "base": {
-          "n": 7233,
-          "win_rate": 50.974699294898386,
-          "net_ret": 0.07671197759635895,
-          "net_ex_n225": -0.41857769862672756,
-          "net_ex_sec": -0.6295872142215955,
-          "pf": 1.0330021976083683,
-          "cum_ret": 554.8577339544643
+          "n": 7708,
+          "win_rate": 48.10586403736378,
+          "net_ret": -0.24038613213057153,
+          "net_ex_n225": -0.2876138916674418,
+          "net_ex_sec": -1.0509442198554846,
+          "pf": 0.875689082277451,
+          "cum_ret": -1852.8963064624452
         },
         "bot": {
-          "n": 1255,
-          "win_rate": 45.49800796812749,
-          "net_ret": -0.6628320776099069,
-          "net_ex_n225": -1.4938381930034184,
-          "net_ex_sec": -1.3232801405397743,
-          "pf": 0.7819606387215754,
-          "cum_ret": -831.8542574004331
+          "n": 1347,
+          "win_rate": 41.351150705270975,
+          "net_ret": -0.967243747513685,
+          "net_ex_n225": -1.2779975293626777,
+          "net_ex_sec": -1.883236625627344,
+          "pf": 0.6456245013876405,
+          "cum_ret": -1302.8773279009338
         },
         "port_top": {
-          "sharpe": 4.4034655995194525,
-          "total_ret": 18.297604527672906,
-          "max_dd": -2.68420208203096,
-          "calmar": 6.787514918513944
+          "sharpe": 3.400977027694781,
+          "total_ret": 8.58116079487765,
+          "max_dd": -1.2315014071204473,
+          "calmar": 6.9393616003400584
         },
         "port_base": {
-          "sharpe": -0.5971414707825017,
-          "total_ret": -1.8773173438768054,
-          "max_dd": -7.283910946760858,
-          "calmar": -0.2567256719892204
+          "sharpe": -3.1462177012621155,
+          "total_ret": -6.2070643508384755,
+          "max_dd": -8.722584000651523,
+          "calmar": -0.7088845654180534
         },
         "folds": [
           {
             "fold": "Fold2",
             "period": "2025-07-20..2025-09-30",
             "train_n": 1451,
-            "val_n": 1537,
-            "pred_std": 0.0026129763429218063,
-            "rank_ic": 0.12697578843025062,
+            "val_n": 1538,
+            "pred_std": 0.001387576898521095,
+            "rank_ic": 0.04555944450036179,
             "top": {
-              "n": 103,
-              "win_rate": 58.252427184466015,
-              "net_ret": 3.266162371485351,
-              "net_ex_n225": 0.5862010510022392,
-              "net_ex_sec": 1.2944310463682263,
-              "pf": 2.1810278397756604,
-              "cum_ret": 336.4147242629912
+              "n": 110,
+              "win_rate": 52.72727272727272,
+              "net_ret": 0.41478359586976526,
+              "net_ex_n225": -1.3816296051775971,
+              "net_ex_sec": -1.4506111970899234,
+              "pf": 1.2167025015424833,
+              "cum_ret": 45.62619554567418
             },
             "base": {
-              "n": 1527,
-              "win_rate": 61.23117223313687,
-              "net_ret": 1.396923144631703,
-              "net_ex_n225": -1.3789738245249328,
-              "net_ex_sec": -0.44882741132766646,
-              "pf": 1.9609077308898484,
-              "cum_ret": 2133.1016418526106
+              "n": 1528,
+              "win_rate": 52.29057591623037,
+              "net_ret": 0.19178488414711378,
+              "net_ex_n225": -1.4823166958685339,
+              "net_ex_sec": -1.653862758551718,
+              "pf": 1.1328430313762388,
+              "cum_ret": 293.04730297678987
             },
             "bot": {
-              "n": 371,
-              "win_rate": 56.06469002695418,
-              "net_ret": 0.3978835397331754,
-              "net_ex_n225": -2.802359930900591,
-              "net_ex_sec": -1.3980567737375997,
-              "pf": 1.3328813425086004,
-              "cum_ret": 147.61479324100807
+              "n": 413,
+              "win_rate": 49.63680387409201,
+              "net_ret": -0.059801320371267834,
+              "net_ex_n225": -1.9333817857469757,
+              "net_ex_sec": -1.8522470920541927,
+              "pf": 0.9512635378889289,
+              "cum_ret": -24.697945313333612
             }
           },
           {
             "fold": "Fold3",
             "period": "2025-10-01..2025-11-30",
-            "train_n": 2988,
+            "train_n": 2989,
             "val_n": 1631,
-            "pred_std": 0.0036924665552282585,
-            "rank_ic": 0.019035232013217877,
+            "pred_std": 0.0019239407366460704,
+            "rank_ic": 0.06281599162002605,
             "top": {
-              "n": 262,
-              "win_rate": 45.038167938931295,
-              "net_ret": -0.7153858411900144,
-              "net_ex_n225": 1.1577068462176257,
-              "net_ex_sec": -0.6914046087484509,
-              "pf": 0.727774047232206,
-              "cum_ret": -187.43109039178378
+              "n": 353,
+              "win_rate": 56.37393767705382,
+              "net_ret": 0.2334458897468685,
+              "net_ex_n225": 1.2592191274239055,
+              "net_ex_sec": 0.22526406821699232,
+              "pf": 1.163493957409826,
+              "cum_ret": 82.40639908064458
             },
             "base": {
               "n": 1624,
-              "win_rate": 44.21182266009852,
-              "net_ret": -0.9423478941095548,
-              "net_ex_n225": 1.0197422762028434,
-              "net_ex_sec": -0.6523294999508388,
-              "pf": 0.6261601137869662,
-              "cum_ret": -1530.372980033917
+              "win_rate": 47.41379310344828,
+              "net_ret": -0.5273883713658479,
+              "net_ex_n225": 0.6527315655091039,
+              "net_ex_sec": -0.237369977207132,
+              "pf": 0.7218321363000046,
+              "cum_ret": -856.4787150981371
             },
             "bot": {
-              "n": 139,
-              "win_rate": 51.07913669064749,
-              "net_ret": -0.15376475637744236,
-              "net_ex_n225": 1.6440831174701724,
-              "net_ex_sec": 0.14022608915640605,
-              "pf": 0.9058435118155197,
-              "cum_ret": -21.373301136464487
+              "n": 57,
+              "win_rate": 50.877192982456144,
+              "net_ret": 0.453754405253823,
+              "net_ex_n225": 0.8563047520581848,
+              "net_ex_sec": 1.2906195569355472,
+              "pf": 1.2411120588571438,
+              "cum_ret": 25.86400109946791
             }
           },
           {
             "fold": "Fold4",
             "period": "2026-01-01..2026-03-31",
-            "train_n": 4619,
+            "train_n": 4620,
             "val_n": 1763,
-            "pred_std": 0.0047589199078913865,
-            "rank_ic": 0.1096449056462965,
+            "pred_std": 0.004337848765210556,
+            "rank_ic": 0.13747311244363125,
             "top": {
-              "n": 226,
-              "win_rate": 71.68141592920354,
-              "net_ret": 2.9154975279461133,
-              "net_ex_n225": 0.9830926981398881,
-              "net_ex_sec": 0.0130303233061221,
-              "pf": 4.015901189143631,
-              "cum_ret": 658.9024413158215
+              "n": 190,
+              "win_rate": 62.63157894736842,
+              "net_ret": 1.3782034746174268,
+              "net_ex_n225": 0.8866622290771867,
+              "net_ex_sec": -1.448856410996718,
+              "pf": 2.5103203448913542,
+              "cum_ret": 261.85866017731104
             },
             "base": {
               "n": 1746,
-              "win_rate": 54.86827033218786,
-              "net_ret": 0.7114954224678119,
-              "net_ex_n225": -0.5909840498002861,
-              "net_ex_sec": -1.1326792240235342,
-              "pf": 1.351712870692199,
-              "cum_ret": 1242.2710076287997
+              "win_rate": 47.65177548682703,
+              "net_ret": -0.0016077997084565719,
+              "net_ex_n225": -0.23291700214192082,
+              "net_ex_sec": -1.8457824461998027,
+              "pf": 0.9991598671699274,
+              "cum_ret": -2.8072182909651744
             },
             "bot": {
-              "n": 245,
-              "win_rate": 41.224489795918366,
-              "net_ret": -0.8918639747103609,
-              "net_ex_n225": -1.761771596029542,
-              "net_ex_sec": -2.307250425949933,
-              "pf": 0.7730338192714965,
-              "cum_ret": -218.50667380403843
+              "n": 296,
+              "win_rate": 39.189189189189186,
+              "net_ret": -1.041783310108924,
+              "net_ex_n225": -1.1055122792409227,
+              "net_ex_sec": -2.5605112731644795,
+              "pf": 0.6894350946086972,
+              "cum_ret": -308.36785979224146
             }
           },
           {
             "fold": "Fold5",
             "period": "2026-04-01..2026-06-30",
-            "train_n": 6382,
+            "train_n": 6383,
             "val_n": 1741,
-            "pred_std": 0.004997951964339532,
-            "rank_ic": 0.12033030195532765,
+            "pred_std": 0.0034202350915937076,
+            "rank_ic": 0.14332295919276158,
             "top": {
-              "n": 186,
-              "win_rate": 58.06451612903226,
-              "net_ret": 0.6599580723649672,
-              "net_ex_n225": 1.29755205708932,
-              "net_ex_sec": 0.8054834355191507,
-              "pf": 1.3384315692030677,
-              "cum_ret": 122.7522014598839
+              "n": 86,
+              "win_rate": 72.09302325581395,
+              "net_ret": 1.94027664853321,
+              "net_ex_n225": 2.8480893373715004,
+              "net_ex_sec": 1.7026647797476437,
+              "pf": 3.256734447679653,
+              "cum_ret": 166.86379177385604
             },
             "base": {
               "n": 1721,
-              "win_rate": 43.57931435212086,
-              "net_ret": -0.816748732586219,
-              "net_ex_n225": -0.35064698076042194,
-              "net_ex_sec": -0.09894188851194696,
-              "pf": 0.7455483950959324,
-              "cum_ret": -1405.624568780883
+              "win_rate": 42.30098779779198,
+              "net_ret": -0.7876911597370211,
+              "net_ex_n225": 0.03399086356000063,
+              "net_ex_sec": -0.06988431566274907,
+              "pf": 0.6849442006652443,
+              "cum_ret": -1355.6164859074133
             },
             "bot": {
               "n": 322,
               "win_rate": 31.67701863354037,
-              "net_ret": -2.145539375015261,
-              "net_ex_n225": -1.636871058306732,
-              "net_ex_sec": -0.9955114922150775,
-              "pf": 0.5456010225029205,
-              "cum_ret": -690.863678754914
+              "net_ret": -1.7934598283558447,
+              "net_ex_n225": -1.0379469859101023,
+              "net_ex_sec": -0.7528776194812987,
+              "pf": 0.4898307046797587,
+              "cum_ret": -577.4940647305821
             }
           },
           {
             "fold": "Fold6",
             "period": "2026-07-01..2026-08-09",
-            "train_n": 8123,
-            "val_n": 624,
-            "pred_std": 0.006583409237407594,
-            "rank_ic": -0.04878473885664897,
+            "train_n": 8124,
+            "val_n": 1103,
+            "pred_std": 0.004890524464089397,
+            "rank_ic": 0.11462704404757106,
             "top": {
-              "n": 35,
-              "win_rate": 77.14285714285715,
-              "net_ret": 3.3407857605138878,
-              "net_ex_n225": 0.5074155935940597,
-              "net_ex_sec": 1.2744946970556699,
-              "pf": 4.233703383804102,
-              "cum_ret": 116.92750161798607
+              "n": 75,
+              "win_rate": 78.66666666666666,
+              "net_ret": 2.529627604251452,
+              "net_ex_n225": 1.0059470935611172,
+              "net_ex_sec": -0.07058149751187623,
+              "pf": 6.298051200078153,
+              "cum_ret": 189.72207031885893
             },
             "base": {
-              "n": 615,
-              "win_rate": 53.008130081300806,
-              "net_ret": 0.18777663949244477,
-              "net_ex_n225": -1.5327143346845207,
-              "net_ex_sec": -1.0749997401189275,
-              "pf": 1.0800286045186915,
-              "cum_ret": 115.48263328785353
+              "n": 1089,
+              "win_rate": 53.168044077134994,
+              "net_ret": 0.06332305772018408,
+              "net_ex_n225": -0.6095585110369821,
+              "net_ex_sec": -1.694288200435465,
+              "pf": 1.034894793840662,
+              "cum_ret": 68.95880985728047
             },
             "bot": {
-              "n": 178,
-              "win_rate": 50.0,
-              "net_ret": -0.27373818509002423,
-              "net_ex_n225": -0.5893956706826946,
-              "net_ex_sec": -1.5488645216995471,
-              "pf": 0.9263516364116107,
-              "cum_ret": -48.72539694602431
+              "n": 259,
+              "win_rate": 40.54054054054054,
+              "net_ret": -1.6146002284333771,
+              "net_ex_n225": -1.1982038659728818,
+              "net_ex_sec": -3.262428842151787,
+              "pf": 0.5539961687522832,
+              "cum_ret": -418.1814591642447
             }
           }
         ],
         "top_importances": {
-          "log_turnover_20d": 134.06666666666666,
-          "op_margin": 127.6,
-          "atr_pct_14": 113.8,
-          "vol_ratio_20d_log": 98.6,
-          "ma20_dev_atr": 72.0,
-          "op_progress_excess": 71.26666666666667,
-          "div_rev_pct": 62.6,
-          "close_pos_20d": 61.466666666666676,
-          "macro_sector_tailwind_3d": 59.93333333333334,
-          "op_rev_pct": 45.53333333333333,
-          "np_rev_pct": 43.53333333333334,
-          "rel_return_5d_n225": 43.06666666666668
+          "log_turnover_20d": 119.2,
+          "atr_pct_14": 119.0,
+          "op_margin": 97.6,
+          "vol_ratio_20d_log": 89.8,
+          "ma20_dev_atr": 76.6,
+          "close_pos_20d": 70.0,
+          "macro_sector_tailwind_3d": 64.4,
+          "div_rev_pct": 58.8,
+          "rel_return_sector_5d": 50.4,
+          "rel_return_5d_n225": 49.4,
+          "op_progress_excess": 48.2,
+          "np_rev_pct": 45.8
         }
       }
     },
@@ -723,45 +723,43 @@
       }
     },
     "holdout": {
-      "model_strategy": "Iter6_L1A_Huber_CatW5_NewsSector2",
-      "holdout_date_range": "2026-08-10..2026-09-18",
-      "train_max_exit_date": "2026-08-07",
-      "holdout_liq_rows": 836,
-      "pooled_rank_ic": -0.11729771316596109,
+      "model_strategy": null,
+      "holdout_date_range": null,
+      "train_max_exit_date": null,
+      "holdout_liq_rows": null,
+      "pooled_rank_ic": null,
       "top": {
-        "n": 66,
-        "win_rate": 62.121212121212125,
-        "net_ret": 1.0198075523268804,
-        "net_ex_n225": -0.7038051275858626,
-        "net_ex_sec": -1.2341679160757604,
-        "pf": 1.8091505801338308,
-        "cum_ret": 67.3072984535741,
-        "median_net_pct": 0.5288484344894869,
-        "excl_top3_net_pct": 0.4522492835391387
+        "n": 59,
+        "win_rate": 62.71186440677966,
+        "net_ret": 1.1840138338860637,
+        "net_ex_n225": -1.417484097615768,
+        "net_ex_sec": -1.2006642482975758,
+        "pf": 2.4036013655790716,
+        "cum_ret": 69.85681619927776
       },
       "base": {
         "n": 828,
-        "win_rate": 63.16425120772947,
-        "net_ret": 1.652733385745881,
-        "net_ex_n225": 0.4329093134929021,
-        "net_ex_sec": 0.023086822364454546,
-        "pf": 2.0356395782335444,
-        "cum_ret": 1368.4632433975894
+        "win_rate": 63.40579710144928,
+        "net_ret": 1.480551038438481,
+        "net_ex_n225": -0.3401290740565016,
+        "net_ex_sec": -0.14909552494294542,
+        "pf": 2.090783890777475,
+        "cum_ret": 1225.8962598270623
       },
       "bot": {
-        "n": 238,
-        "win_rate": 61.76470588235294,
-        "net_ret": 2.078376594830274,
-        "net_ex_n225": 1.3559537060841982,
-        "net_ex_sec": 0.5793538625279944,
-        "pf": 1.9109309829309225,
-        "cum_ret": 494.6536295696052
+        "n": 273,
+        "win_rate": 61.53846153846154,
+        "net_ret": 1.7695325795542591,
+        "net_ex_n225": 0.48761913093132886,
+        "net_ex_sec": 0.20831567640403462,
+        "pf": 1.892146034809858,
+        "cum_ret": 483.08239421831274
       },
       "port_top": {
-        "sharpe": 15.399484235440827,
-        "total_ret": 0.9537851451583368,
-        "max_dd": -0.0790004206252761,
-        "calmar": 126.04751826456337
+        "sharpe": 0.0,
+        "total_ret": 0.0,
+        "max_dd": 0.0,
+        "calmar": 0.0
       }
     }
   },
@@ -771,171 +769,182 @@
     "layer1_walk_forward": {
       "label": "Layer 1 Walk-Forward OOS (65週)",
       "top": {
-        "n_windows": 65,
-        "n_active_windows": 56,
-        "mean_end_capital": 305480.7302512411,
-        "median_end_capital": 303860.04334128223,
-        "worst_week": 289509.13065959763,
-        "best_week": 334811.170791109,
-        "active_mean_end_capital": 306361.56189876195,
-        "active_median_end_capital": 305439.0570250298,
-        "avg_trades_per_week": 2.0615384615384613,
-        "win_week_rate": 73.21428571428571,
-        "unique_stocks_traded": 68,
-        "unique_trades_count": 86,
+        "n_windows": 21,
+        "n_active_windows": 17,
+        "mean_end_capital": 299304.7981571325,
+        "median_end_capital": 300000.0,
+        "worst_week": 273483.27224723005,
+        "best_week": 313950.93760954187,
+        "active_mean_end_capital": 299141.2212529284,
+        "active_median_end_capital": 301342.03455093317,
+        "avg_trades_per_week": 1.9047619047619047,
+        "win_week_rate": 52.94117647058824,
+        "no_weekend_carry": true,
+        "unique_stocks_traded": 34,
+        "unique_trades_count": 40,
         "top_winners": [
           {
-            "code": "8136",
-            "name": "サンリオ",
-            "pnl_yen": 23661.0,
-            "ret_pct": 8.82,
-            "count": 2
-          },
-          {
-            "code": "8304",
-            "name": "あおぞら銀行",
-            "pnl_yen": 23302.0,
-            "ret_pct": 9.08,
+            "code": "6632",
+            "name": "ＪＶＣケンウッド",
+            "pnl_yen": 17746.0,
+            "ret_pct": 16.53,
             "count": 1
           },
           {
-            "code": "7186",
-            "name": "横浜フィナンシャルグループ",
-            "pnl_yen": 21574.0,
-            "ret_pct": 15.2,
+            "code": "8309",
+            "name": "三井住友トラストグループ",
+            "pnl_yen": 6182.0,
+            "ret_pct": 4.97,
+            "count": 1
+          },
+          {
+            "code": "6013",
+            "name": "タクマ",
+            "pnl_yen": 5664.0,
+            "ret_pct": 2.1,
             "count": 1
           }
         ],
         "top_losers": [
           {
-            "code": "5445",
-            "name": "東京鐵鋼",
-            "pnl_yen": -6449.0,
-            "ret_pct": -3.39,
+            "code": "2767",
+            "name": "円谷フィールズホールディングス",
+            "pnl_yen": -12741.0,
+            "ret_pct": -6.47,
             "count": 1
           },
           {
-            "code": "3436",
-            "name": "ＳＵＭＣＯ",
-            "pnl_yen": -5057.0,
-            "ret_pct": -4.08,
+            "code": "8136",
+            "name": "サンリオ",
+            "pnl_yen": -10180.0,
+            "ret_pct": -7.68,
             "count": 1
           },
           {
-            "code": "7282",
-            "name": "豊田合成",
-            "pnl_yen": -4912.0,
-            "ret_pct": -5.22,
-            "count": 1
+            "code": "8714",
+            "name": "池田泉州ホールディングス",
+            "pnl_yen": -8458.0,
+            "ret_pct": -3.08,
+            "count": 3
           }
         ],
         "latest_week_summary": {
-          "period": "2026-07-28..2026-08-03",
-          "end_capital": 291254.0,
-          "pnl_yen": -8746.0,
+          "period": "2026-08-03..2026-08-07",
+          "end_capital": 306477.0,
+          "pnl_yen": 6477.0,
           "trades": [
             {
-              "code": "8697",
-              "name": "日本取引所グループ",
-              "entry_date": "07/29",
+              "code": "7327",
+              "name": "第四北越フィナンシャルグループ",
+              "entry_date": "08/03",
               "shares": 100,
-              "invested": 221970.31973565114,
-              "pnl_yen": -8746.0,
-              "ret_pct": -3.94
+              "invested": 228195.28593500995,
+              "pnl_yen": 5236.0,
+              "ret_pct": 2.29
+            },
+            {
+              "code": "4689",
+              "name": "ＬＩＮＥヤフー",
+              "entry_date": "08/04",
+              "shares": 100,
+              "invested": 47058.75,
+              "pnl_yen": 1241.0,
+              "ret_pct": 2.64
             }
           ]
         }
       },
       "base": {
-        "n_windows": 65,
-        "n_active_windows": 65,
-        "mean_end_capital": 299066.2031056961,
-        "median_end_capital": 300832.9449832431,
-        "worst_week": 251652.8635786779,
-        "best_week": 338147.1722526255,
-        "active_mean_end_capital": 299066.2031056961,
-        "active_median_end_capital": 300832.9449832431,
-        "avg_trades_per_week": 3.2615384615384615,
-        "win_week_rate": 53.84615384615385,
-        "unique_stocks_traded": 131,
-        "unique_trades_count": 181,
+        "n_windows": 21,
+        "n_active_windows": 21,
+        "mean_end_capital": 299116.2700250742,
+        "median_end_capital": 300003.2673965454,
+        "worst_week": 268097.1991555901,
+        "best_week": 324530.68942522584,
+        "active_mean_end_capital": 299116.2700250742,
+        "active_median_end_capital": 300003.2673965454,
+        "avg_trades_per_week": 3.1904761904761907,
+        "win_week_rate": 52.38095238095239,
+        "no_weekend_carry": true,
+        "unique_stocks_traded": 49,
+        "unique_trades_count": 67,
         "top_winners": [
           {
-            "code": "1939",
-            "name": "四電工",
-            "pnl_yen": 26944.0,
-            "ret_pct": 3.9,
-            "count": 4
-          },
-          {
-            "code": "1436",
-            "name": "グリーンエナジー＆カンパニー",
-            "pnl_yen": 25092.0,
-            "ret_pct": 9.28,
+            "code": "1720",
+            "name": "東急建設",
+            "pnl_yen": 14674.0,
+            "ret_pct": 5.26,
             "count": 2
           },
           {
-            "code": "1946",
-            "name": "トーエネック",
-            "pnl_yen": 24678.0,
-            "ret_pct": 4.81,
-            "count": 3
+            "code": "1939",
+            "name": "四電工",
+            "pnl_yen": 12170.0,
+            "ret_pct": 6.96,
+            "count": 1
+          },
+          {
+            "code": "1332",
+            "name": "ニッスイ",
+            "pnl_yen": 12145.0,
+            "ret_pct": 5.27,
+            "count": 2
           }
         ],
         "top_losers": [
           {
-            "code": "1515",
-            "name": "日鉄鉱業",
-            "pnl_yen": -48114.0,
-            "ret_pct": -8.35,
-            "count": 3
+            "code": "1723",
+            "name": "日本電技",
+            "pnl_yen": -29198.0,
+            "ret_pct": -8.05,
+            "count": 2
           },
           {
-            "code": "464A",
-            "name": "ＱＰＳホールディングス",
-            "pnl_yen": -27783.0,
-            "ret_pct": -13.4,
+            "code": "186A",
+            "name": "アストロスケールホールディングス",
+            "pnl_yen": -14391.0,
+            "ret_pct": -11.63,
             "count": 1
           },
           {
-            "code": "1870",
-            "name": "矢作建設工業",
-            "pnl_yen": -20182.0,
-            "ret_pct": -4.99,
-            "count": 2
+            "code": "2160",
+            "name": "ジーエヌアイグループ",
+            "pnl_yen": -14354.0,
+            "ret_pct": -5.34,
+            "count": 1
           }
         ],
         "latest_week_summary": {
-          "period": "2026-07-28..2026-08-03",
-          "end_capital": 294281.0,
-          "pnl_yen": -5719.0,
+          "period": "2026-08-03..2026-08-07",
+          "end_capital": 311677.0,
+          "pnl_yen": 11677.0,
           "trades": [
             {
-              "code": "3635",
-              "name": "コーエーテクモホールディングス",
-              "entry_date": "07/28",
+              "code": "1514",
+              "name": "住石ホールディングス",
+              "entry_date": "08/03",
               "shares": 100,
-              "invested": 155794.5,
-              "pnl_yen": 1509.0,
-              "ret_pct": 0.97
+              "invested": 60475.5,
+              "pnl_yen": -850.0,
+              "ret_pct": -1.41
             },
             {
-              "code": "4373",
-              "name": "シンプレクス・ホールディングス",
-              "entry_date": "07/28",
+              "code": "1879",
+              "name": "新日本建設",
+              "entry_date": "08/03",
               "shares": 100,
-              "invested": 115043.625,
-              "pnl_yen": -5581.0,
-              "ret_pct": -4.85
+              "invested": 209952.93283102004,
+              "pnl_yen": 10070.0,
+              "ret_pct": 4.8
             },
             {
-              "code": "3911",
-              "name": "Ａｉｍｉｎｇ",
-              "entry_date": "07/30",
+              "code": "3810",
+              "name": "サイバーステップホールディングス",
+              "entry_date": "08/03",
               "shares": 100,
-              "invested": 19724.625,
-              "pnl_yen": -1647.0,
-              "ret_pct": -8.35
+              "invested": 15719.625,
+              "pnl_yen": 2458.0,
+              "ret_pct": 15.63
             }
           ]
         }
@@ -944,155 +953,157 @@
     "layer1_holdout": {
       "label": "Layer 1 封印Holdout (25週)",
       "top": {
-        "n_windows": 25,
-        "n_active_windows": 10,
-        "mean_end_capital": 303845.2892434131,
+        "n_windows": 6,
+        "n_active_windows": 2,
+        "mean_end_capital": 301312.6429810066,
         "median_end_capital": 300000.0,
-        "worst_week": 300000.0,
-        "best_week": 322654.64228405623,
-        "active_mean_end_capital": 309613.2231085327,
-        "active_median_end_capital": 308247.31059666775,
-        "avg_trades_per_week": 0.64,
-        "win_week_rate": 100.0,
-        "unique_stocks_traded": 9,
-        "unique_trades_count": 9,
+        "worst_week": 297370.35121917725,
+        "best_week": 310505.5066668623,
+        "active_mean_end_capital": 303937.92894301977,
+        "active_median_end_capital": 303937.92894301977,
+        "avg_trades_per_week": 0.8333333333333334,
+        "win_week_rate": 50.0,
+        "no_weekend_carry": true,
+        "unique_stocks_traded": 5,
+        "unique_trades_count": 5,
         "top_winners": [
           {
-            "code": "8358",
-            "name": "スルガ銀行",
-            "pnl_yen": 19127.0,
-            "ret_pct": 7.06,
+            "code": "2282",
+            "name": "日本ハム",
+            "pnl_yen": 9120.0,
+            "ret_pct": 4.54,
             "count": 1
           },
           {
-            "code": "4046",
-            "name": "大阪ソーダ",
-            "pnl_yen": 9515.0,
-            "ret_pct": 4.84,
+            "code": "2181",
+            "name": "パーソルホールディングス",
+            "pnl_yen": 1163.0,
+            "ret_pct": 4.32,
             "count": 1
           },
           {
-            "code": "6071",
-            "name": "ＩＢＪ",
-            "pnl_yen": 5770.0,
-            "ret_pct": 6.49,
+            "code": "8410",
+            "name": "セブン銀行",
+            "pnl_yen": 223.0,
+            "ret_pct": 0.68,
             "count": 1
           }
         ],
         "top_losers": [
-          {
-            "code": "5845",
-            "name": "全保連",
-            "pnl_yen": -1807.0,
-            "ret_pct": -1.46,
-            "count": 1
-          },
           {
             "code": "6592",
             "name": "マブチモーター",
             "pnl_yen": -1394.0,
             "ret_pct": -0.78,
             "count": 1
+          },
+          {
+            "code": "7532",
+            "name": "パン・パシフィック・インターナショナルホールディングス",
+            "pnl_yen": -1236.0,
+            "ret_pct": -1.49,
+            "count": 1
           }
         ],
         "latest_week_summary": {
-          "period": "2026-08-26..2026-09-01",
-          "end_capital": 306419.0,
-          "pnl_yen": 6419.0,
+          "period": "2026-08-17..2026-08-21",
+          "end_capital": 297370.0,
+          "pnl_yen": -2630.0,
           "trades": [
             {
-              "code": "8388",
-              "name": "阿波銀行",
-              "entry_date": "08/26",
+              "code": "6592",
+              "name": "マブチモーター",
+              "entry_date": "08/17",
               "shares": 100,
-              "invested": 179970.06178336142,
-              "pnl_yen": 6419.0,
-              "ret_pct": 3.57
+              "invested": 178222.5,
+              "pnl_yen": -1394.0,
+              "ret_pct": -0.78
+            },
+            {
+              "code": "7532",
+              "name": "パン・パシフィック・インターナショナルホールディングス",
+              "entry_date": "08/19",
+              "shares": 100,
+              "invested": 82953.5625,
+              "pnl_yen": -1236.0,
+              "ret_pct": -1.49
             }
           ]
         }
       },
       "base": {
-        "n_windows": 25,
-        "n_active_windows": 25,
-        "mean_end_capital": 298320.9225184811,
-        "median_end_capital": 298386.364686296,
-        "worst_week": 273352.23104182596,
-        "best_week": 324591.625,
-        "active_mean_end_capital": 298320.9225184811,
-        "active_median_end_capital": 298386.364686296,
-        "avg_trades_per_week": 3.04,
-        "win_week_rate": 44.0,
-        "unique_stocks_traded": 53,
-        "unique_trades_count": 53,
+        "n_windows": 6,
+        "n_active_windows": 6,
+        "mean_end_capital": 295088.90671714564,
+        "median_end_capital": 299804.4759030252,
+        "worst_week": 269607.2367008468,
+        "best_week": 310505.5066668623,
+        "active_mean_end_capital": 295088.90671714564,
+        "active_median_end_capital": 299804.4759030252,
+        "avg_trades_per_week": 3.0,
+        "win_week_rate": 50.0,
+        "no_weekend_carry": true,
+        "unique_stocks_traded": 18,
+        "unique_trades_count": 18,
         "top_winners": [
           {
-            "code": "219A",
-            "name": "Ｈｅａｒｔｓｅｅｄ",
-            "pnl_yen": 22371.0,
-            "ret_pct": 11.17,
+            "code": "2282",
+            "name": "日本ハム",
+            "pnl_yen": 9120.0,
+            "ret_pct": 4.54,
             "count": 1
           },
           {
-            "code": "3076",
-            "name": "あい　ホールディングス",
-            "pnl_yen": 12975.0,
-            "ret_pct": 4.58,
+            "code": "6071",
+            "name": "ＩＢＪ",
+            "pnl_yen": 6470.0,
+            "ret_pct": 7.28,
             "count": 1
           },
           {
-            "code": "8343",
-            "name": "秋田銀行",
-            "pnl_yen": 9075.0,
-            "ret_pct": 5.39,
+            "code": "2695",
+            "name": "くら寿司",
+            "pnl_yen": 1669.0,
+            "ret_pct": 1.02,
             "count": 1
           }
         ],
         "top_losers": [
           {
-            "code": "1436",
-            "name": "グリーンエナジー＆カンパニー",
-            "pnl_yen": -20675.0,
-            "ret_pct": -10.31,
+            "code": "7279",
+            "name": "ハイレックスコーポレーション",
+            "pnl_yen": -18815.0,
+            "ret_pct": -7.21,
             "count": 1
           },
           {
-            "code": "3851",
-            "name": "日本一ソフトウェア",
-            "pnl_yen": -18336.0,
-            "ret_pct": -12.19,
+            "code": "2108",
+            "name": "日本甜菜製糖",
+            "pnl_yen": -13899.0,
+            "ret_pct": -6.96,
             "count": 1
           },
           {
-            "code": "2585",
-            "name": "ライフドリンク　カンパニー",
-            "pnl_yen": -9318.0,
-            "ret_pct": -5.42,
+            "code": "6966",
+            "name": "三井ハイテック",
+            "pnl_yen": -7511.0,
+            "ret_pct": -7.84,
             "count": 1
           }
         ],
         "latest_week_summary": {
           "period": "2026-09-14..2026-09-18",
-          "end_capital": 318234.0,
-          "pnl_yen": 18234.0,
+          "end_capital": 302224.0,
+          "pnl_yen": 2224.0,
           "trades": [
             {
-              "code": "186A",
-              "name": "アストロスケールホールディングス",
+              "code": "9603",
+              "name": "エイチ・アイ・エス",
               "entry_date": "09/14",
               "shares": 100,
-              "invested": 98723.25,
-              "pnl_yen": 16433.0,
-              "ret_pct": 16.65
-            },
-            {
-              "code": "2353",
-              "name": "日本駐車場開発",
-              "entry_date": "09/14",
-              "shares": 100,
-              "invested": 27033.75,
-              "pnl_yen": 132.0,
-              "ret_pct": 0.49
+              "invested": 111322.77067918044,
+              "pnl_yen": 404.0,
+              "ret_pct": 0.36
             },
             {
               "code": "2695",
@@ -1102,6 +1113,15 @@
               "invested": 163913.66138012565,
               "pnl_yen": 1669.0,
               "ret_pct": 1.02
+            },
+            {
+              "code": "3903",
+              "name": "ｇｕｍｉ",
+              "entry_date": "09/14",
+              "shares": 100,
+              "invested": 19524.375,
+              "pnl_yen": 151.0,
+              "ret_pct": 0.77
             }
           ]
         }
@@ -11132,6 +11152,33 @@
     }
   ],
   "news_feed": [
+    {
+      "logged_at": "2026-12-11T14:13:48",
+      "published": "Fri, 11 Dec 2026 02:00:00 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "物価目標達成",
+      "title": "木内登英の経済の潮流――「日銀の物価2％到達宣言と2027年の物価展望」 - Nomura Research Institute (NRI)",
+      "actor": "JP_GOV",
+      "stance": "neutral",
+      "surprise_level": 2,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [
+        "金融",
+        "不動産"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "8801 三井不動産",
+        "8802 三菱地所",
+        "8830 住友不動産"
+      ],
+      "mentioned_companies": [],
+      "summary": "日銀物価目標達成と2027年展望",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBORWtnU0hhNW5SSU5vWUx4MmVzblBLSUIzM0VfMU9CMk9ZZzFWc3l4MjY0cjlQVm5iRlhmWXVPR1hDdXE5WTBqMEFKWlRDT0Q1UjJSY2dfcDJfbElkZmdaMHIwNWYtdVdv?oc=5"
+    },
     {
       "logged_at": "2026-12-11T13:57:58",
       "published": "Fri, 11 Dec 2026 04:17:15 GMT",

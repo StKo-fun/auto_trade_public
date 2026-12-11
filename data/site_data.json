@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_iso": "2026-12-11T15:05:35+09:00",
-    "generated_at_jst": "2026-12-11 15:05:35 JST",
+    "generated_at_iso": "2026-12-11T15:13:23+09:00",
+    "generated_at_jst": "2026-12-11 15:13:23 JST",
     "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
     "discord_retired": true,
     "auto_trade_commit": "d856f3d feat(iter8): complete LGBM HPO Block 3 (L1) & Block 4 (L2 5-seed PF 1.05)"
@@ -11231,6 +11231,30 @@
     }
   ],
   "news_feed": [
+    {
+      "logged_at": "2026-12-11T15:13:23",
+      "published": "Fri, 11 Dec 2026 05:55:00 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "貿易協定",
+      "title": "ベトナムと米国、相互貿易協定の交渉を完了 署名日を待つ - BigGo ファイナンス",
+      "actor": "US_JP",
+      "stance": "neutral",
+      "surprise_level": 2,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "輸出",
+        "製造業",
+        "輸入"
+      ],
+      "related_tickers": [],
+      "mentioned_companies": [],
+      "summary": "ベトナム米協定完了、署名日待機",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBhTVlfZE00enNYYzRnRDNnRk5lN05PcWVyZWo5di1SazZZRENVVW0yb3lWTDNLT1B0NFBQanlpQi1XdXprLXJraExEUzNqeDkwR1RBMzFmdmlad3dRaHBSNkJxMWRCV3JnVTBzQkN0MHJoTEhv?oc=5"
+    },
     {
       "logged_at": "2026-12-11T15:03:47",
       "published": "Fri, 11 Dec 2026 05:50:43 GMT",

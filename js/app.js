@@ -2,6 +2,7 @@
   const state = {
     data: window.__AUTO_TRADE_DATA__ || null,
     activeSim: "layer1_walk_forward",
+    activeSimSpan: "1w",
     activeLayer: "layer1",
     activeHpoBlockIdx: -1,
     tdnetFilter: "all",
@@ -135,23 +136,32 @@
 
   function renderSim300k(data) {
     const sims = data.simulations_300k || {};
-    const bundle = sims[state.activeSim] || sims.layer1_walk_forward || {};
+    const is1m = state.activeSimSpan === "1m";
+    const simKey = is1m ? `${state.activeSim}_1m` : state.activeSim;
+    const bundle = sims[simKey] || sims[state.activeSim] || sims.layer1_walk_forward || {};
     const top = bundle.top || {};
     const base = bundle.base || {};
 
     const meanCap = Number(top.mean_end_capital || 300000);
     const medCap = Number(top.median_end_capital || 300000);
-    const worstCap = Number(top.worst_week || 300000);
-    const bestCap = Number(top.best_week || 300000);
+    const worstCap = Number((is1m ? top.worst_month : top.worst_week) ?? top.worst_week ?? 300000);
+    const bestCap = Number((is1m ? top.best_month : top.best_week) ?? top.best_week ?? 300000);
     const baseMean = Number(base.mean_end_capital || 300000);
     const diffBase = meanCap - baseMean;
+    const winRate = is1m ? (top.win_month_rate ?? top.win_week_rate) : top.win_week_rate;
+    const unitLabel = is1m ? "か月" : "週";
+    const winUnitLabel = is1m ? "窓" : "週";
+    const maxIntraDD = top.max_intra_month_dd_pct;
 
     const span = Math.max(bestCap - worstCap, 1);
     const meanPos = Math.min(98, Math.max(2, ((meanCap - worstCap) / span) * 100));
     const medPos = Math.min(98, Math.max(2, ((medCap - worstCap) / span) * 100));
+    const noWkndBadge = sims.no_weekend_carry
+      ? `<span class="badge-nowknd">土日持ち越しなし</span>`
+      : "";
 
     document.getElementById("sim-summary-card").innerHTML = `
-      <div class="card-title">${esc(bundle.label || "30万円×1週間")} — 仮想終了資金サマリー</div>
+      <div class="card-title">${esc(bundle.label || "30万円仮想取引")} — 仮想終了資金サマリー ${noWkndBadge}</div>
       <div class="sim-metrics-grid">
         <div class="mini-box">
           <div class="lbl">Top選定 平均終了資金</div>
@@ -162,16 +172,18 @@
           <div class="val ${medCap >= 300000 ? "pos" : "neg"}">${fmtYen(medCap)} <span style="font-size:0.74rem">(${fmtPct((medCap / 300000 - 1) * 100)})</span></div>
         </div>
         <div class="mini-box">
-          <div class="lbl">無選別Base平均との差</div>
-          <div class="val ${diffBase >= 0 ? "pos" : "neg"}">${fmtSignedYen(diffBase)} / 週</div>
+          <div class="lbl">${is1m ? "月間最大DD（複利）" : "無選別Base平均との差"}</div>
+          <div class="val ${is1m ? (Number(maxIntraDD || 0) >= -3 ? "pos" : "neg") : (diffBase >= 0 ? "pos" : "neg")}">
+            ${is1m ? fmtPct(maxIntraDD ?? 0, 2) : `${fmtSignedYen(diffBase)} / ${unitLabel}`}
+          </div>
         </div>
         <div class="mini-box">
-          <div class="lbl">稼働週 / 勝週率</div>
-          <div class="val">${top.n_active_windows || 0}/${top.n_windows || 0}週 (${fmtPct(top.win_week_rate, 1, false)})</div>
+          <div class="lbl">稼働${winUnitLabel} / 勝${is1m ? "月" : "週"}率</div>
+          <div class="val">${top.n_active_windows || 0}/${top.n_windows || 0}${winUnitLabel} (${fmtPct(winRate, 1, false)})</div>
         </div>
       </div>
       <div class="range-bar-wrap">
-        <div style="font-size:0.74rem;color:var(--text-dim);">最悪週〜最良週レンジ（白線: 平均 / 中央値）</div>
+        <div style="font-size:0.74rem;color:var(--text-dim);">最悪${is1m ? "月" : "週"}〜最良${is1m ? "月" : "週"}レンジ（白線: 平均 / 中央値）</div>
         <div class="range-bar-track">
           <div class="range-marker" style="left:${medPos.toFixed(1)}%;opacity:0.55" title="中央値 ${fmtYen(medCap)}"></div>
           <div class="range-marker" style="left:${meanPos.toFixed(1)}%" title="平均 ${fmtYen(meanCap)}"></div>
@@ -217,7 +229,7 @@
       </div>
     `;
 
-    const latest = top.latest_week_summary || {};
+    const latest = (is1m ? top.latest_month_summary : top.latest_week_summary) || top.latest_week_summary || top.latest_month_summary || {};
     const trades = latest.trades || [];
     const tableHtml = trades.length
       ? `<div class="table-scroll">
@@ -270,7 +282,7 @@
 
     document.getElementById("sim-ledger-card").innerHTML = `
       <div class="card-title">
-        直近稼働週の仮想売買明細（学習テスト）:
+        直近稼働${is1m ? "月（20営業日複利）" : "週（月〜金完結）"}の仮想売買明細（学習テスト）:
         <span class="mono" style="color:var(--cyan)">${esc(latest.period || "-")}</span>
         ｜ 終了 <span class="mono">${fmtYen(latest.end_capital)}</span>
         (<span class="mono ${Number(latest.pnl_yen || 0) >= 0 ? "pos" : "neg"}">${fmtSignedYen(latest.pnl_yen)}</span>)
@@ -596,6 +608,14 @@
   }
 
   function bindEvents() {
+    document.getElementById("sim-span-tabs")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-span]");
+      if (!btn) return;
+      state.activeSimSpan = btn.dataset.span;
+      document.querySelectorAll("#sim-span-tabs .tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderSim300k(state.data);
+    });
+
     document.getElementById("sim-tabs")?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-sim]");
       if (!btn) return;

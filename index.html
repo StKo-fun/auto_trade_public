@@ -110,18 +110,24 @@
     <section id="sim300k" class="section-block">
       <div class="section-head">
         <div>
-          <div class="eyebrow">VIRTUAL BACKTEST LEDGER // 30万円×1週間（5営業日）</div>
+          <div class="eyebrow">VIRTUAL BACKTEST LEDGER // 30万円×1週間（月〜金完結）＆ 1か月（20営業日・複利）</div>
           <h2>30万円仮想取引レポート（銘柄別損益）</h2>
         </div>
-        <div class="tab-group" id="sim-tabs">
-          <button class="tab-btn active" data-sim="layer1_walk_forward">Layer 1 WF (65週)</button>
-          <button class="tab-btn" data-sim="layer1_holdout">Layer 1 Holdout</button>
-          <button class="tab-btn" data-sim="layer2_intraday">Layer 2 場中5分足</button>
+        <div class="sim-controls-wrap">
+          <div class="tab-group" id="sim-span-tabs">
+            <button class="tab-btn active" data-span="1w">1週間（月〜金完結）</button>
+            <button class="tab-btn" data-span="1m">1か月（20営業日・複利）</button>
+          </div>
+          <div class="tab-group" id="sim-tabs">
+            <button class="tab-btn active" data-sim="layer1_walk_forward">Layer 1 WF</button>
+            <button class="tab-btn" data-sim="layer1_holdout">Layer 1 Holdout</button>
+            <button class="tab-btn" data-sim="layer2_intraday">Layer 2 場中5分足</button>
+          </div>
         </div>
       </div>
 
       <div class="sim-notice">
-        ⚠️ <strong>学習テスト専用（非本番）</strong>：初期資金300,000円・現物100株単元・往復コスト0.25%控除後の過去データ仮想取引です。将来の実運用利益を保証するものではありません。
+        ⚠️ <strong>学習テスト専用（非本番）／ 土日持ち越し禁止（月〜金完結）</strong>：初期資金300,000円・現物100株単元・往復コスト0.25%控除後の過去データ仮想取引です。1か月モードでは週ごとの損益を翌週資金へ複利引き継ぎし、ドローダウン後の回復非対称性も計測しています。
       </div>
 
       <div class="sim-layout">

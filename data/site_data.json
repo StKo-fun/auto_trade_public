@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_iso": "2026-12-11T16:16:45+09:00",
-    "generated_at_jst": "2026-12-11 16:16:45 JST",
+    "generated_at_iso": "2026-12-11T16:17:40+09:00",
+    "generated_at_jst": "2026-12-11 16:17:40 JST",
     "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
     "discord_retired": true,
     "auto_trade_commit": "bb44e97 feat(iter9): enforce no-weekend-carry (Mon-Fri) and dual 1W/1M 300k virtual sim"
@@ -12710,6 +12710,36 @@
     }
   ],
   "news_feed": [
+    {
+      "logged_at": "2026-12-11T16:17:40",
+      "published": "Fri, 11 Dec 2026 05:56:09 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛・国策",
+      "title": "企業版ふるさと納税活用型公民連携事業補助金 - 河内長野市",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "国策支援",
+        "地方創生"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC"
+      ],
+      "mentioned_companies": [],
+      "summary": "防衛関連補助金交付",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5HUG5xQkpjMHhfQW9rS18wNFU5T3k0bGRLWHdETnJRd1VEU3JELXpwenJiVHJKWVdwbVhqd3VlZElGWjNOem5SazF3ZkcwckRlNTlXdXdWOHBEbktkd2JzWDQtVmFIVjY1cnQ0?oc=5"
+    },
     {
       "logged_at": "2026-12-11T16:14:30",
       "published": "Fri, 11 Dec 2026 07:01:53 GMT",

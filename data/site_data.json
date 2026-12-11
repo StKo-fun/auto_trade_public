@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_iso": "2026-12-11T15:36:58+09:00",
-    "generated_at_jst": "2026-12-11 15:36:58 JST",
+    "generated_at_iso": "2026-12-11T15:40:16+09:00",
+    "generated_at_jst": "2026-12-11 15:40:16 JST",
     "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
     "discord_retired": true,
     "auto_trade_commit": "d856f3d feat(iter8): complete LGBM HPO Block 3 (L1) & Block 4 (L2 5-seed PF 1.05)"
@@ -11,8 +11,8 @@
     "detail": "2回で目標達成により終了しました。",
     "updated_at": "2026-12-11 12:41:10 JST",
     "agy_usage": {
-      "summary": "Gemini | 5時間枠: 残94% (リセット 12/11 17:32) / 週次枠: 残78% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
-      "five_hour_pct": 94.0,
+      "summary": "Gemini | 5時間枠: 残95% (リセット 12/11 17:32) / 週次枠: 残78% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
+      "five_hour_pct": 95.0,
       "five_hour_reset": "12/11 17:32",
       "weekly_pct": 78.0,
       "weekly_reset": "12/13 20:23"
@@ -10158,6 +10158,23 @@
     }
   ],
   "tdnet_feed": [
+    {
+      "logged_at": "2026-12-11T15:40:16",
+      "pub_time": "15:40",
+      "code": "5216",
+      "company": "倉元",
+      "title": "株主優待制度の廃止に関するお知らせ",
+      "category": "dividend",
+      "sentiment": "negative",
+      "impact_score": -3,
+      "summary": "株主優待制度廃止",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261211594964.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
     {
       "logged_at": "2026-12-11T15:32:29",
       "pub_time": "15:31",

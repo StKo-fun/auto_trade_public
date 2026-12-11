@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_iso": "2026-12-11T16:27:12+09:00",
-    "generated_at_jst": "2026-12-11 16:27:12 JST",
+    "generated_at_iso": "2026-12-11T16:28:50+09:00",
+    "generated_at_jst": "2026-12-11 16:28:50 JST",
     "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
     "discord_retired": true,
     "auto_trade_commit": "bb44e97 feat(iter9): enforce no-weekend-carry (Mon-Fri) and dual 1W/1M 300k virtual sim"
@@ -36,6 +36,7 @@
       "objective": "huber",
       "target_mode": "cs_raw_excess",
       "hold_days": 5,
+      "no_weekend_carry": true,
       "feature_count": 28,
       "feature_cols": [
         "op_rev_pct",
@@ -337,6 +338,7 @@
       "iteration": 9,
       "bar_interval": "5m",
       "target_mode": "excess_n225",
+      "no_weekend_carry": true,
       "feature_count": 29,
       "feature_cols": [
         "init_spike_pct",
@@ -687,11 +689,12 @@
       }
     },
     "holdout": {
-      "model_strategy": null,
-      "holdout_date_range": null,
-      "train_max_exit_date": null,
-      "holdout_liq_rows": null,
-      "pooled_rank_ic": null,
+      "model_strategy": "Iter9_L1_NoWknd_28f",
+      "holdout_date_range": "2026-08-10..2026-09-18",
+      "train_max_exit_date": "2026-08-07",
+      "holdout_liq_rows": 828,
+      "no_weekend_carry": true,
+      "pooled_rank_ic": -0.10713487686240292,
       "top": {
         "n": 59,
         "win_rate": 62.71186440677966,
@@ -729,9 +732,11 @@
   },
   "simulations_300k": {
     "is_backtest_virtual": true,
-    "disclaimer": "過去データを用いたモデル学習・検証用の仮想取引（初期資金30万円・現物100株・往復コスト0.25%控除）であり、本番売買の成績ではありません。",
+    "no_weekend_carry": true,
+    "disclaimer": "過去データを用いたモデル学習・検証用の仮想取引（初期資金30万円・現物100株・月〜金完結/土日持ち越しなし・往復コスト0.25%控除）であり、本番売買の成績ではありません。",
     "layer1_walk_forward": {
-      "label": "Layer 1 Walk-Forward OOS (65週)",
+      "label": "Layer 1 WF OOS（月〜金完結 21週）",
+      "span": "1w",
       "top": {
         "n_windows": 21,
         "n_active_windows": 17,
@@ -914,8 +919,276 @@
         }
       }
     },
+    "layer1_walk_forward_1m": {
+      "label": "Layer 1 WF OOS（1か月複利 11窓）",
+      "span": "1m",
+      "top": {
+        "n_windows": 11,
+        "n_active_windows": 11,
+        "mean_end_capital": 295641.28787712485,
+        "median_end_capital": 294453.16087984154,
+        "worst_month": 284984.41322839324,
+        "best_month": 317738.14386739495,
+        "worst_week": 284984.41322839324,
+        "best_week": 317738.14386739495,
+        "active_mean_end_capital": 295641.28787712485,
+        "active_median_end_capital": 294453.16087984154,
+        "avg_trades_per_month": 5.818181818181818,
+        "avg_trades_per_week": 5.818181818181818,
+        "win_month_rate": 27.27272727272727,
+        "win_week_rate": 27.27272727272727,
+        "max_intra_month_dd_pct": -5.935204981828232,
+        "no_weekend_carry": true,
+        "unique_stocks_traded": 35,
+        "unique_trades_count": 39,
+        "top_winners": [
+          {
+            "code": "6632",
+            "name": "ＪＶＣケンウッド",
+            "pnl_yen": 17746.0,
+            "ret_pct": 16.53,
+            "count": 1
+          },
+          {
+            "code": "8309",
+            "name": "三井住友トラストグループ",
+            "pnl_yen": 6182.0,
+            "ret_pct": 4.97,
+            "count": 1
+          },
+          {
+            "code": "6013",
+            "name": "タクマ",
+            "pnl_yen": 5664.0,
+            "ret_pct": 2.1,
+            "count": 1
+          }
+        ],
+        "top_losers": [
+          {
+            "code": "8714",
+            "name": "池田泉州ホールディングス",
+            "pnl_yen": -8458.0,
+            "ret_pct": -3.08,
+            "count": 3
+          },
+          {
+            "code": "4107",
+            "name": "伊勢化学工業",
+            "pnl_yen": -7517.0,
+            "ret_pct": -2.73,
+            "count": 1
+          },
+          {
+            "code": "8367",
+            "name": "南都銀行",
+            "pnl_yen": -7419.0,
+            "ret_pct": -4.25,
+            "count": 1
+          }
+        ],
+        "latest_week_summary": {
+          "period": "2026-07-10..2026-08-07",
+          "end_capital": 295283.0,
+          "pnl_yen": -4717.0,
+          "trades": [
+            {
+              "code": "6200",
+              "name": "インソース",
+              "entry_date": "07/22",
+              "shares": 100,
+              "invested": 65707.17236430958,
+              "pnl_yen": 2966.0,
+              "ret_pct": 4.51
+            },
+            {
+              "code": "8714",
+              "name": "池田泉州ホールディングス",
+              "entry_date": "07/29",
+              "shares": 100,
+              "invested": 102681.68415888515,
+              "pnl_yen": -8807.0,
+              "ret_pct": -8.58
+            },
+            {
+              "code": "8367",
+              "name": "南都銀行",
+              "entry_date": "07/29",
+              "shares": 100,
+              "invested": 174532.26222837792,
+              "pnl_yen": -5354.0,
+              "ret_pct": -3.07
+            },
+            {
+              "code": "7327",
+              "name": "第四北越フィナンシャルグループ",
+              "entry_date": "08/03",
+              "shares": 100,
+              "invested": 228195.28593500995,
+              "pnl_yen": 5236.0,
+              "ret_pct": 2.29
+            },
+            {
+              "code": "4689",
+              "name": "ＬＩＮＥヤフー",
+              "entry_date": "08/04",
+              "shares": 100,
+              "invested": 47058.75,
+              "pnl_yen": 1241.0,
+              "ret_pct": 2.64
+            }
+          ]
+        }
+      },
+      "base": {
+        "n_windows": 11,
+        "n_active_windows": 11,
+        "mean_end_capital": 286282.4218266555,
+        "median_end_capital": 286248.7833138383,
+        "worst_month": 261008.3044632016,
+        "best_month": 332560.2336864157,
+        "worst_week": 261008.3044632016,
+        "best_week": 332560.2336864157,
+        "active_mean_end_capital": 286282.4218266555,
+        "active_median_end_capital": 286248.7833138383,
+        "avg_trades_per_month": 14.909090909090908,
+        "avg_trades_per_week": 14.909090909090908,
+        "win_month_rate": 9.090909090909092,
+        "win_week_rate": 9.090909090909092,
+        "max_intra_month_dd_pct": -13.930991514139517,
+        "no_weekend_carry": true,
+        "unique_stocks_traded": 65,
+        "unique_trades_count": 83,
+        "top_winners": [
+          {
+            "code": "1939",
+            "name": "四電工",
+            "pnl_yen": 15399.0,
+            "ret_pct": 2.73,
+            "count": 3
+          },
+          {
+            "code": "1720",
+            "name": "東急建設",
+            "pnl_yen": 14674.0,
+            "ret_pct": 5.26,
+            "count": 2
+          },
+          {
+            "code": "1332",
+            "name": "ニッスイ",
+            "pnl_yen": 12145.0,
+            "ret_pct": 5.27,
+            "count": 2
+          }
+        ],
+        "top_losers": [
+          {
+            "code": "1723",
+            "name": "日本電技",
+            "pnl_yen": -29198.0,
+            "ret_pct": -8.05,
+            "count": 2
+          },
+          {
+            "code": "186A",
+            "name": "アストロスケールホールディングス",
+            "pnl_yen": -14391.0,
+            "ret_pct": -11.63,
+            "count": 1
+          },
+          {
+            "code": "2160",
+            "name": "ジーエヌアイグループ",
+            "pnl_yen": -14354.0,
+            "ret_pct": -5.34,
+            "count": 1
+          }
+        ],
+        "latest_week_summary": {
+          "period": "2026-07-10..2026-08-07",
+          "end_capital": 286249.0,
+          "pnl_yen": -13751.0,
+          "trades": [
+            {
+              "code": "3776",
+              "name": "ブロードバンドタワー",
+              "entry_date": "07/23",
+              "shares": 100,
+              "invested": 23729.625,
+              "pnl_yen": -159.0,
+              "ret_pct": -0.67
+            },
+            {
+              "code": "1723",
+              "name": "日本電技",
+              "entry_date": "07/27",
+              "shares": 100,
+              "invested": 245960.52150976402,
+              "pnl_yen": -32661.0,
+              "ret_pct": -13.28
+            },
+            {
+              "code": "2693",
+              "name": "ＹＫＴ",
+              "entry_date": "07/27",
+              "shares": 100,
+              "invested": 35143.875,
+              "pnl_yen": -4434.0,
+              "ret_pct": -12.62
+            },
+            {
+              "code": "1946",
+              "name": "トーエネック",
+              "entry_date": "07/30",
+              "shares": 100,
+              "invested": 196685.06355285645,
+              "pnl_yen": 5221.0,
+              "ret_pct": 2.65
+            },
+            {
+              "code": "2491",
+              "name": "バリューコマース",
+              "entry_date": "07/30",
+              "shares": 100,
+              "invested": 46858.5,
+              "pnl_yen": 382.0,
+              "ret_pct": 0.82
+            },
+            {
+              "code": "3911",
+              "name": "Ａｉｍｉｎｇ",
+              "entry_date": "07/30",
+              "shares": 100,
+              "invested": 19724.625,
+              "pnl_yen": -1348.0,
+              "ret_pct": -6.83
+            },
+            {
+              "code": "1514",
+              "name": "住石ホールディングス",
+              "entry_date": "08/03",
+              "shares": 100,
+              "invested": 60475.5,
+              "pnl_yen": -850.0,
+              "ret_pct": -1.41
+            },
+            {
+              "code": "1879",
+              "name": "新日本建設",
+              "entry_date": "08/03",
+              "shares": 100,
+              "invested": 209952.93283102004,
+              "pnl_yen": 10070.0,
+              "ret_pct": 4.8
+            }
+          ]
+        }
+      }
+    },
     "layer1_holdout": {
-      "label": "Layer 1 封印Holdout (25週)",
+      "label": "Layer 1 Holdout（月〜金完結 6週）",
+      "span": "1w",
       "top": {
         "n_windows": 6,
         "n_active_windows": 2,
@@ -1091,8 +1364,240 @@
         }
       }
     },
+    "layer1_holdout_1m": {
+      "label": "Layer 1 Holdout（1か月複利 10窓）",
+      "span": "1m",
+      "top": {
+        "n_windows": 10,
+        "n_active_windows": 7,
+        "mean_end_capital": 302470.2102948843,
+        "median_end_capital": 299382.0818595886,
+        "worst_month": 297026.60121917725,
+        "best_month": 319781.3642512695,
+        "worst_week": 297026.60121917725,
+        "best_week": 319781.3642512695,
+        "active_mean_end_capital": 303528.8718498346,
+        "active_median_end_capital": 298764.16371917725,
+        "avg_trades_per_month": 2.0,
+        "avg_trades_per_week": 2.0,
+        "win_month_rate": 28.57142857142857,
+        "win_week_rate": 28.57142857142857,
+        "max_intra_month_dd_pct": -0.9911329269409179,
+        "no_weekend_carry": true,
+        "unique_stocks_traded": 10,
+        "unique_trades_count": 10,
+        "top_winners": [
+          {
+            "code": "8358",
+            "name": "スルガ銀行",
+            "pnl_yen": 14595.0,
+            "ret_pct": 5.39,
+            "count": 1
+          },
+          {
+            "code": "2282",
+            "name": "日本ハム",
+            "pnl_yen": 9120.0,
+            "ret_pct": 4.54,
+            "count": 1
+          },
+          {
+            "code": "5019",
+            "name": "出光興産",
+            "pnl_yen": 6442.0,
+            "ret_pct": 4.95,
+            "count": 1
+          }
+        ],
+        "top_losers": [
+          {
+            "code": "6592",
+            "name": "マブチモーター",
+            "pnl_yen": -1394.0,
+            "ret_pct": -0.78,
+            "count": 1
+          },
+          {
+            "code": "7532",
+            "name": "パン・パシフィック・インターナショナルホールディングス",
+            "pnl_yen": -1236.0,
+            "ret_pct": -1.49,
+            "count": 1
+          },
+          {
+            "code": "7616",
+            "name": "コロワイド",
+            "pnl_yen": -415.0,
+            "ret_pct": -0.2,
+            "count": 1
+          }
+        ],
+        "latest_week_summary": {
+          "period": "2026-08-19..2026-09-15",
+          "end_capital": 298764.0,
+          "pnl_yen": -1236.0,
+          "trades": [
+            {
+              "code": "7532",
+              "name": "パン・パシフィック・インターナショナルホールディングス",
+              "entry_date": "08/19",
+              "shares": 100,
+              "invested": 82953.5625,
+              "pnl_yen": -1236.0,
+              "ret_pct": -1.49
+            }
+          ]
+        }
+      },
+      "base": {
+        "n_windows": 10,
+        "n_active_windows": 10,
+        "mean_end_capital": 261527.26344484338,
+        "median_end_capital": 260071.18452240602,
+        "worst_month": 241253.18740227132,
+        "best_month": 293249.09663881373,
+        "worst_week": 241253.18740227132,
+        "best_week": 293249.09663881373,
+        "active_mean_end_capital": 261527.26344484338,
+        "active_median_end_capital": 260071.18452240602,
+        "avg_trades_per_month": 14.0,
+        "avg_trades_per_week": 14.0,
+        "win_month_rate": 0.0,
+        "win_week_rate": 0.0,
+        "max_intra_month_dd_pct": -19.962863180587156,
+        "no_weekend_carry": true,
+        "unique_stocks_traded": 37,
+        "unique_trades_count": 37,
+        "top_winners": [
+          {
+            "code": "8358",
+            "name": "スルガ銀行",
+            "pnl_yen": 14595.0,
+            "ret_pct": 5.39,
+            "count": 1
+          },
+          {
+            "code": "3076",
+            "name": "あい　ホールディングス",
+            "pnl_yen": 9480.0,
+            "ret_pct": 3.34,
+            "count": 1
+          },
+          {
+            "code": "2282",
+            "name": "日本ハム",
+            "pnl_yen": 9120.0,
+            "ret_pct": 4.54,
+            "count": 1
+          }
+        ],
+        "top_losers": [
+          {
+            "code": "2108",
+            "name": "日本甜菜製糖",
+            "pnl_yen": -13899.0,
+            "ret_pct": -6.96,
+            "count": 1
+          },
+          {
+            "code": "3539",
+            "name": "ＪＭホールディングス",
+            "pnl_yen": -6949.0,
+            "ret_pct": -4.85,
+            "count": 1
+          },
+          {
+            "code": "6196",
+            "name": "ストライクグループ",
+            "pnl_yen": -6503.0,
+            "ret_pct": -4.7,
+            "count": 1
+          }
+        ],
+        "latest_week_summary": {
+          "period": "2026-08-24..2026-09-18",
+          "end_capital": 243285.0,
+          "pnl_yen": -56715.0,
+          "trades": [
+            {
+              "code": "3539",
+              "name": "ＪＭホールディングス",
+              "entry_date": "09/04",
+              "shares": 100,
+              "invested": 143178.75,
+              "pnl_yen": -6949.0,
+              "ret_pct": -4.85
+            },
+            {
+              "code": "7279",
+              "name": "ハイレックスコーポレーション",
+              "entry_date": "09/07",
+              "shares": 100,
+              "invested": 260843.4807318801,
+              "pnl_yen": -18815.0,
+              "ret_pct": -7.21
+            },
+            {
+              "code": "3083",
+              "name": "スターシーズ",
+              "entry_date": "09/09",
+              "shares": 100,
+              "invested": 125056.125,
+              "pnl_yen": -812.0,
+              "ret_pct": -0.65
+            },
+            {
+              "code": "6966",
+              "name": "三井ハイテック",
+              "entry_date": "09/10",
+              "shares": 100,
+              "invested": 95819.625,
+              "pnl_yen": -7511.0,
+              "ret_pct": -7.84
+            },
+            {
+              "code": "4599",
+              "name": "ステムリム",
+              "entry_date": "09/10",
+              "shares": 100,
+              "invested": 23929.875,
+              "pnl_yen": -3256.0,
+              "ret_pct": -13.61
+            },
+            {
+              "code": "9603",
+              "name": "エイチ・アイ・エス",
+              "entry_date": "09/14",
+              "shares": 100,
+              "invested": 111322.77067918044,
+              "pnl_yen": 404.0,
+              "ret_pct": 0.36
+            },
+            {
+              "code": "4996",
+              "name": "クミアイ化学工業",
+              "entry_date": "09/14",
+              "shares": 100,
+              "invested": 65059.82044929655,
+              "pnl_yen": 1401.0,
+              "ret_pct": 2.15
+            },
+            {
+              "code": "2353",
+              "name": "日本駐車場開発",
+              "entry_date": "09/14",
+              "shares": 100,
+              "invested": 27033.75,
+              "pnl_yen": 132.0,
+              "ret_pct": 0.49
+            }
+          ]
+        }
+      }
+    },
     "layer2_intraday": {
-      "label": "Layer 2 場中5分足 (直近OOS)",
+      "label": "Layer 2 場中5分足（1週間 9週）",
+      "span": "1w",
       "top": {
         "n_windows": 9,
         "n_active_windows": 9,
@@ -1331,6 +1836,294 @@
               "invested": 126000.0,
               "pnl_yen": 3185.0,
               "ret_pct": 2.53
+            }
+          ]
+        }
+      }
+    },
+    "layer2_intraday_1m": {
+      "label": "Layer 2 場中5分足（1か月複利）",
+      "span": "1m",
+      "top": {
+        "span_days": 13,
+        "n_windows": 1,
+        "n_active_windows": 1,
+        "mean_end_capital": 288989.80000305176,
+        "median_end_capital": 288989.80000305176,
+        "worst_month": 288989.80000305176,
+        "best_month": 288989.80000305176,
+        "active_mean_end_capital": 288989.80000305176,
+        "active_median_end_capital": 288989.80000305176,
+        "win_month_rate": 0.0,
+        "max_intra_month_dd_pct": -4.498066665649414,
+        "avg_trades_per_month": 13.0,
+        "unique_stocks_traded": 13,
+        "unique_trades_count": 13,
+        "top_winners": [
+          {
+            "code": "9934",
+            "name": "因幡電機産業",
+            "pnl_yen": 2828.0,
+            "ret_pct": 1.05,
+            "count": 1
+          },
+          {
+            "code": "2438",
+            "name": "アスカネット",
+            "pnl_yen": 1911.0,
+            "ret_pct": 2.53,
+            "count": 1
+          },
+          {
+            "code": "4441",
+            "name": "トビラシステムズ",
+            "pnl_yen": 620.0,
+            "ret_pct": 0.41,
+            "count": 1
+          }
+        ],
+        "top_losers": [
+          {
+            "code": "6473",
+            "name": "ジェイテクト",
+            "pnl_yen": -7182.0,
+            "ret_pct": -3.72,
+            "count": 1
+          },
+          {
+            "code": "5707",
+            "name": "東邦亜鉛",
+            "pnl_yen": -2042.0,
+            "ret_pct": -3.6,
+            "count": 1
+          },
+          {
+            "code": "166A",
+            "name": "タスキホールディングス",
+            "pnl_yen": -1760.0,
+            "ret_pct": -1.69,
+            "count": 1
+          }
+        ],
+        "latest_month_summary": {
+          "period": "2026-11-24..2026-12-10",
+          "end_capital": 288990.0,
+          "pnl_yen": -11010.0,
+          "max_dd_pct": -4.5,
+          "trades": [
+            {
+              "code": "9385",
+              "name": "ショーエイコーポレーション",
+              "entry_date": "11/24 11:20",
+              "shares": 100,
+              "invested": 66700.0,
+              "pnl_yen": -267.0,
+              "ret_pct": -0.4
+            },
+            {
+              "code": "6473",
+              "name": "ジェイテクト",
+              "entry_date": "11/26 09:15",
+              "shares": 100,
+              "invested": 192850.0,
+              "pnl_yen": -7182.0,
+              "ret_pct": -3.72
+            },
+            {
+              "code": "166A",
+              "name": "タスキホールディングス",
+              "entry_date": "11/26 09:40",
+              "shares": 100,
+              "invested": 103900.0,
+              "pnl_yen": -1760.0,
+              "ret_pct": -1.69
+            },
+            {
+              "code": "3003",
+              "name": "ヒューリック",
+              "entry_date": "11/30 09:55",
+              "shares": 100,
+              "invested": 197100.0,
+              "pnl_yen": -1743.0,
+              "ret_pct": -0.88
+            },
+            {
+              "code": "9934",
+              "name": "因幡電機産業",
+              "entry_date": "12/01 09:15",
+              "shares": 100,
+              "invested": 268900.0,
+              "pnl_yen": 2828.0,
+              "ret_pct": 1.05
+            },
+            {
+              "code": "5707",
+              "name": "東邦亜鉛",
+              "entry_date": "12/02 09:15",
+              "shares": 100,
+              "invested": 56800.0,
+              "pnl_yen": -2042.0,
+              "ret_pct": -3.6
+            },
+            {
+              "code": "6656",
+              "name": "インスペック",
+              "entry_date": "12/02 10:05",
+              "shares": 100,
+              "invested": 57000.0,
+              "pnl_yen": -1242.0,
+              "ret_pct": -2.18
+            },
+            {
+              "code": "8001",
+              "name": "伊藤忠商事",
+              "entry_date": "12/04 11:05",
+              "shares": 100,
+              "invested": 234950.0,
+              "pnl_yen": -287.0,
+              "ret_pct": -0.12
+            }
+          ]
+        }
+      },
+      "base": {
+        "span_days": 15,
+        "n_windows": 1,
+        "n_active_windows": 1,
+        "mean_end_capital": 283659.25,
+        "median_end_capital": 283659.25,
+        "worst_month": 283659.25,
+        "best_month": 283659.25,
+        "active_mean_end_capital": 283659.25,
+        "active_median_end_capital": 283659.25,
+        "win_month_rate": 0.0,
+        "max_intra_month_dd_pct": -7.687825230611445,
+        "avg_trades_per_month": 32.0,
+        "unique_stocks_traded": 31,
+        "unique_trades_count": 32,
+        "top_winners": [
+          {
+            "code": "195A",
+            "name": "ＭＵＳＣＡＴ　ＧＲＯＵＰ",
+            "pnl_yen": 9182.0,
+            "ret_pct": 10.55,
+            "count": 1
+          },
+          {
+            "code": "4658",
+            "name": "日本空調サービス",
+            "pnl_yen": 4604.0,
+            "ret_pct": 2.91,
+            "count": 1
+          },
+          {
+            "code": "4884",
+            "name": "クリングルファーマ",
+            "pnl_yen": 4067.0,
+            "ret_pct": 7.63,
+            "count": 1
+          }
+        ],
+        "top_losers": [
+          {
+            "code": "6473",
+            "name": "ジェイテクト",
+            "pnl_yen": -7182.0,
+            "ret_pct": -3.72,
+            "count": 1
+          },
+          {
+            "code": "7380",
+            "name": "十六フィナンシャルグループ",
+            "pnl_yen": -6836.0,
+            "ret_pct": -3.19,
+            "count": 1
+          },
+          {
+            "code": "298A",
+            "name": "ＧＶＡ　ＴＥＣＨ",
+            "pnl_yen": -6216.0,
+            "ret_pct": -9.25,
+            "count": 1
+          }
+        ],
+        "latest_month_summary": {
+          "period": "2026-11-19..2026-12-10",
+          "end_capital": 283659.0,
+          "pnl_yen": -16341.0,
+          "max_dd_pct": -7.69,
+          "trades": [
+            {
+              "code": "4712",
+              "name": "ＫｅｙＨｏｌｄｅｒ",
+              "entry_date": "11/19 09:15",
+              "shares": 100,
+              "invested": 112100.0,
+              "pnl_yen": -3680.0,
+              "ret_pct": -3.28
+            },
+            {
+              "code": "4884",
+              "name": "クリングルファーマ",
+              "entry_date": "11/19 09:20",
+              "shares": 100,
+              "invested": 53300.0,
+              "pnl_yen": 4067.0,
+              "ret_pct": 7.63
+            },
+            {
+              "code": "8508",
+              "name": "Ｊトラスト",
+              "entry_date": "11/19 09:30",
+              "shares": 100,
+              "invested": 68300.0,
+              "pnl_yen": -71.0,
+              "ret_pct": -0.1
+            },
+            {
+              "code": "3968",
+              "name": "セグエグループ",
+              "entry_date": "11/24 09:15",
+              "shares": 100,
+              "invested": 79900.0,
+              "pnl_yen": -2300.0,
+              "ret_pct": -2.88
+            },
+            {
+              "code": "6099",
+              "name": "エラン",
+              "entry_date": "11/24 09:25",
+              "shares": 100,
+              "invested": 79300.0,
+              "pnl_yen": -1698.0,
+              "ret_pct": -2.14
+            },
+            {
+              "code": "4840",
+              "name": "トライアイズ",
+              "entry_date": "11/24 09:40",
+              "shares": 100,
+              "invested": 87500.0,
+              "pnl_yen": -4019.0,
+              "ret_pct": -4.59
+            },
+            {
+              "code": "6473",
+              "name": "ジェイテクト",
+              "entry_date": "11/26 09:15",
+              "shares": 100,
+              "invested": 192850.0,
+              "pnl_yen": -7182.0,
+              "ret_pct": -3.72
+            },
+            {
+              "code": "4572",
+              "name": "カルナバイオサイエンス",
+              "entry_date": "11/26 09:45",
+              "shares": 300,
+              "invested": 94500.0,
+              "pnl_yen": 2764.0,
+              "ret_pct": 2.92
             }
           ]
         }

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_iso": "2026-12-11T16:11:33+09:00",
-    "generated_at_jst": "2026-12-11 16:11:33 JST",
+    "generated_at_iso": "2026-12-11T16:16:45+09:00",
+    "generated_at_jst": "2026-12-11 16:16:45 JST",
     "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
     "discord_retired": true,
     "auto_trade_commit": "bb44e97 feat(iter9): enforce no-weekend-carry (Mon-Fri) and dual 1W/1M 300k virtual sim"
@@ -12710,6 +12710,26 @@
     }
   ],
   "news_feed": [
+    {
+      "logged_at": "2026-12-11T16:14:30",
+      "published": "Fri, 11 Dec 2026 07:01:53 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "nan",
+      "title": "2026年度上原記念生命科学財団 上原賞受賞者及び各種助成金受領者決定のお知らせ - 大正製薬",
+      "actor": "other",
+      "stance": "neutral",
+      "surprise_level": 0,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [],
+      "related_tickers": [],
+      "mentioned_companies": [],
+      "summary": "防衛関連なし、生命科学賞受賞",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE13RWNTQXZIMW1OYjVlV2xSdVFvRWQtSVZfVEJ4V1FINUlmeDlLVE5VSWVIeThvSTlHV0VCRG05LUstcFJMTFhyQ0hJMzV2YklqazFpUWdRQV9PUGl3SllPMWtTNHNWSUtKLVE?oc=5"
+    },
     {
       "logged_at": "2026-12-11T16:01:06",
       "published": "Fri, 11 Dec 2026 00:57:34 GMT",

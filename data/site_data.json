@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_iso": "2026-12-11T15:40:16+09:00",
-    "generated_at_jst": "2026-12-11 15:40:16 JST",
+    "generated_at_iso": "2026-12-11T15:45:23+09:00",
+    "generated_at_jst": "2026-12-11 15:45:23 JST",
     "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
     "discord_retired": true,
     "auto_trade_commit": "d856f3d feat(iter8): complete LGBM HPO Block 3 (L1) & Block 4 (L2 5-seed PF 1.05)"
@@ -10158,6 +10158,57 @@
     }
   ],
   "tdnet_feed": [
+    {
+      "logged_at": "2026-12-11T15:45:23",
+      "pub_time": "15:45",
+      "code": "3733",
+      "company": "ソフトウェアＳ",
+      "title": "2026年10月期決算短信〔日本基準〕（連結）",
+      "category": "earnings",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "決算内容は前年期比で売上高+8.0%、営業利益-3.1%、純利益-5.0%",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594554.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-11T15:45:20",
+      "pub_time": "15:45",
+      "code": "3733",
+      "company": "ソフトウェアＳ",
+      "title": "配当予想の修正に関するお知らせ",
+      "category": "dividend",
+      "sentiment": "positive",
+      "impact_score": 2,
+      "summary": "増配決定",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594560.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-11T15:45:19",
+      "pub_time": "15:45",
+      "code": "4976",
+      "company": "ドライルーブ",
+      "title": "剰余金の配当（中間配当）および 期末配当予想の修正に関するお知らせ",
+      "category": "dividend",
+      "sentiment": "positive",
+      "impact_score": 2,
+      "summary": "記念配当実施、配当変化+1",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594808.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
     {
       "logged_at": "2026-12-11T15:40:16",
       "pub_time": "15:40",

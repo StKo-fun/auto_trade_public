@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_iso": "2026-12-11T15:31:52+09:00",
-    "generated_at_jst": "2026-12-11 15:31:52 JST",
+    "generated_at_iso": "2026-12-11T15:36:58+09:00",
+    "generated_at_jst": "2026-12-11 15:36:58 JST",
     "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
     "discord_retired": true,
     "auto_trade_commit": "d856f3d feat(iter8): complete LGBM HPO Block 3 (L1) & Block 4 (L2 5-seed PF 1.05)"
@@ -10158,6 +10158,23 @@
     }
   ],
   "tdnet_feed": [
+    {
+      "logged_at": "2026-12-11T15:32:29",
+      "pub_time": "15:31",
+      "code": "5250",
+      "company": "ＧＭＯプライム",
+      "title": "通期業績予想の修正に関するお知らせ",
+      "category": "earnings",
+      "sentiment": "positive",
+      "impact_score": 2,
+      "summary": "業績予想修正、利益上方修正",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261211595196.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
     {
       "logged_at": "2026-12-11T15:31:52",
       "pub_time": "15:30",

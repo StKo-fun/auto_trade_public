@@ -1,15 +1,15 @@
 {
   "meta": {
-    "generated_at_iso": "2026-12-11T16:54:14+09:00",
-    "generated_at_jst": "2026-12-11 16:54:14 JST",
+    "generated_at_iso": "2026-12-11T16:54:21+09:00",
+    "generated_at_jst": "2026-12-11 16:54:21 JST",
     "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
     "discord_retired": true,
     "auto_trade_commit": "1105922 feat(iter10): NoWknd L1 gap/SL+LGBM HPO (PF 1.90, 1M 304.6k) & L2 Compact-20 HPO (PF 1.27)"
   },
   "system_status": {
-    "event": "ループ実行完了 (1/30) - 19.6分",
-    "detail": "**最新コミット:** `1105922 feat(iter10): NoWknd L1 gap/SL+LGBM HPO (PF 1.90, 1M 304.6k) & L2 Compact-20 HPO (PF 1.27)`\n**ログ:** `agy_iter_20261211_163431.log`\n\n**出力末尾:**\n```\n](file:///C:/auto_trade/EXPERIMENT_LOG.md) 追記完了、`auto_trade` コミット完了（`1105922`）。\n  - `utils/notify_discord.py` の `send_iteration_report()`（内部で [publish_site.py](file:///C:/auto_trade/utils/publish_site.py) を実行）により `auto_trade_public`（[site_data.json](file:///[LOCAL_PATH]/Documents/%E8%A3%BD%E4%BD%9C/auto_trade_public/data/site_data.json) / `site_data.js`、`agy usage` テレメトリ・全8ブロックHPO・1W/1M 30万円仮想取引データ）を更新・Git Push 完了（`e5bca7e`）を確認しました。\n\nオフライン仕様要件・全段階HPO・土日持ち越しゼロ・1か月複利安定化を高水準で完遂し、これ以上のオフライン反復探索は多重検定過学習リスクを高めるため、ここで完了とします。\n\n[ALL_DONE]\n\nroot agent idle; waiting for 1 background task(s) to finish\n```\n**残りリソース:**\n```\nGemini Models\tWeekly Limit Remaining\t77%\t2026-12-13T11:23:55Z\nGemini Models\tFive Hour Limit Remaining\t91%\t2026-12-11T08:32:10Z\nClaude and GPT models\tWeekly Limit Remaining\t50%\t2026-12-13T11:45:43Z\nClaude and GPT models\tFive Hour Limit Remaining\t100%\n```",
-    "updated_at": "2026-12-11 16:54:14 JST",
+    "event": "学習ループ完了",
+    "detail": "1回で目標達成により終了しました。",
+    "updated_at": "2026-12-11 16:54:21 JST",
     "agy_usage": {
       "summary": "Gemini | 5時間枠: 残91% (リセット 12/11 17:32) / 週次枠: 残77% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
       "five_hour_pct": 91.0,

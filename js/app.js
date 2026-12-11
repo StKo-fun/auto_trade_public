@@ -165,11 +165,11 @@
       <div class="sim-metrics-grid">
         <div class="mini-box">
           <div class="lbl">Top選定 平均終了資金</div>
-          <div class="val ${meanCap >= 300000 ? "pos" : "neg"}">${fmtYen(meanCap)} <span style="font-size:0.74rem">(${fmtPct((meanCap / 300000 - 1) * 100)})</span></div>
+          <div class="val ${meanCap >= 300000 ? "pos" : "neg"}">${fmtYen(meanCap)} <span class="val-sub">(${fmtPct((meanCap / 300000 - 1) * 100)})</span></div>
         </div>
         <div class="mini-box">
           <div class="lbl">Top選定 中央値</div>
-          <div class="val ${medCap >= 300000 ? "pos" : "neg"}">${fmtYen(medCap)} <span style="font-size:0.74rem">(${fmtPct((medCap / 300000 - 1) * 100)})</span></div>
+          <div class="val ${medCap >= 300000 ? "pos" : "neg"}">${fmtYen(medCap)} <span class="val-sub">(${fmtPct((medCap / 300000 - 1) * 100)})</span></div>
         </div>
         <div class="mini-box">
           <div class="lbl">${is1m ? "月間最大DD（複利）" : "無選別Base平均との差"}</div>
@@ -207,9 +207,11 @@
             <div class="stock-left">
               <span class="stock-code">${esc(s.code)}</span>
               <span class="stock-name" title="${esc(s.name || "")}">${esc(s.name || "")}</span>
-              <span class="stock-cnt">(${s.count || 1}回)</span>
             </div>
-            <div class="mono stock-right ${isWin ? "pos" : "neg"}">${fmtSignedYen(s.pnl_yen)} (${fmtPct(s.ret_pct, 1)})</div>
+            <div class="stock-bottom">
+              <span class="stock-cnt">${s.count || 1}回</span>
+              <span class="mono stock-right ${isWin ? "pos" : "neg"}">${fmtSignedYen(s.pnl_yen)} (${fmtPct(s.ret_pct, 1)})</span>
+            </div>
           </div>`
             )
             .join("")
@@ -263,16 +265,13 @@
             .map(
               (t) => `
             <div class="mobile-ledger-item">
-              <div class="ml-top">
-                <div class="stock-left">
-                  <span class="stock-code">${esc(t.code)}</span>
-                  <span class="stock-name">${esc(t.name || "-")}</span>
-                </div>
-                <div class="mono stock-right ${Number(t.pnl_yen) >= 0 ? "pos" : "neg"}">${fmtSignedYen(t.pnl_yen)} (${fmtPct(t.ret_pct, 1)})</div>
+              <div class="ml-head">
+                <span class="stock-code">${esc(t.code)}</span>
+                <span class="ml-name">${esc(t.name || "-")}</span>
               </div>
               <div class="ml-meta">
-                <span>${esc(t.entry_date)}</span>
-                <span>${Number(t.shares || 100).toLocaleString()}株 / ${fmtYen(t.invested)}</span>
+                <span>${esc(t.entry_date)} ｜ ${Number(t.shares || 100).toLocaleString()}株 / ${fmtYen(t.invested)}</span>
+                <span class="mono stock-right ${Number(t.pnl_yen) >= 0 ? "pos" : "neg"}">${fmtSignedYen(t.pnl_yen)} (${fmtPct(t.ret_pct, 1)})</span>
               </div>
             </div>`
             )
@@ -327,6 +326,25 @@
         .map(([k, v]) => `<span class="hpo-chip">${esc(k)}=${esc(v)}</span>`)
         .join("");
 
+    const mobileHpoCards = trials
+      .slice(0, 8)
+      .map(
+        (t) => `
+        <div class="mobile-hpo-item ${t.is_selected ? "selected-row" : ""}">
+          <div class="mhpo-top">
+            <span class="mono" style="font-weight:700">PF ${fmtNum(t.top_pf)} <span style="color:var(--text-dim);font-weight:400">/ IC ${fmtNum(t.pooled_rank_ic, 4)}</span></span>
+            <span>${t.is_selected ? '<span class="pos" style="font-weight:700">★ ADOPTED</span>' : t.monotonic ? '<span class="pos">PASS</span>' : '<span class="neg">FAIL</span>'}</span>
+          </div>
+          <div class="mhpo-metrics mono">
+            <span class="${Number(t.top_net_ret) >= 0 ? "pos" : "neg"}">Net ${fmtPct(t.top_net_ret)}</span>
+            <span class="${Number(t.top_ex_n225) >= 0 ? "pos" : "neg"}">Ex ${fmtPct(t.top_ex_n225)}</span>
+            <span>30万 ${fmtYen(t.sim_300k_mean)}</span>
+          </div>
+          <div class="mhpo-params">${formatParamChips(t.params)}</div>
+        </div>`
+      )
+      .join("");
+
     el.innerHTML = `
       <div class="card-title">LightGBM グリッドサーチ結果 — ${esc(blk.block_name || "")}</div>
       <div class="hpo-tabs" id="hpo-tabs">${tabsHtml}</div>
@@ -357,6 +375,7 @@
           </tbody>
         </table>
       </div>
+      <div class="mobile-hpo-list">${mobileHpoCards}</div>
     `;
 
     el.querySelector("#hpo-tabs")?.addEventListener("click", (e) => {

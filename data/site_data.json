@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_iso": "2026-12-11T12:41:11+09:00",
-    "generated_at_jst": "2026-12-11 12:41:11 JST",
+    "generated_at_iso": "2026-12-11T13:48:34+09:00",
+    "generated_at_jst": "2026-12-11 13:48:34 JST",
     "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
     "discord_retired": true,
     "auto_trade_commit": "d856f3d feat(iter8): complete LGBM HPO Block 3 (L1) & Block 4 (L2 5-seed PF 1.05)"
@@ -11,8 +11,8 @@
     "detail": "2回で目標達成により終了しました。",
     "updated_at": "2026-12-11 12:41:10 JST",
     "agy_usage": {
-      "summary": "Gemini | 5時間枠: 残98% (リセット 12/11 17:32) / 週次枠: 残79% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
-      "five_hour_pct": 98.0,
+      "summary": "Gemini | 5時間枠: 残97% (リセット 12/11 17:32) / 週次枠: 残79% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
+      "five_hour_pct": 97.0,
       "five_hour_reset": "12/11 17:32",
       "weekly_pct": 79.0,
       "weekly_reset": "12/13 20:23"
@@ -10162,6 +10162,74 @@
   ],
   "tdnet_feed": [
     {
+      "logged_at": "2026-12-11T13:30:06",
+      "pub_time": "13:30",
+      "code": "3419",
+      "company": "アートグリーン",
+      "title": "2026年10月期　決算短信〔日本基準〕(連結)",
+      "category": "earnings",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "決算内容は前年同期比で改善",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261211594929.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-11T13:30:05",
+      "pub_time": "13:30",
+      "code": "3419",
+      "company": "アートグリーン",
+      "title": "連結業績予想と実績値との差異及び通期個別実績値と前期実績値との差異に関するお知らせ",
+      "category": "earnings",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "業績予想と実績の差異、売上高は上回るが利益は下回る",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261211594942.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-11T13:00:12",
+      "pub_time": "13:00",
+      "code": "3657",
+      "company": "ポールＨＤ",
+      "title": "2027年１月期　第３四半期決算短信〔日本基準〕（連結）",
+      "category": "earnings",
+      "sentiment": "positive",
+      "impact_score": 2,
+      "summary": "四半期純利益回復、業績予想上方修正",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261211595032.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-11T13:00:10",
+      "pub_time": "13:00",
+      "code": "3657",
+      "company": "ポールＨＤ",
+      "title": "特別利益の計上見込み及び通期連結業績予想の修正（上方修正）に関するお知らせ",
+      "category": "earnings",
+      "sentiment": "positive",
+      "impact_score": 4,
+      "summary": "業績予想上方修正57.1%",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261211595051.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
       "logged_at": "2026-12-11T12:30:05",
       "pub_time": "12:30",
       "code": "5619",
@@ -10996,6 +11064,431 @@
     }
   ],
   "news_feed": [
+    {
+      "logged_at": "2026-12-11T13:48:33",
+      "published": "Fri, 11 Dec 2026 04:30:43 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "米国金利政策",
+      "title": "米積極利上げが景気減速招く恐れ 株と商品に売り圧力 安全資産に買い - みんかぶ FX/為替",
+      "actor": "FED",
+      "stance": "hawkish",
+      "surprise_level": 2,
+      "nikkei_bias": "bearish",
+      "fx_bias": "yen_weak",
+      "impact_score": -2,
+      "positive_sectors": [
+        "輸出",
+        "銀行"
+      ],
+      "negative_sectors": [
+        "グロース",
+        "半導体"
+      ],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上"
+      ],
+      "mentioned_companies": [],
+      "summary": "米利上げで株・商品売られ安全資産買い",
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9qZmZmek9fUzh0WlgtWDVXaXRLNEsxMW1oZ3Vjc1JrcndrMlNwaEt3a0cwaXByQzBESDU0ZGExSHRhc1EtQU1BQQ?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T13:44:32",
+      "published": "Fri, 11 Dec 2026 02:12:16 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "日米貿易摩擦",
+      "title": "国益の相違「当然あり得る」と経産相、米の資金拠出要請に抗議との報道で - Reuters",
+      "actor": "JP_GOV",
+      "stance": "bearish_risk",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bearish",
+      "fx_bias": "neutral",
+      "impact_score": -3,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "輸出",
+        "製造",
+        "輸出入"
+      ],
+      "related_tickers": [],
+      "mentioned_companies": [],
+      "summary": "日米貿易摩擦激化",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9Ebk9naTlLaVVMT1o5ZkFBdHhvRHJ4OEtMWlNuNGsta3phbm9HZkRxX1FSZFlWbGVfZ2JMcHE2MUtZeWFZSVVYR0ZyMUc5SUo4ZTN4dUVDM3hBOFFQZmRsYzFBRGM0ekVpTkYycDgwUVlqTjY2bVVPZy10ZlJnU2M?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T13:38:22",
+      "published": "Fri, 11 Dec 2026 04:04:00 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "金融政策",
+      "title": "正気でない トランプ氏がFRB批判 - Yahoo!ニュース",
+      "actor": "US_JP",
+      "stance": "neutral",
+      "surprise_level": 1,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [],
+      "related_tickers": [],
+      "mentioned_companies": [],
+      "summary": "トランプ氏がFRB批判",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8xRlpTSjZiZlNqMUkwUVBERS1aeGV4ZlIwSDh6cjktTmlSeEZBbVA3R3R0cERfVE1TOXNBbFhsd1BNQmFMVnc3WDhBZEswV0Va?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T13:32:13",
+      "published": "Fri, 11 Dec 2026 02:12:34 GMT",
+      "feed_tag": "tech_industry",
+      "news_type": "tech_industry",
+      "theme": "医薬品",
+      "title": "優れた医薬品の日本での継続供給確保のため「新薬の評価充実」と「特許期間中の薬価維持」が必要と製薬メーカー強調―中医協（2） | GemMed | データが拓く新時代医療 - GemMed",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "医薬品",
+        "製薬",
+        "特許"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "4519 中外製薬",
+        "4568 第一三共",
+        "4502 武田薬品"
+      ],
+      "mentioned_companies": [],
+      "summary": "製薬メーカー、薬価維持と新薬評価を求める",
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBhVjZCYnI0SUc5V1ZYRGtUYWpJNGtkNDI0QW9MZ3VlajdxdnZ4Z2Z0VnBKT29JQmRLd3RUNDVEeHZLOGl4ZG1meg?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T13:29:03",
+      "published": "Thu, 10 Dec 2026 22:25:00 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "貿易摩擦",
+      "title": "米11月財政赤字1,830億ドル、関税収入35%減で歳入基盤に綻び - BigGo ファイナンス",
+      "actor": "US_JP",
+      "stance": "bearish_risk",
+      "surprise_level": 2,
+      "nikkei_bias": "sector_bearish",
+      "fx_bias": "neutral",
+      "impact_score": -2,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "輸出",
+        "製造業",
+        "外貨"
+      ],
+      "related_tickers": [
+        "7203 トヨタ",
+        "7267 ホンダ",
+        "6902 デンソー",
+        "6758 ソニーG"
+      ],
+      "mentioned_companies": [],
+      "summary": "米関税収入減で歳入基盤に懸念",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1vY1ZZaF9SaVZNR3VPLXMxR0RlRGd4TWUwWl8wMWstOTBNTUkyWDJ3c3p3amo5dUlRSTF6MFlESlZ5c2llUmV1czJLandFNGxMc3JzTVlJQk1hSTFCUE90ejlUTlhqNXpqSVhIN0lZaWctMDYw?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T13:25:55",
+      "published": "Fri, 11 Dec 2026 03:33:34 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛",
+      "title": "来年度からの5年間防衛費めぐり 高市総理「具体的かつ現実的な検討のもと、必要な能力や事業を積み上げている」 財源議論も強調 - TBS NEWS DIG",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "重工",
+        "造船"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC",
+        "7004 カナデビア"
+      ],
+      "mentioned_companies": [],
+      "summary": "防衛費増強と財源議論強調",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9Jc1paQUczWm5tZk9vWWxGRzRWQU9XU1RXM01pdEVianNPMzFwYWRxaEpUeUYyVVdkNzNTN3JlQjNKYkhvbDBIVlFVRzV6dnhGSzY0SHNNOA?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T13:19:46",
+      "published": "Fri, 11 Dec 2026 03:12:00 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "金利政策",
+      "title": "日銀、政策金利1.5％程度に引き上げの公算 来週の金融政策決定会合で（2026年12月10日掲載） - 日テレNEWS NNN",
+      "actor": "BOJ",
+      "stance": "hawkish",
+      "surprise_level": 3,
+      "nikkei_bias": "bearish",
+      "fx_bias": "yen_strong",
+      "impact_score": -3,
+      "positive_sectors": [
+        "銀行",
+        "保険"
+      ],
+      "negative_sectors": [
+        "不動産",
+        "輸出"
+      ],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上",
+        "8801 三井不動産",
+        "8802 三菱地所"
+      ],
+      "mentioned_companies": [],
+      "summary": "日銀、政策金利1.5％程度引き上げ",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9qSFV4a2tZSEliNEpHYllIV2tWb2dQOEp2bV92QjRXRXc5Y29VZ09ueW5pTlc1b3ZVeWhnTU1GOUJJT215djdjNm5lRzRyRHoyY0JKU3hQNlByRjlnYlV0eTc5NTA5UkFfV2FEa1NVZmJ6Q0VRSnFvYTVYUTQ?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T13:19:45",
+      "published": "Thu, 10 Dec 2026 23:54:00 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "金利政策",
+      "title": "トランプ米大統領、利上げに「失望」 ＦＲＢ議長の非難避ける - 時事ドットコム",
+      "actor": "US_JP",
+      "stance": "neutral",
+      "surprise_level": 1,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上"
+      ],
+      "mentioned_companies": [],
+      "summary": "トランプ、FRB利上げに失望",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBSa210aFJnSWRyei1ISUMzT0dSMmZtT2FpeWk4RmhuOTRHRnhiNTRnWTdMNGlrSGVuVlhVU1lCWmtDTm5LVGRfb1pRU2p5S19uZm9WSFNkQWRDU19xS21yOVpYOA?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T13:04:25",
+      "published": "Fri, 11 Dec 2026 03:01:39 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛",
+      "title": "来年度から5年間の防衛費 60兆円台後半で最終調整 - テレ朝NEWS",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "重工",
+        "造船"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC",
+        "7004 カナデビア"
+      ],
+      "mentioned_companies": [],
+      "summary": "防衛費60兆円台後半に向け調整",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1ZNWlrSThwNWlxRjBuek5zanVlUTVaYzJzSnFRbzBVSUJ1T0RzdmlqYWpXQU9hZi10ZFNXbkZvMmJXNXFiWEh6blpaOUpnREF2c09vX25uLU1KaGFtang0alJhUVFJRUZKSWZOMEh0SVMwZ0E?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T13:01:19",
+      "published": "Fri, 11 Dec 2026 02:02:18 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛",
+      "title": "令和8年12月11日（金）午前 - 首相官邸",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "重工",
+        "造船"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC",
+        "7004 カナデビア"
+      ],
+      "mentioned_companies": [],
+      "summary": "防衛費拡大関連の政策発表",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9xTDRoNkZQWEg0dmFXb1kwRnJkOTVVaW5wZWczb0QzWEF3Zk9iWFRIMzlJemVGVE9ZaFVWU2ZOUzdBaUxOMEE1VUc4c3lxdEJqbWFLV0k1cDBaUFV5SFlSa2NoWm1QRlJE?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T13:01:17",
+      "published": "Fri, 11 Dec 2026 03:32:07 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛",
+      "title": "来年度からの5年間防衛費めぐり 高市総理「具体的かつ現実的な検討のもと、必要な能力や事業を積み上げている」 財源議論も強調（TBS NEWS DIG Powered by JNN） - Yahoo!ニュース",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "重工",
+        "造船"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC",
+        "7004 カナデビア"
+      ],
+      "mentioned_companies": [],
+      "summary": "防衛費増強と財源議論強調",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9hUklHd29hWHYwUFlFY3RfS0oxOGpNazZ5RHluZmJpY21wbW4zbHhtY0JXanZ5REJYTTdKWkV1WHFhcXZreHRaUkpqLS1CYUsyQk80czBYd2tsZ1ZjUHZVd0YwejhFM0dqaklhSTBBNUpwSzBvUndWYTBpRmVyTTA?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T12:55:04",
+      "published": "Fri, 11 Dec 2026 03:09:45 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "米中貿易摩擦",
+      "title": "中国のWTO加盟25年 米高関税政策で自由貿易の擁護者強調、巨額貿易黒字が摩擦の火種 - 産経ニュース",
+      "actor": "US_JP",
+      "stance": "neutral",
+      "surprise_level": 2,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "輸出",
+        "製造業",
+        "輸入"
+      ],
+      "related_tickers": [
+        "7203 トヨタ",
+        "7267 ホンダ",
+        "6902 デンソー",
+        "6758 ソニーG"
+      ],
+      "mentioned_companies": [],
+      "summary": "米中貿易摩擦で日米が自由貿易擁護",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5KVzR4VnZzUHBQSW9XUXhNTFVJNVhxQVBMd1dPbXBzMVl1QlpXWU9xTXkzeEZPYmd6b3RFSzJmOUFKQnh4UzNtWWJhSmx6eFJQbEhfTkRwczN4MWc3QU50MHZfNWpDVXBHVTFsZWhsRHdMWk1kcUE?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T12:51:59",
+      "published": "Fri, 11 Dec 2026 03:07:05 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "医療",
+      "title": "産科医療機関を「補助金で支援」 出産費用ゼロ制度巡り上野厚労相 - 日本経済新聞",
+      "actor": "other",
+      "stance": "bullish_catalyst",
+      "surprise_level": 2,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 2,
+      "positive_sectors": [
+        "医療",
+        "産科医療"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [],
+      "mentioned_companies": [],
+      "summary": "補助金で産科医療支援",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9NcXA5YTgxcHVaOE9CajJ5Mkk0RUl1d1BoZGdSY2Z5ZkZKVmRQVzAxM0RHQWF0dWVrdVhxNER5cmkxaEprZ082UDJ4ajZUQVJ0emhwOVJ0ZU05SXk0VWhIWnV0WUtLcGJTdng2bg?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T12:48:54",
+      "published": "Thu, 10 Dec 2026 22:36:59 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "貿易摩擦",
+      "title": "米11月財政赤字、1830億ドルに拡大 関税収入急減 (ロイター) - Yahoo!ニュース",
+      "actor": "US_JP",
+      "stance": "neutral",
+      "surprise_level": 1,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "輸出",
+        "製造業",
+        "関税"
+      ],
+      "related_tickers": [
+        "7203 トヨタ",
+        "7267 ホンダ",
+        "6902 デンソー",
+        "6758 ソニーG"
+      ],
+      "mentioned_companies": [],
+      "summary": "米財政赤字拡大、関税収入減",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQcXAtb2RtcXJ0dkU4bUdWWG1veFhoOUg5dXZvcVRBVEE1N213WlRDRnhIaVRNRFdFWDhic3paZUExekkyVFhzZUJjenVGZ1ZUYXlwX3FsQ2dnUGNyTUFRUmlfU0ZFQXZPTnhlZzl5X29jZ3lmT1JhOVhzQXdIMUZjaTRhZ0IxS0xrTjI0bUNR?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T12:42:44",
+      "published": "Fri, 11 Dec 2026 02:52:27 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛",
+      "title": "首相“防衛費 財源の議論進める”“関大臣は引き続き職務に\" - NHKニュース",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "重工",
+        "軍需"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC"
+      ],
+      "mentioned_companies": [],
+      "summary": "防衛費財源議論進む",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE44RkZTQjdYVy1mU2FxVTU4UTRBTm5nVmhnMktfemxGaVFhTFdXenpkOHd3Y09KeUpuZmRqdk9jV0ZzY0hvcGVoWW0zQzJLMzY2UmR4WTdqZFRDZnNpREZZ?oc=5"
+    },
     {
       "logged_at": "2026-12-11T12:21:13",
       "published": "Fri, 11 Dec 2026 03:13:00 GMT",

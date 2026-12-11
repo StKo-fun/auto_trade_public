@@ -1,0 +1,4147 @@
+{
+  "meta": {
+    "generated_at_iso": "2026-12-11T11:18:04+09:00",
+    "generated_at_jst": "2026-12-11 11:18:04 JST",
+    "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
+    "discord_retired": true,
+    "auto_trade_commit": "6ab4863 Iter 6 [ALL_DONE]: Adopt L1 macro-sector news (PF 1.57), L2 causal N225 tape gate (PF 0.98), complete 1-time Holdout & log"
+  },
+  "system_status": {
+    "event": "稼働監視・モデル公開同期中",
+    "detail": "Layer 1 / Layer 2 テレメトリ同期済み",
+    "updated_at": "2026-12-11 11:18:04",
+    "agy_usage": {
+      "summary": "Gemini | 5時間枠: 残89% (リセット 12/11 12:32) / 週次枠: 残80% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
+      "five_hour_pct": 89.0,
+      "five_hour_reset": "12/11 12:32",
+      "weekly_pct": 80.0,
+      "weekly_reset": "12/13 20:23"
+    }
+  },
+  "data_lake": {
+    "jquants_events": 20774,
+    "jquants_days": 145,
+    "tdnet_31d_index": 9014,
+    "tdnet_31d_scored": 1225,
+    "macro_news_raw": 4425,
+    "macro_news_scored": 400,
+    "daily_stocks": 3668,
+    "intraday_5m_stocks": 935,
+    "intraday_5m_bars": 2330454
+  },
+  "models": {
+    "layer1": {
+      "strategy_name": "Iter6_L1A_Huber_CatW5_NewsSector2",
+      "iteration": 6,
+      "objective": "huber",
+      "target_mode": "cs_raw_excess",
+      "hold_days": 5,
+      "feature_count": 28,
+      "feature_cols": [
+        "op_rev_pct",
+        "sales_rev_pct",
+        "np_rev_pct",
+        "div_rev_pct",
+        "actual_vs_forecast_op_pct",
+        "nx_op_yoy_pct",
+        "nx_sales_yoy_pct",
+        "op_progress_excess",
+        "op_margin",
+        "op_turnaround_pos",
+        "div_hike_flag",
+        "div_cut_flag",
+        "primary_op_surprise",
+        "net_surprise_count",
+        "is_forecast_rev_doc",
+        "is_div_rev_doc",
+        "is_fy_doc",
+        "is_intraday_disc",
+        "log_turnover_20d",
+        "atr_pct_14",
+        "ma20_dev_atr",
+        "close_pos_20d",
+        "rel_return_5d_n225",
+        "rel_return_sector_5d",
+        "vol_ratio_20d_log",
+        "surprise_x_neg_ma20",
+        "macro_sector_tailwind_3d",
+        "has_news_signal"
+      ],
+      "lgb_params": {
+        "n_estimators": 100,
+        "learning_rate": 0.025,
+        "max_depth": 4,
+        "num_leaves": 11,
+        "min_child_samples": 55,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.8,
+        "reg_alpha": 2.0,
+        "reg_lambda": 8.0,
+        "alpha": 0.04,
+        "verbose": -1
+      },
+      "thresholds": {
+        "q_hi": 0.005897888905527559,
+        "q_strong": 0.009063863854757728,
+        "q_lo": -0.0052762511416221064,
+        "top_quantile": 0.9,
+        "catalyst_sample_weight": 5.0,
+        "sl_atr_mult": 2.5,
+        "min_median_turnover_jpy": 50000000.0
+      },
+      "train_rows": 8747,
+      "train_max_exit_date": "2026-08-07",
+      "holdout_start": "2026-08-10",
+      "metrics": {
+        "pooled_rank_ic": 0.1025194726394329,
+        "mean_fold_ic": 0.06207590223007993,
+        "monotonic_net": true,
+        "monotonic_excess": true,
+        "pos_folds_net": "4/5",
+        "pos_folds_ex": "4/5",
+        "top": {
+          "n": 851,
+          "win_rate": 57.46180963572268,
+          "net_ret": 1.1391029045124792,
+          "net_ex_n225": 0.8754980366481644,
+          "net_ex_sec": 0.11737703537805261,
+          "pf": 1.5678560122841414,
+          "cum_ret": 969.3765717401197
+        },
+        "base": {
+          "n": 7233,
+          "win_rate": 50.974699294898386,
+          "net_ret": 0.07671197759635895,
+          "net_ex_n225": -0.41857769862672756,
+          "net_ex_sec": -0.6295872142215955,
+          "pf": 1.0330021976083683,
+          "cum_ret": 554.8577339544643
+        },
+        "bot": {
+          "n": 1273,
+          "win_rate": 45.011783189316574,
+          "net_ret": -0.7683395986875745,
+          "net_ex_n225": -1.6182739295440567,
+          "net_ex_sec": -1.426773828263054,
+          "pf": 0.7560292110089275,
+          "cum_ret": -978.0963091292824
+        },
+        "port_top": {
+          "sharpe": 3.8852457319093308,
+          "total_ret": 16.36851254764786,
+          "max_dd": -4.651762165494284,
+          "calmar": 3.5037922203784624
+        },
+        "port_base": {
+          "sharpe": -0.5971414707825017,
+          "total_ret": -1.8773173438768054,
+          "max_dd": -7.283910946760858,
+          "calmar": -0.2567256719892204
+        },
+        "folds": [
+          {
+            "fold": "Fold2",
+            "period": "2025-07-20..2025-09-30",
+            "train_n": 1451,
+            "val_n": 1537,
+            "pred_std": 0.0030128643951849656,
+            "rank_ic": 0.13158498328909946,
+            "top": {
+              "n": 88,
+              "win_rate": 62.5,
+              "net_ret": 3.4979877532772896,
+              "net_ex_n225": 0.471187874715582,
+              "net_ex_sec": 1.4282869231094857,
+              "pf": 2.5124626830025245,
+              "cum_ret": 307.82292228840146
+            },
+            "base": {
+              "n": 1527,
+              "win_rate": 61.23117223313687,
+              "net_ret": 1.396923144631703,
+              "net_ex_n225": -1.3789738245249328,
+              "net_ex_sec": -0.44882741132766646,
+              "pf": 1.9609077308898484,
+              "cum_ret": 2133.1016418526106
+            },
+            "bot": {
+              "n": 376,
+              "win_rate": 56.11702127659575,
+              "net_ret": 0.5296068409288157,
+              "net_ex_n225": -2.6706237116660048,
+              "net_ex_sec": -1.2707158637282512,
+              "pf": 1.4426741907893315,
+              "cum_ret": 199.13217218923472
+            }
+          },
+          {
+            "fold": "Fold3",
+            "period": "2025-10-01..2025-11-30",
+            "train_n": 2988,
+            "val_n": 1631,
+            "pred_std": 0.003917774727646621,
+            "rank_ic": 0.010809604604039258,
+            "top": {
+              "n": 260,
+              "win_rate": 44.61538461538462,
+              "net_ret": -0.7652054482283306,
+              "net_ex_n225": 1.1158528982736187,
+              "net_ex_sec": -0.7387097904089246,
+              "pf": 0.7151843501133832,
+              "cum_ret": -198.95341653936595
+            },
+            "base": {
+              "n": 1624,
+              "win_rate": 44.21182266009852,
+              "net_ret": -0.9423478941095548,
+              "net_ex_n225": 1.0197422762028434,
+              "net_ex_sec": -0.6523294999508388,
+              "pf": 0.6261601137869662,
+              "cum_ret": -1530.372980033917
+            },
+            "bot": {
+              "n": 137,
+              "win_rate": 52.55474452554745,
+              "net_ret": -0.33182136771193094,
+              "net_ex_n225": 1.48691705404081,
+              "net_ex_sec": 0.05198849423808093,
+              "pf": 0.8053262224701355,
+              "cum_ret": -45.45952737653454
+            }
+          },
+          {
+            "fold": "Fold4",
+            "period": "2026-01-01..2026-03-31",
+            "train_n": 4619,
+            "val_n": 1763,
+            "pred_std": 0.004946849567369488,
+            "rank_ic": 0.10528133879727973,
+            "top": {
+              "n": 247,
+              "win_rate": 68.0161943319838,
+              "net_ret": 2.3695920788474147,
+              "net_ex_n225": 0.5864712514891118,
+              "net_ex_sec": -0.2985873579379843,
+              "pf": 2.9279036620959147,
+              "cum_ret": 585.2892434753115
+            },
+            "base": {
+              "n": 1746,
+              "win_rate": 54.86827033218786,
+              "net_ret": 0.7114954224678119,
+              "net_ex_n225": -0.5909840498002861,
+              "net_ex_sec": -1.1326792240235342,
+              "pf": 1.351712870692199,
+              "cum_ret": 1242.2710076287997
+            },
+            "bot": {
+              "n": 250,
+              "win_rate": 41.6,
+              "net_ret": -0.9284674865364868,
+              "net_ex_n225": -1.7249910384886002,
+              "net_ex_sec": -2.339125037750204,
+              "pf": 0.7651894826217067,
+              "cum_ret": -232.1168716341217
+            }
+          },
+          {
+            "fold": "Fold5",
+            "period": "2026-04-01..2026-06-30",
+            "train_n": 6382,
+            "val_n": 1741,
+            "pred_std": 0.005147257605442054,
+            "rank_ic": 0.1260413298606479,
+            "top": {
+              "n": 215,
+              "win_rate": 56.27906976744186,
+              "net_ret": 0.7459311214317265,
+              "net_ex_n225": 1.2568365381613904,
+              "net_ex_sec": 0.9617954593592701,
+              "pf": 1.3538750638273453,
+              "cum_ret": 160.3751911078212
+            },
+            "base": {
+              "n": 1721,
+              "win_rate": 43.57931435212086,
+              "net_ret": -0.816748732586219,
+              "net_ex_n225": -0.35064698076042194,
+              "net_ex_sec": -0.09894188851194696,
+              "pf": 0.7455483950959324,
+              "cum_ret": -1405.624568780883
+            },
+            "bot": {
+              "n": 326,
+              "win_rate": 29.141104294478527,
+              "net_ret": -2.461730826163797,
+              "net_ex_n225": -2.0249898105095556,
+              "net_ex_sec": -1.347003319117432,
+              "pf": 0.5025879044652718,
+              "cum_ret": -802.5242493293979
+            }
+          },
+          {
+            "fold": "Fold6",
+            "period": "2026-07-01..2026-08-09",
+            "train_n": 8123,
+            "val_n": 624,
+            "pred_std": 0.007008166969771957,
+            "rank_ic": -0.06333774540066675,
+            "top": {
+              "n": 41,
+              "win_rate": 70.73170731707317,
+              "net_ret": 2.8010397904378417,
+              "net_ex_n225": -0.03940761368374751,
+              "net_ex_sec": 0.810444073849936,
+              "pf": 3.380765700750663,
+              "cum_ret": 114.8426314079515
+            },
+            "base": {
+              "n": 615,
+              "win_rate": 53.008130081300806,
+              "net_ret": 0.18777663949244477,
+              "net_ex_n225": -1.5327143346845207,
+              "net_ex_sec": -1.0749997401189275,
+              "pf": 1.0800286045186915,
+              "cum_ret": 115.48263328785353
+            },
+            "bot": {
+              "n": 184,
+              "win_rate": 49.45652173913043,
+              "net_ret": -0.5278686574916466,
+              "net_ex_n225": -0.9142467134700665,
+              "net_ex_sec": -1.7484347872708077,
+              "pf": 0.8658062857793241,
+              "cum_ret": -97.12783297846298
+            }
+          }
+        ],
+        "top_importances": {
+          "log_turnover_20d": 106.33333333333333,
+          "op_margin": 99.46666666666667,
+          "atr_pct_14": 87.4,
+          "vol_ratio_20d_log": 78.33333333333334,
+          "div_rev_pct": 55.26666666666667,
+          "ma20_dev_atr": 51.666666666666664,
+          "op_progress_excess": 45.33333333333333,
+          "close_pos_20d": 42.93333333333333,
+          "macro_sector_tailwind_3d": 40.33333333333333,
+          "op_rev_pct": 36.4,
+          "np_rev_pct": 28.2,
+          "rel_return_5d_n225": 26.73333333333333
+        }
+      }
+    },
+    "layer2": {
+      "strategy_name": "atr_sl22_next_open",
+      "iteration": 6,
+      "bar_interval": "5m",
+      "target_mode": "excess_n225",
+      "feature_count": 20,
+      "feature_cols": [
+        "init_spike_pct",
+        "mins_since_event",
+        "pullback_from_high_pct",
+        "max_pullback_from_high_pct",
+        "vwap_dev",
+        "rebound_vol_ratio",
+        "bar_return_1",
+        "rebound_from_trough_pct",
+        "dist_to_limit_up",
+        "open_gap_pct",
+        "ai_impact_score",
+        "is_intraday_disc",
+        "layer1_lgbm_score",
+        "log_median_turnover_20d",
+        "daily_atr_pct_14",
+        "has_orderbook",
+        "orderbook_imbalance",
+        "spread_bps",
+        "special_quote_flag",
+        "tick_buy_ratio"
+      ],
+      "orderbook_feature_cols": [
+        "has_orderbook",
+        "orderbook_imbalance",
+        "spread_bps",
+        "special_quote_flag",
+        "tick_buy_ratio"
+      ],
+      "orderbook_target": "Mitsubishi UFJ eSmart Securities (kabu STATION API)",
+      "trigger_config": {
+        "min_init_spike_pct": 0.005,
+        "min_pullback_pct": 0.01,
+        "require_bullish_candle": true,
+        "require_reversal_confirm": true,
+        "vol_surge_ratio": 1.25,
+        "latest_signal_hhmm": 1445,
+        "bar_minutes": 5
+      },
+      "exit_config": {
+        "mode": "eod_s_carry",
+        "hold_bars": 6,
+        "sl_pct": 0.06,
+        "sl_atr_mult": 2.2,
+        "sl_min_pct": 0.035,
+        "sl_max_pct": 0.09,
+        "trail_activate_pct": 0.99,
+        "trail_pct": 0.02,
+        "allow_limit_up_carry": true,
+        "carry_exit_mode": "next_open",
+        "carry_trail_pct": 0.015,
+        "max_carry_days": 1,
+        "cost": 0.0025
+      },
+      "execution_gate": {
+        "min_intraday_n225_ret": -0.005,
+        "min_layer1_score": null
+      },
+      "lgb_params": {
+        "n_estimators": 60,
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "num_leaves": 6,
+        "min_child_samples": 15,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.8,
+        "reg_alpha": 0.2,
+        "reg_lambda": 3.0,
+        "min_split_gain": 0.0,
+        "verbose": -1
+      },
+      "thresholds": {
+        "q_hi": 0.12373940450826637,
+        "q_strong": 0.2785816412072961,
+        "q_lo": -0.4207777952905294,
+        "top_quantile": 0.75
+      },
+      "train_rows": 3319,
+      "train_date_range": "2026-11-10..2026-12-10",
+      "metrics": {
+        "pooled_rank_ic": 0.15310207509365192,
+        "mean_fold_ic": 0.08534679919061258,
+        "monotonic": true,
+        "top": {
+          "n": 27,
+          "win_rate": 40.74074074074074,
+          "mean_net_pct": -0.017536188247796607,
+          "median_net_pct": -0.07993197278911565,
+          "excl_top1_mean_net_pct": -0.2001483616400851,
+          "mean_ex_n225_pct": 0.48804145508263486,
+          "pf": 0.9792700851891054,
+          "s_carry_count": 0,
+          "hit_limit_up_count": 1,
+          "max_win_pct": 4.730380319951705,
+          "max_loss_pct": -3.724202748249936
+        },
+        "base": {
+          "n": 111,
+          "win_rate": 36.93693693693694,
+          "mean_net_pct": -0.4933666863626761,
+          "median_net_pct": -0.5512048192771084,
+          "excl_top1_mean_net_pct": -0.5957249542455065,
+          "mean_ex_n225_pct": -0.24368131132228543,
+          "pf": 0.6346225977376712,
+          "s_carry_count": 1,
+          "hit_limit_up_count": 3,
+          "max_win_pct": 10.766042780748663,
+          "max_loss_pct": -9.250000000000004
+        },
+        "base_unfiltered": {
+          "n": 215,
+          "win_rate": 31.627906976744185,
+          "mean_net_pct": -0.9895709921688308,
+          "median_net_pct": -0.9028189910979229,
+          "excl_top1_mean_net_pct": -1.0588289531278499,
+          "mean_ex_n225_pct": -0.27971344789562036,
+          "pf": 0.381929258924364,
+          "s_carry_count": 3,
+          "hit_limit_up_count": 6,
+          "max_win_pct": 13.831632653061224,
+          "max_loss_pct": -9.250000000000004
+        },
+        "bot": {
+          "n": 25,
+          "win_rate": 36.0,
+          "mean_net_pct": -0.9219772815550747,
+          "median_net_pct": -1.2483361064891847,
+          "excl_top1_mean_net_pct": -1.5676017036847667,
+          "mean_ex_n225_pct": -0.5692313887171041,
+          "pf": 0.5879528358339036,
+          "s_carry_count": 0,
+          "hit_limit_up_count": 1,
+          "max_win_pct": 14.573008849557523,
+          "max_loss_pct": -9.250000000000004
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "val_range": "2026-11-16..2026-11-19",
+            "train_rows": 1650,
+            "val_rows": 903,
+            "ic": 0.24216391716391716,
+            "top": {
+              "n": 1,
+              "win_rate": 0.0,
+              "mean_net_pct": -2.923267326732673,
+              "median_net_pct": -2.923267326732673,
+              "excl_top1_mean_net_pct": -2.923267326732673,
+              "mean_ex_n225_pct": -2.844535910017955,
+              "pf": 0.0,
+              "s_carry_count": 0,
+              "hit_limit_up_count": 0,
+              "max_win_pct": -2.923267326732673,
+              "max_loss_pct": -2.923267326732673
+            },
+            "base": {
+              "n": 28,
+              "win_rate": 25.0,
+              "mean_net_pct": -1.0643393742654055,
+              "median_net_pct": -1.2654376623650683,
+              "excl_top1_mean_net_pct": -1.5025016763029637,
+              "mean_ex_n225_pct": -0.7917323455434503,
+              "pf": 0.4887196413335594,
+              "s_carry_count": 0,
+              "hit_limit_up_count": 1,
+              "max_win_pct": 10.766042780748663,
+              "max_loss_pct": -8.218591691967681
+            },
+            "bot": {
+              "n": 10,
+              "win_rate": 50.0,
+              "mean_net_pct": 0.9247657335115771,
+              "median_net_pct": -0.2794325733065441,
+              "excl_top1_mean_net_pct": -0.5917057238268614,
+              "mean_ex_n225_pct": 0.9842788868383584,
+              "pf": 1.4351371493061038,
+              "s_carry_count": 0,
+              "hit_limit_up_count": 1,
+              "max_win_pct": 14.573008849557523,
+              "max_loss_pct": -8.218591691967681
+            }
+          },
+          {
+            "fold": 2,
+            "val_range": "2026-11-20..2026-11-26",
+            "train_rows": 2553,
+            "val_rows": 199,
+            "ic": -0.08472906403940884,
+            "top": {
+              "n": 6,
+              "win_rate": 16.666666666666664,
+              "mean_net_pct": -0.8740474172443696,
+              "median_net_pct": -1.1755320154665003,
+              "excl_top1_mean_net_pct": -1.6337775356138784,
+              "mean_ex_n225_pct": -0.33748754755511173,
+              "pf": 0.35801730784653973,
+              "s_carry_count": 0,
+              "hit_limit_up_count": 0,
+              "max_win_pct": 2.9246031746031744,
+              "max_loss_pct": -3.724202748249936
+            },
+            "base": {
+              "n": 15,
+              "win_rate": 33.33333333333333,
+              "mean_net_pct": -0.8454736905820375,
+              "median_net_pct": -0.85882800608828,
+              "excl_top1_mean_net_pct": -1.114764895238124,
+              "mean_ex_n225_pct": -0.5456160539717514,
+              "pf": 0.33960137925836814,
+              "s_carry_count": 0,
+              "hit_limit_up_count": 0,
+              "max_win_pct": 2.9246031746031744,
+              "max_loss_pct": -4.592857142857143
+            },
+            "bot": {
+              "n": 1,
+              "win_rate": 100.0,
+              "mean_net_pct": 0.9168611435239206,
+              "median_net_pct": 0.9168611435239206,
+              "excl_top1_mean_net_pct": 0.9168611435239206,
+              "mean_ex_n225_pct": 0.922235770350777,
+              "pf": 999.0,
+              "s_carry_count": 0,
+              "hit_limit_up_count": 0,
+              "max_win_pct": 0.9168611435239206,
+              "max_loss_pct": 0.9168611435239206
+            }
+          },
+          {
+            "fold": 3,
+            "val_range": "2026-11-27..2026-12-02",
+            "train_rows": 2752,
+            "val_rows": 294,
+            "ic": 0.23908523908523907,
+            "top": {
+              "n": 12,
+              "win_rate": 41.66666666666667,
+              "mean_net_pct": 0.2162648155916148,
+              "median_net_pct": -0.022081621700287983,
+              "excl_top1_mean_net_pct": -0.19410932116839344,
+              "mean_ex_n225_pct": 0.7466747194845265,
+              "pf": 1.257475077233519,
+              "s_carry_count": 0,
+              "hit_limit_up_count": 0,
+              "max_win_pct": 4.730380319951705,
+              "max_loss_pct": -3.595070422535211
+            },
+            "base": {
+              "n": 38,
+              "win_rate": 34.21052631578947,
+              "mean_net_pct": -0.5585570710748283,
+              "median_net_pct": -0.4950014027159614,
+              "excl_top1_mean_net_pct": -0.8031326876103844,
+              "mean_ex_n225_pct": -0.5316762283066677,
+              "pf": 0.5471677372213531,
+              "s_carry_count": 0,
+              "hit_limit_up_count": 0,
+              "max_win_pct": 8.49074074074074,
+              "max_loss_pct": -9.250000000000004
+            },
+            "bot": {
+              "n": 9,
+              "win_rate": 22.22222222222222,
+              "mean_net_pct": -2.0307583343934366,
+              "median_net_pct": -1.2483361064891847,
+              "excl_top1_mean_net_pct": -2.391627462475802,
+              "mean_ex_n225_pct": -1.8590052363734757,
+              "pf": 0.060851244187909444,
+              "s_carry_count": 0,
+              "hit_limit_up_count": 0,
+              "max_win_pct": 0.8561946902654867,
+              "max_loss_pct": -9.249999999999991
+            }
+          },
+          {
+            "fold": 4,
+            "val_range": "2026-12-03..2026-12-07",
+            "train_rows": 3046,
+            "val_rows": 189,
+            "ic": 0.22727272727272727,
+            "top": {
+              "n": 2,
+              "win_rate": 0.0,
+              "mean_net_pct": -0.7944291451895088,
+              "median_net_pct": -0.7944291451895088,
+              "excl_top1_mean_net_pct": -1.466545032238988,
+              "mean_ex_n225_pct": 1.377560386561986,
+              "pf": 0.0,
+              "s_carry_count": 0,
+              "hit_limit_up_count": 0,
+              "max_win_pct": -0.1223132581400298,
+              "max_loss_pct": -1.466545032238988
+            },
+            "base": {
+              "n": 14,
+              "win_rate": 28.57142857142857,
+              "mean_net_pct": -0.5919626763029658,
+              "median_net_pct": -0.72821738955945,
+              "excl_top1_mean_net_pct": -0.861387209703301,
+              "mean_ex_n225_pct": 0.6019888740019477,
+              "pf": 0.37687510952300246,
+              "s_carry_count": 0,
+              "hit_limit_up_count": 0,
+              "max_win_pct": 2.9105562579013906,
+              "max_loss_pct": -2.809241706161137
+            },
+            "bot": {
+              "n": 4,
+              "win_rate": 25.0,
+              "mean_net_pct": -1.4217813769939092,
+              "median_net_pct": -1.5831209049449346,
+              "excl_top1_mean_net_pct": -1.991827838683669,
+              "mean_ex_n225_pct": 0.028535295366872993,
+              "pf": 0.04825684939148424,
+              "s_carry_count": 0,
+              "hit_limit_up_count": 0,
+              "max_win_pct": 0.2883580080753701,
+              "max_loss_pct": -2.809241706161137
+            }
+          },
+          {
+            "fold": 5,
+            "val_range": "2026-12-08..2026-12-10",
+            "train_rows": 3235,
+            "val_rows": 84,
+            "ic": -0.19705882352941176,
+            "top": {
+              "n": 6,
+              "win_rate": 83.33333333333334,
+              "mean_net_pct": 1.1146258751313374,
+              "median_net_pct": 0.8361880773701943,
+              "excl_top1_mean_net_pct": 0.8319954946020492,
+              "mean_ex_n225_pct": 1.0552271792735795,
+              "pf": 84.66808696730548,
+              "s_carry_count": 0,
+              "hit_limit_up_count": 1,
+              "max_win_pct": 2.5277777777777777,
+              "max_loss_pct": -0.07993197278911565
+            },
+            "base": {
+              "n": 16,
+              "win_rate": 75.0,
+              "mean_net_pct": 1.0770344888118664,
+              "median_net_pct": 0.7050763646786108,
+              "excl_top1_mean_net_pct": 0.44519694132269577,
+              "mean_ex_n225_pct": 0.9424983354778306,
+              "pf": 2.4103116455464275,
+              "s_carry_count": 1,
+              "hit_limit_up_count": 2,
+              "max_win_pct": 10.554597701149424,
+              "max_loss_pct": -9.250000000000004
+            },
+            "bot": {
+              "n": 1,
+              "win_rate": 0.0,
+              "mean_net_pct": -9.250000000000004,
+              "median_net_pct": -9.250000000000004,
+              "excl_top1_mean_net_pct": -9.250000000000004,
+              "mean_ex_n225_pct": -8.37890341076818,
+              "pf": 0.0,
+              "s_carry_count": 0,
+              "hit_limit_up_count": 0,
+              "max_win_pct": -9.250000000000004,
+              "max_loss_pct": -9.250000000000004
+            }
+          }
+        ],
+        "top_importances": {
+          "daily_atr_pct_14": 384.65352121194206,
+          "max_pullback_from_high_pct": 322.5685187975566,
+          "pullback_from_high_pct": 200.6576772769292,
+          "init_spike_pct": 188.38346381187438,
+          "open_gap_pct": 178.9371618270874,
+          "log_median_turnover_20d": 164.6057496746381,
+          "layer1_lgbm_score": 160.6878939787547,
+          "mins_since_event": 141.187122186025,
+          "rebound_from_trough_pct": 134.5332703471184,
+          "vwap_dev": 115.48527825673422,
+          "dist_to_limit_up": 103.92641137441,
+          "bar_return_1": 41.064641080300014
+        }
+      }
+    },
+    "holdout": {
+      "model_strategy": "Iter6_L1A_Huber_CatW5_NewsSector2",
+      "holdout_date_range": "2026-08-10..2026-09-18",
+      "train_max_exit_date": "2026-08-07",
+      "holdout_liq_rows": 836,
+      "pooled_rank_ic": -0.11729771316596109,
+      "top": {
+        "n": 66,
+        "win_rate": 62.121212121212125,
+        "net_ret": 1.0198075523268804,
+        "net_ex_n225": -0.7038051275858626,
+        "net_ex_sec": -1.2341679160757604,
+        "pf": 1.8091505801338308,
+        "cum_ret": 67.3072984535741,
+        "median_net_pct": 0.5288484344894869,
+        "excl_top3_net_pct": 0.4522492835391387
+      },
+      "base": {
+        "n": 828,
+        "win_rate": 63.16425120772947,
+        "net_ret": 1.652733385745881,
+        "net_ex_n225": 0.4329093134929021,
+        "net_ex_sec": 0.023086822364454546,
+        "pf": 2.0356395782335444,
+        "cum_ret": 1368.4632433975894
+      },
+      "bot": {
+        "n": 238,
+        "win_rate": 61.76470588235294,
+        "net_ret": 2.078376594830274,
+        "net_ex_n225": 1.3559537060841982,
+        "net_ex_sec": 0.5793538625279944,
+        "pf": 1.9109309829309225,
+        "cum_ret": 494.6536295696052
+      },
+      "port_top": {
+        "sharpe": 15.399484235440827,
+        "total_ret": 0.9537851451583368,
+        "max_dd": -0.0790004206252761,
+        "calmar": 126.04751826456337
+      }
+    }
+  },
+  "simulations_300k": {
+    "is_backtest_virtual": true,
+    "disclaimer": "過去データを用いたモデル学習・検証用の仮想取引（初期資金30万円・現物100株・往復コスト0.25%控除）であり、本番売買の成績ではありません。",
+    "layer1_walk_forward": {
+      "label": "Layer 1 Walk-Forward OOS (65週)",
+      "top": {
+        "n_windows": 65,
+        "n_active_windows": 56,
+        "mean_end_capital": 305244.70186683506,
+        "median_end_capital": 303083.4527325387,
+        "worst_week": 282481.4425692128,
+        "best_week": 354845.11061898177,
+        "active_mean_end_capital": 306087.60038114776,
+        "active_median_end_capital": 305180.26886278193,
+        "avg_trades_per_week": 1.9692307692307693,
+        "win_week_rate": 69.64285714285714,
+        "unique_stocks_traded": 71,
+        "unique_trades_count": 84,
+        "top_winners": [
+          {
+            "code": "8136",
+            "name": "サンリオ",
+            "pnl_yen": 23661.0,
+            "ret_pct": 8.82,
+            "count": 2
+          },
+          {
+            "code": "7186",
+            "name": "横浜フィナンシャルグループ",
+            "pnl_yen": 21574.0,
+            "ret_pct": 15.2,
+            "count": 1
+          },
+          {
+            "code": "8473",
+            "name": "ＳＢＩホールディングス",
+            "pnl_yen": 21362.0,
+            "ret_pct": 7.77,
+            "count": 1
+          }
+        ],
+        "top_losers": [
+          {
+            "code": "7012",
+            "name": "川崎重工業",
+            "pnl_yen": -17243.0,
+            "ret_pct": -7.93,
+            "count": 1
+          },
+          {
+            "code": "299A",
+            "name": "クラシル",
+            "pnl_yen": -14944.0,
+            "ret_pct": -6.63,
+            "count": 1
+          },
+          {
+            "code": "4373",
+            "name": "シンプレクス・ホールディングス",
+            "pnl_yen": -9120.0,
+            "ret_pct": -9.8,
+            "count": 1
+          }
+        ],
+        "latest_week_summary": {
+          "period": "2026-07-28..2026-08-03",
+          "end_capital": 291254.0,
+          "pnl_yen": -8746.0,
+          "trades": [
+            {
+              "code": "8697",
+              "name": "日本取引所グループ",
+              "entry_date": "07/29",
+              "shares": 100,
+              "invested": 221970.31973565114,
+              "pnl_yen": -8746.0,
+              "ret_pct": -3.94
+            }
+          ]
+        }
+      },
+      "base": {
+        "n_windows": 65,
+        "n_active_windows": 65,
+        "mean_end_capital": 299066.2031056961,
+        "median_end_capital": 300832.9449832431,
+        "worst_week": 251652.8635786779,
+        "best_week": 338147.1722526255,
+        "active_mean_end_capital": 299066.2031056961,
+        "active_median_end_capital": 300832.9449832431,
+        "avg_trades_per_week": 3.2615384615384615,
+        "win_week_rate": 53.84615384615385,
+        "unique_stocks_traded": 131,
+        "unique_trades_count": 181,
+        "top_winners": [
+          {
+            "code": "1939",
+            "name": "四電工",
+            "pnl_yen": 26944.0,
+            "ret_pct": 3.9,
+            "count": 4
+          },
+          {
+            "code": "1436",
+            "name": "グリーンエナジー＆カンパニー",
+            "pnl_yen": 25092.0,
+            "ret_pct": 9.28,
+            "count": 2
+          },
+          {
+            "code": "1946",
+            "name": "トーエネック",
+            "pnl_yen": 24678.0,
+            "ret_pct": 4.81,
+            "count": 3
+          }
+        ],
+        "top_losers": [
+          {
+            "code": "1515",
+            "name": "日鉄鉱業",
+            "pnl_yen": -48114.0,
+            "ret_pct": -8.35,
+            "count": 3
+          },
+          {
+            "code": "464A",
+            "name": "ＱＰＳホールディングス",
+            "pnl_yen": -27783.0,
+            "ret_pct": -13.4,
+            "count": 1
+          },
+          {
+            "code": "1870",
+            "name": "矢作建設工業",
+            "pnl_yen": -20182.0,
+            "ret_pct": -4.99,
+            "count": 2
+          }
+        ],
+        "latest_week_summary": {
+          "period": "2026-07-28..2026-08-03",
+          "end_capital": 294281.0,
+          "pnl_yen": -5719.0,
+          "trades": [
+            {
+              "code": "3635",
+              "name": "コーエーテクモホールディングス",
+              "entry_date": "07/28",
+              "shares": 100,
+              "invested": 155794.5,
+              "pnl_yen": 1509.0,
+              "ret_pct": 0.97
+            },
+            {
+              "code": "4373",
+              "name": "シンプレクス・ホールディングス",
+              "entry_date": "07/28",
+              "shares": 100,
+              "invested": 115043.625,
+              "pnl_yen": -5581.0,
+              "ret_pct": -4.85
+            },
+            {
+              "code": "3911",
+              "name": "Ａｉｍｉｎｇ",
+              "entry_date": "07/30",
+              "shares": 100,
+              "invested": 19724.625,
+              "pnl_yen": -1647.0,
+              "ret_pct": -8.35
+            }
+          ]
+        }
+      }
+    },
+    "layer1_holdout": {
+      "label": "Layer 1 封印Holdout (25週)",
+      "top": {
+        "n_windows": 25,
+        "n_active_windows": 10,
+        "mean_end_capital": 303845.2892434131,
+        "median_end_capital": 300000.0,
+        "worst_week": 300000.0,
+        "best_week": 322654.64228405623,
+        "active_mean_end_capital": 309613.2231085327,
+        "active_median_end_capital": 308247.31059666775,
+        "avg_trades_per_week": 0.64,
+        "win_week_rate": 100.0,
+        "unique_stocks_traded": 9,
+        "unique_trades_count": 9,
+        "top_winners": [
+          {
+            "code": "8358",
+            "name": "スルガ銀行",
+            "pnl_yen": 19127.0,
+            "ret_pct": 7.06,
+            "count": 1
+          },
+          {
+            "code": "4046",
+            "name": "大阪ソーダ",
+            "pnl_yen": 9515.0,
+            "ret_pct": 4.84,
+            "count": 1
+          },
+          {
+            "code": "6071",
+            "name": "ＩＢＪ",
+            "pnl_yen": 5770.0,
+            "ret_pct": 6.49,
+            "count": 1
+          }
+        ],
+        "top_losers": [
+          {
+            "code": "5845",
+            "name": "全保連",
+            "pnl_yen": -1807.0,
+            "ret_pct": -1.46,
+            "count": 1
+          },
+          {
+            "code": "6592",
+            "name": "マブチモーター",
+            "pnl_yen": -1394.0,
+            "ret_pct": -0.78,
+            "count": 1
+          }
+        ],
+        "latest_week_summary": {
+          "period": "2026-08-26..2026-09-01",
+          "end_capital": 306419.0,
+          "pnl_yen": 6419.0,
+          "trades": [
+            {
+              "code": "8388",
+              "name": "阿波銀行",
+              "entry_date": "08/26",
+              "shares": 100,
+              "invested": 179970.06178336142,
+              "pnl_yen": 6419.0,
+              "ret_pct": 3.57
+            }
+          ]
+        }
+      },
+      "base": {
+        "n_windows": 25,
+        "n_active_windows": 25,
+        "mean_end_capital": 298320.9225184811,
+        "median_end_capital": 298386.364686296,
+        "worst_week": 273352.23104182596,
+        "best_week": 324591.625,
+        "active_mean_end_capital": 298320.9225184811,
+        "active_median_end_capital": 298386.364686296,
+        "avg_trades_per_week": 3.04,
+        "win_week_rate": 44.0,
+        "unique_stocks_traded": 53,
+        "unique_trades_count": 53,
+        "top_winners": [
+          {
+            "code": "219A",
+            "name": "Ｈｅａｒｔｓｅｅｄ",
+            "pnl_yen": 22371.0,
+            "ret_pct": 11.17,
+            "count": 1
+          },
+          {
+            "code": "3076",
+            "name": "あい　ホールディングス",
+            "pnl_yen": 12975.0,
+            "ret_pct": 4.58,
+            "count": 1
+          },
+          {
+            "code": "8343",
+            "name": "秋田銀行",
+            "pnl_yen": 9075.0,
+            "ret_pct": 5.39,
+            "count": 1
+          }
+        ],
+        "top_losers": [
+          {
+            "code": "1436",
+            "name": "グリーンエナジー＆カンパニー",
+            "pnl_yen": -20675.0,
+            "ret_pct": -10.31,
+            "count": 1
+          },
+          {
+            "code": "3851",
+            "name": "日本一ソフトウェア",
+            "pnl_yen": -18336.0,
+            "ret_pct": -12.19,
+            "count": 1
+          },
+          {
+            "code": "2585",
+            "name": "ライフドリンク　カンパニー",
+            "pnl_yen": -9318.0,
+            "ret_pct": -5.42,
+            "count": 1
+          }
+        ],
+        "latest_week_summary": {
+          "period": "2026-09-14..2026-09-18",
+          "end_capital": 318234.0,
+          "pnl_yen": 18234.0,
+          "trades": [
+            {
+              "code": "186A",
+              "name": "アストロスケールホールディングス",
+              "entry_date": "09/14",
+              "shares": 100,
+              "invested": 98723.25,
+              "pnl_yen": 16433.0,
+              "ret_pct": 16.65
+            },
+            {
+              "code": "2353",
+              "name": "日本駐車場開発",
+              "entry_date": "09/14",
+              "shares": 100,
+              "invested": 27033.75,
+              "pnl_yen": 132.0,
+              "ret_pct": 0.49
+            },
+            {
+              "code": "2695",
+              "name": "くら寿司",
+              "entry_date": "09/14",
+              "shares": 100,
+              "invested": 163913.66138012565,
+              "pnl_yen": 1669.0,
+              "ret_pct": 1.02
+            }
+          ]
+        }
+      }
+    },
+    "layer2_intraday": {
+      "label": "Layer 2 場中5分足 (直近OOS)",
+      "top": {
+        "n_windows": 9,
+        "n_active_windows": 9,
+        "mean_end_capital": 293545.15555826825,
+        "median_end_capital": 293801.4750061035,
+        "worst_week": 285574.125,
+        "best_week": 301253.7250061035,
+        "active_mean_end_capital": 293545.15555826825,
+        "active_median_end_capital": 293801.4750061035,
+        "win_week_rate": 22.22222222222222,
+        "avg_trades_per_week": 4.555555555555555,
+        "unique_stocks_traded": 12,
+        "unique_trades_count": 12,
+        "top_winners": [
+          {
+            "code": "2438",
+            "name": "アスカネット",
+            "pnl_yen": 3185.0,
+            "ret_pct": 2.53,
+            "count": 1
+          },
+          {
+            "code": "9934",
+            "name": "因幡電機産業",
+            "pnl_yen": 2828.0,
+            "ret_pct": 1.05,
+            "count": 1
+          },
+          {
+            "code": "4441",
+            "name": "トビラシステムズ",
+            "pnl_yen": 620.0,
+            "ret_pct": 0.41,
+            "count": 1
+          }
+        ],
+        "top_losers": [
+          {
+            "code": "6473",
+            "name": "ジェイテクト",
+            "pnl_yen": -7182.0,
+            "ret_pct": -3.72,
+            "count": 1
+          },
+          {
+            "code": "5707",
+            "name": "東邦亜鉛",
+            "pnl_yen": -4084.0,
+            "ret_pct": -3.6,
+            "count": 1
+          },
+          {
+            "code": "6656",
+            "name": "インスペック",
+            "pnl_yen": -2485.0,
+            "ret_pct": -2.18,
+            "count": 1
+          }
+        ],
+        "latest_week_summary": {
+          "period": "2026-12-04..2026-12-10",
+          "end_capital": 301254.0,
+          "pnl_yen": 1254.0,
+          "trades": [
+            {
+              "code": "8001",
+              "name": "伊藤忠商事",
+              "entry_date": "12/04 11:05",
+              "shares": 100,
+              "invested": 234950.0,
+              "pnl_yen": -287.0,
+              "ret_pct": -0.12
+            },
+            {
+              "code": "9008",
+              "name": "京王電鉄",
+              "entry_date": "12/07 09:20",
+              "shares": 200,
+              "invested": 147959.99755859375,
+              "pnl_yen": -2170.0,
+              "ret_pct": -1.47
+            },
+            {
+              "code": "4996",
+              "name": "クミアイ化学工業",
+              "entry_date": "12/09 09:45",
+              "shares": 200,
+              "invested": 117600.0,
+              "pnl_yen": -94.0,
+              "ret_pct": -0.08
+            },
+            {
+              "code": "2438",
+              "name": "アスカネット",
+              "entry_date": "12/09 09:50",
+              "shares": 500,
+              "invested": 126000.0,
+              "pnl_yen": 3185.0,
+              "ret_pct": 2.53
+            },
+            {
+              "code": "4441",
+              "name": "トビラシステムズ",
+              "entry_date": "12/10 12:45",
+              "shares": 100,
+              "invested": 152000.0,
+              "pnl_yen": 620.0,
+              "ret_pct": 0.41
+            }
+          ]
+        }
+      },
+      "base": {
+        "n_windows": 14,
+        "n_active_windows": 14,
+        "mean_end_capital": 293434.9082260036,
+        "median_end_capital": 293539.0625,
+        "worst_week": 276552.04508202523,
+        "best_week": 301961.75,
+        "active_mean_end_capital": 293434.9082260036,
+        "active_median_end_capital": 293539.0625,
+        "win_week_rate": 21.428571428571427,
+        "avg_trades_per_week": 7.785714285714286,
+        "unique_stocks_traded": 31,
+        "unique_trades_count": 31,
+        "top_winners": [
+          {
+            "code": "4884",
+            "name": "クリングルファーマ",
+            "pnl_yen": 8134.0,
+            "ret_pct": 7.63,
+            "count": 1
+          },
+          {
+            "code": "4658",
+            "name": "日本空調サービス",
+            "pnl_yen": 4604.0,
+            "ret_pct": 2.91,
+            "count": 1
+          },
+          {
+            "code": "2438",
+            "name": "アスカネット",
+            "pnl_yen": 3185.0,
+            "ret_pct": 2.53,
+            "count": 1
+          }
+        ],
+        "top_losers": [
+          {
+            "code": "4376",
+            "name": "くふうカンパニーホールディングス",
+            "pnl_yen": -10986.0,
+            "ret_pct": -7.46,
+            "count": 1
+          },
+          {
+            "code": "6616",
+            "name": "トレックス・セミコンダクター",
+            "pnl_yen": -9666.0,
+            "ret_pct": -6.6,
+            "count": 1
+          },
+          {
+            "code": "6473",
+            "name": "ジェイテクト",
+            "pnl_yen": -7182.0,
+            "ret_pct": -3.72,
+            "count": 1
+          }
+        ],
+        "latest_week_summary": {
+          "period": "2026-12-04..2026-12-10",
+          "end_capital": 298020.0,
+          "pnl_yen": -1980.0,
+          "trades": [
+            {
+              "code": "7162",
+              "name": "アストマックス",
+              "entry_date": "12/04 10:05",
+              "shares": 600,
+              "invested": 141600.0,
+              "pnl_yen": -2754.0,
+              "ret_pct": -1.94
+            },
+            {
+              "code": "436A",
+              "name": "サイバーソリューションズ",
+              "entry_date": "12/07 09:10",
+              "shares": 100,
+              "invested": 168500.0,
+              "pnl_yen": -1521.0,
+              "ret_pct": -0.9
+            },
+            {
+              "code": "3726",
+              "name": "フォーシーズＨＤ",
+              "entry_date": "12/07 09:15",
+              "shares": 400,
+              "invested": 119200.0,
+              "pnl_yen": -2698.0,
+              "ret_pct": -2.26
+            },
+            {
+              "code": "3848",
+              "name": "データ・アプリケーション",
+              "entry_date": "12/08 09:15",
+              "shares": 100,
+              "invested": 85500.0,
+              "pnl_yen": -714.0,
+              "ret_pct": -0.83
+            },
+            {
+              "code": "4996",
+              "name": "クミアイ化学工業",
+              "entry_date": "12/09 09:45",
+              "shares": 200,
+              "invested": 117600.0,
+              "pnl_yen": -94.0,
+              "ret_pct": -0.08
+            },
+            {
+              "code": "2438",
+              "name": "アスカネット",
+              "entry_date": "12/09 09:50",
+              "shares": 500,
+              "invested": 126000.0,
+              "pnl_yen": 3185.0,
+              "ret_pct": 2.53
+            }
+          ]
+        }
+      }
+    }
+  },
+  "hpo_grid": {
+    "blocks": []
+  },
+  "iterations": [
+    {
+      "iteration": 1,
+      "title": "初期基盤構築 + J-Quants定量×値動き LightGBM ベースライン",
+      "date": "2026-12-10",
+      "adopted": true,
+      "status_label": "**ADOPTED（ベースライン採用）**",
+      "hypothesis": "1. J-Quants定量（予想修正率・進捗超過・来期ガイダンス・増減配等）＋因果的テクニカル（出来高比・移動平均乖離・ATR・セクター相対強度等）を特徴量とし、Purged Walk-Forward（Fold4: `2026-04-01..06-30`, Fold5: `2026-07-01..08-09`）で LightGBM 3-seed アンサンブルを構築する。 / 2. 目的変数として生超過リターン（`raw_excess`）とボラティリティ調整後超過リターン（`vol_scaled_excess`）を比較し、往復0.25%控除後の単調序列およ",
+      "win_rate": null,
+      "pf": null,
+      "trade_count": null,
+      "leak_audit": "PASSED",
+      "sim_300k_mean": null
+    },
+    {
+      "iteration": 2,
+      "title": "2025年J-Quants決算ピーク追記 ＋ 日付記憶排除・クロスセクショナルPEAD設計",
+      "date": "2026-12-10",
+      "adopted": true,
+      "status_label": "**ADOPTED（`Iter2C_Compact26_CS_Raw_Q90` を採用）**",
+      "hypothesis": "1. **日付記憶の完全排除と学習内クロスセクショナル目的変数**: 全銘柄共通のマクロ生時系列（`n225_ret*`, `usd_jpy_ret*`）を削除し、学習データ内のみで `entry_date` ごとに脱平均/ランク化（`cs_raw_excess` / `cs_vol_scaled_excess` / `cs_rank_excess`）することで、Pooled RankIC の正転、`Top > Base > Bot` の Net/ExN225 両面単調化、Top選定率の正常化を実現する。 / 2. **業績サプライズ重視の26特徴量コン",
+      "win_rate": null,
+      "pf": null,
+      "trade_count": null,
+      "leak_audit": "PASSED",
+      "sim_300k_mean": null
+    },
+    {
+      "iteration": 3,
+      "title": "流動性・カタリスト重み付け × 保有期間(HD3/5) × 厳格な約定/Holdout境界パージ ＋ TDnet 2段階検証 ＋ Discord通知改善",
+      "date": "2026-12-11",
+      "adopted": true,
+      "status_label": "**ADOPTED（`Iter3D_Liq50M_CatW3_SL25_HD5` を Layer 1 最良モデルとして採用）**",
+      "hypothesis": "1. **流動性フィルタ（`median_turnover_20d >= 5,000万円`）＋カタリスト重視学習（重み3倍 `CatW3` またはカタリスト限定 `CatOnly`）＋保有期間比較（`HD3` vs `HD5`）＋悲観的ATR損切り（`SL 2.5x`）**: 約定不能なストップ高張り付きを除外した現実的ベースライン（`Control_Iter2C_Realistic`）に対し、無修正定例決算・超低流動性銘柄による学習希釈を抑え、PEADの5日ドリフトと損切りでトレード単体PF・Sharpe・最悪週資金を同時に改善する。 / 2. **T",
+      "win_rate": null,
+      "pf": null,
+      "trade_count": null,
+      "leak_audit": "PASSED",
+      "sim_300k_mean": null
+    },
+    {
+      "iteration": 4,
+      "title": "Layer 2（場中初動・振り落とし押し目反転モデル）基盤構築・厳密因果Walk-Forward検証 ＋ 将来板APIスキーマ ＋ `auto_monitor_v2.py` プロトタイプ",
+      "date": "2026-12-11",
+      "adopted": true,
+      "status_label": "**ADOPTED（`L2_ML_PBStd_EOD_Compact20_Q70` を Layer 2 v1 ベースラインモデルとして採用）**",
+      "hypothesis": "1. TDnet直近30日の下落〜軟調相場では無条件寄付きエントリー（`Base_All_Open_EOD`: Net `-0.351%`, PF `0.72` / `Base_OllamaPos_Open_EOD`: Net `-0.532%`, PF `0.62`）が材料出尽くし売りに巻き込まれる。「初動上昇（`>= +0.5%`）→ 押し目・振り落とし（`<= -1.0%`）→ 確定陽線＋反転トリガー → 次足始値エントリー」を因果ルール化し、固定保有・EOD・トレーリングストップ・S高持ち越しを比較検証する。 / 2. Layer 1 スコア・流",
+      "win_rate": null,
+      "pf": null,
+      "trade_count": null,
+      "leak_audit": "PASSED",
+      "sim_300k_mean": null
+    },
+    {
+      "iteration": 5,
+      "title": "Layer 1 Huber損失×カタリスト重み最適化（PF 1.10→1.56） ＋ TDnet決算ピーク倍増・5分足935銘柄拡張・Layer 2 対日経超過リターン/ATR連動SL/S高翌日寄付き利確検証",
+      "date": "2026-12-11",
+      "adopted": true,
+      "status_label": "**ADOPTED（Layer 1: `Iter5_L1C_Huber_CatW5_SL25_Q90` / Layer 2: `Iter5_L2I_AtrSL22_NextOpen_ExN225_EvMaxQ75` を採用・保存）**",
+      "hypothesis": "1. **Layer 1（Huber損失＋カタリスト重み5倍）**: J-Quants 決算イベントの超過リターン分布は外れ値裾が厚く、従来の二乗誤差（L2）では極端値に引っ張られて中間帯の識別が鈍る。`objective=\"huber\"`（`alpha=0.04`）とカタリスト重み強化（`CatW5`）により、Research 5-Fold OOS の PF を `1.10 -> 1.25+` へ引き上げ、外れ値抜きの中央値・上位除外平均および 30万円×5営業日最悪週資金を改善する。 / 2. **Layer 2（標本2.8倍拡張＋対日経超過目的変数",
+      "win_rate": null,
+      "pf": null,
+      "trade_count": null,
+      "leak_audit": "PASSED",
+      "sim_300k_mean": null
+    },
+    {
+      "iteration": 6,
+      "title": "マクロニュース因果セクター特徴量（Layer 1） ＋ 場中日経因果テープゲート（Layer 2） ＋ 封印Holdout 1回限り最終検証",
+      "date": "2026-12-11",
+      "adopted": true,
+      "status_label": "**ADOPTED（Layer 1: `Iter6_L1A_Huber_CatW5_NewsSector2` / Layer 2: `Iter6_L2B_GateN225_-0.50%` を採用・保存、全要件完遂により `[ALL_DONE]` 判定）**",
+      "hypothesis": "1. **Layer 1（クロスセクショナル・マクロセクターニュース特徴量）**: 全銘柄共通のスカラーマクロ値（`macro_nikkei_bias_3d`, `macro_fx_bias_3d`）は Iteration 1 の日付記憶を再発させる懸念がある一方、業種別に正負が分かれる **`macro_sector_tailwind_3d` + `has_news_signal`** のみを追加すれば、日付記憶を避けつつ Research 5-Fold OOS の PF・Sharpe・ExN225・ExSec・30万円×5日成績を上積みできる。 / ",
+      "win_rate": null,
+      "pf": null,
+      "trade_count": null,
+      "leak_audit": "PASSED",
+      "sim_300k_mean": null
+    }
+  ],
+  "tdnet_feed": [
+    {
+      "logged_at": "2026-12-11T11:00:12",
+      "pub_time": "11:00",
+      "code": "3474",
+      "company": "Ｇ－Ｇ－ＦＡＣ",
+      "title": "特別利益の計上見込みに関するお知らせ",
+      "category": "other",
+      "sentiment": "positive",
+      "impact_score": 2,
+      "summary": "立退料受領見込みで特別利益計上",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261211594921.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-11T10:00:10",
+      "pub_time": "10:00",
+      "code": "3600",
+      "company": "フジックス",
+      "title": "営業外利益（受取配当金）の受領に関するお知らせ",
+      "category": "dividend",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "配当金受領・営業外収益増",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261211594930.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-11T09:30:22",
+      "pub_time": "09:30",
+      "code": "3358",
+      "company": "Ｔｒａｉｌｈｅａｄ",
+      "title": "第三者割当による新株式及び第6回新株予約権の発行並びに主要株主の異動に関するお知らせ",
+      "category": "dividend",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "第三者割当による資金調達",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594512.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-11T09:30:21",
+      "pub_time": "09:30",
+      "code": "3358",
+      "company": "Ｔｒａｉｌｈｅａｄ",
+      "title": "ULTIMATE CLASSIC INVESTMENT LLCとの資本業務提携に関するお知らせ",
+      "category": "other",
+      "sentiment": "positive",
+      "impact_score": 2,
+      "summary": "GCC地域進出とUCI資本提携",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261211594914.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-11T09:30:19",
+      "pub_time": "09:30",
+      "code": "3358",
+      "company": "Ｔｒａｉｌｈｅａｄ",
+      "title": "第三者割当増資 ・ 資本業務提携 ・ 日本食文化承継事業  補足説明資料",
+      "category": "other",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "第三者割当増資・海外展開",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261211594915.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-11T09:10:14",
+      "pub_time": "09:10",
+      "code": "3750",
+      "company": "ＡＤＲバイオメディカ",
+      "title": "「NeoCella」関連製品の追加受注に関するお知らせ",
+      "category": "earnings",
+      "sentiment": "positive",
+      "impact_score": 2,
+      "summary": "10,000セット追加受注（売上見込34%）",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261211594913.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:22:26",
+      "pub_time": "16:00",
+      "code": "9632",
+      "company": "スバル興",
+      "title": "2027年１月期の期末配当予想の修正（無配）及び株主優待制度の廃止に関するお知らせ",
+      "category": "dividend",
+      "sentiment": "negative",
+      "impact_score": -3,
+      "summary": "無配・優待廃止",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594170.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:22:24",
+      "pub_time": "16:00",
+      "code": "9632",
+      "company": "スバル興",
+      "title": "前田道路株式会社による当社株式に対する公開買付けに関する賛同の意見表明及び応募推奨のお知らせ",
+      "category": "buyback",
+      "sentiment": "positive",
+      "impact_score": 3,
+      "summary": "買付け推奨",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594169.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:28",
+      "pub_time": "17:00",
+      "code": "4596",
+      "company": "Ｇ－窪田製薬ＨＤ",
+      "title": "ストックオプション（新株予約権）の発行内容確定に関するお知らせ",
+      "category": "other",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "新株予約権発行",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261130589188.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:27",
+      "pub_time": "17:00",
+      "code": "7189",
+      "company": "西日本ＦＨ",
+      "title": "自己株式の取得状況および取得終了に関するお知らせ",
+      "category": "dividend",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "自己株式取得完了",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594383.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:25",
+      "pub_time": "17:00",
+      "code": "7823",
+      "company": "アートネイチャー",
+      "title": "自己株式の取得及び自己株式立会外買付取引（ToSTNeT-3）による自己株式の買付けに関するお知らせ",
+      "category": "dividend",
+      "sentiment": "positive",
+      "impact_score": 3,
+      "summary": "自己株式買付け",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594353.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:24",
+      "pub_time": "16:30",
+      "code": "7462",
+      "company": "ＣＡＰＩＴＡ",
+      "title": "自己株式取得に係る事項の決定及び自己株式立会外買付取引(TosTNeT-3)による自己株式の買付けに関するお知らせ",
+      "category": "dividend",
+      "sentiment": "positive",
+      "impact_score": 3,
+      "summary": "自己株式買付け決定",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594629.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:23",
+      "pub_time": "16:30",
+      "code": "8739",
+      "company": "スパークス",
+      "title": "自己株式の取得状況及び取得終了に関するお知らせ",
+      "category": "dividend",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "自己株式取得完了",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594618.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:21",
+      "pub_time": "16:15",
+      "code": "7447",
+      "company": "ナガイレーベ",
+      "title": "譲渡制限付株式報酬としての自己株式の処分に関するお知らせ",
+      "category": "other",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "自己株式処分に関するお知らせ",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594416.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:19",
+      "pub_time": "16:10",
+      "code": "4264",
+      "company": "Ｇ－セキュア",
+      "title": "自己株式の取得及び自己株式立会外買付取引（ToSTNeT-3）による自己株式の買付けに関するお知らせ",
+      "category": "dividend",
+      "sentiment": "positive",
+      "impact_score": 3,
+      "summary": "自己株式買付け",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261209594088.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:18",
+      "pub_time": "16:00",
+      "code": "1433",
+      "company": "ベステラ",
+      "title": "2027年１月期 第３四半期決算短信〔日本基準〕(連結)",
+      "category": "earnings",
+      "sentiment": "negative",
+      "impact_score": -3,
+      "summary": "四半期業績悪化",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594589.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:16",
+      "pub_time": "16:00",
+      "code": "1807",
+      "company": "佐藤渡辺",
+      "title": "従業員持株会向け譲渡制限付株式インセンティブとしての自己株式の処分の払込完了および一部失権に関するお知らせ",
+      "category": "dividend",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "自己株式処分実施",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261207592532.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:15",
+      "pub_time": "16:00",
+      "code": "1844",
+      "company": "大盛工",
+      "title": "2027年７月期　第１四半期決算短信【日本基準】（連結）",
+      "category": "earnings",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "四半期決算発表",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261204592207.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:14",
+      "pub_time": "16:00",
+      "code": "2181",
+      "company": "パーソルＨＤ",
+      "title": "自己株式の取得状況に関するお知らせ",
+      "category": "dividend",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "自己株式取得報告",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594337.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:12",
+      "pub_time": "16:00",
+      "code": "5076",
+      "company": "インフロニアＨＤ",
+      "title": "インフロニア・ホールディングス株式会社の子会社（前田道路株式会社）によるスバル興業株式会社（証券コード9632）に対する公開買付けの開始に関するお知らせ",
+      "category": "buyback",
+      "sentiment": "positive",
+      "impact_score": 3,
+      "summary": "子会社が公開買付け開始",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261209594160.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:10",
+      "pub_time": "16:00",
+      "code": "6072",
+      "company": "ＥＲＴＨ　Ｇｒｏｕｐ",
+      "title": "第２回無担保普通社債の発行、買取契約の締結、第８回新株予約権の資金使途変更及び株式会社Kaihouの行使意向に関するお知らせ",
+      "category": "other",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "社債発行と資金使途変更",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594525.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:09",
+      "pub_time": "16:00",
+      "code": "6225",
+      "company": "エコム",
+      "title": "2027年７月期_第１四半期決算短信〔日本基準〕（連結）",
+      "category": "earnings",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "四半期業績発表",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594530.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:07",
+      "pub_time": "16:00",
+      "code": "6988",
+      "company": "日東電",
+      "title": "自己株式取得状況に関するお知らせ",
+      "category": "dividend",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "自己株式取得報告",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594206.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:06",
+      "pub_time": "16:00",
+      "code": "7777",
+      "company": "Ｇ－３Ｄマトリックス",
+      "title": "2027年４月期第２四半期（中間期）決算短信〔日本基準〕(連結)",
+      "category": "earnings",
+      "sentiment": "positive",
+      "impact_score": 4,
+      "summary": "中間期業績大幅増",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594446.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:04",
+      "pub_time": "16:00",
+      "code": "9632",
+      "company": "スバル興",
+      "title": "2027年１月期　第３四半期決算短信〔日本基準〕（連結）",
+      "category": "earnings",
+      "sentiment": "positive",
+      "impact_score": 3,
+      "summary": "四半期業績改善",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594220.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:01",
+      "pub_time": "15:50",
+      "code": "2935",
+      "company": "ピックルスＨＤ",
+      "title": "業績予想の修正に関するお知らせ",
+      "category": "earnings",
+      "sentiment": "negative",
+      "impact_score": -3,
+      "summary": "業績予想修正",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261203591285.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:11:00",
+      "pub_time": "15:50",
+      "code": "4088",
+      "company": "エア・ウォーター",
+      "title": "伊藤忠商事株式会社との資本業務提携、同社を割当先とする第三者割当による新株式の発行ほかに関するお知らせ",
+      "category": "alliance",
+      "sentiment": "positive",
+      "impact_score": 3,
+      "summary": "資本提携・割当増資",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594190.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:10:57",
+      "pub_time": "15:45",
+      "code": "4334",
+      "company": "ユークス",
+      "title": "2027年1月期 第3四半期決算短信〔日本基準〕（連結）",
+      "category": "earnings",
+      "sentiment": "positive",
+      "impact_score": 3,
+      "summary": "業績改善見込み",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261202590526.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:10:56",
+      "pub_time": "15:30",
+      "code": "1758",
+      "company": "太洋基礎",
+      "title": "2027年１月期第３四半期決算短信〔日本基準〕(非連結)",
+      "category": "earnings",
+      "sentiment": "positive",
+      "impact_score": 3,
+      "summary": "業績改善",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594175.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:10:54",
+      "pub_time": "15:30",
+      "code": "1758",
+      "company": "太洋基礎",
+      "title": "業績予想の修正及び配当予想の修正に関するお知らせ",
+      "category": "earnings",
+      "sentiment": "positive",
+      "impact_score": 4,
+      "summary": "業績・配当上方修正",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594178.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:10:52",
+      "pub_time": "15:30",
+      "code": "215A",
+      "company": "Ｇ－タイミー",
+      "title": "2027年4月期 第2四半期（中間期）決算短信〔日本基準〕(連結)",
+      "category": "earnings",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "中間期業績公表",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594444.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:10:50",
+      "pub_time": "15:30",
+      "code": "2294",
+      "company": "柿安本店",
+      "title": "2027年4月期第2四半期（中間期）決算短信〔日本基準〕（連結）",
+      "category": "earnings",
+      "sentiment": "negative",
+      "impact_score": -3,
+      "summary": "中間期業績悪化",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261209593972.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:10:49",
+      "pub_time": "15:30",
+      "code": "2375",
+      "company": "ギグワークス",
+      "title": "2026年10月期決算短信〔日本基準〕(連結)",
+      "category": "earnings",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "決算短信公表",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261209594159.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:10:47",
+      "pub_time": "15:30",
+      "code": "2375",
+      "company": "ギグワークス",
+      "title": "繰延税金資産の計上及び2026年10月期連結業績予想値と実績値との差異に関するお知らせ",
+      "category": "earnings",
+      "sentiment": "positive",
+      "impact_score": 3,
+      "summary": "繰延税金資産計上による利益増",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261209594137.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:10:46",
+      "pub_time": "15:30",
+      "code": "2479",
+      "company": "ジェイテック",
+      "title": "譲渡制限付株式報酬としての自己株式の処分の払込完了に関するお知らせ",
+      "category": "dividend",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "自己株式処分実施",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594230.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:10:44",
+      "pub_time": "15:30",
+      "code": "268A",
+      "company": "リガク",
+      "title": "連結子会社からの配当金受領に関するお知らせ",
+      "category": "dividend",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "子会社配当受領",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594314.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:10:43",
+      "pub_time": "15:30",
+      "code": "2695",
+      "company": "くら寿司",
+      "title": "2026年10月期 決算短信〔日本基準〕（連結）",
+      "category": "earnings",
+      "sentiment": "negative",
+      "impact_score": -3,
+      "summary": "業績悪化",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261209594109.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:10:41",
+      "pub_time": "15:30",
+      "code": "2695",
+      "company": "くら寿司",
+      "title": "通期連結業績予想と実績値との差異に関するお知らせ",
+      "category": "earnings",
+      "sentiment": "negative",
+      "impact_score": -3,
+      "summary": "業績予想下回る",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261208593271.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-10T20:10:40",
+      "pub_time": "15:30",
+      "code": "2735",
+      "company": "ワッツ",
+      "title": "譲渡制限付株式報酬としての自己株式の処分の払込完了に関するお知らせ",
+      "category": "dividend",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "自己株式処分完了",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261209593957.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    }
+  ],
+  "news_feed": [
+    {
+      "logged_at": "2026-12-11T11:11:45",
+      "published": "Thu, 10 Dec 2026 23:27:49 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "金利政策",
+      "title": "今日の為替市場ポイント：米国のインフレ圧力とFRBの追加利上げ観測が意識されそう - 株探",
+      "actor": "FED",
+      "stance": "hawkish",
+      "surprise_level": 2,
+      "nikkei_bias": "bearish",
+      "fx_bias": "yen_weak",
+      "impact_score": -2,
+      "positive_sectors": [
+        "輸出",
+        "銀行"
+      ],
+      "negative_sectors": [
+        "グロース",
+        "半導体"
+      ],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上"
+      ],
+      "mentioned_companies": [],
+      "summary": "FRB追加利上げ観測で為替市場に影響",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5tckdDVVJJalFXT3RVRUtJOWZHOExxQ1p0bDUwZjVLYmlDSGlDa2ZuYXMxalhyV0YycmF5Wm9ZdHZ5bmRvNEZCSlFFQmpXRUwzYWdrbnpSaWNKNnhVRlpwWg?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T11:11:43",
+      "published": "Fri, 11 Dec 2026 00:57:21 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛",
+      "title": "ウクライナが27年予算案可決、国防費ＧＤＰ比43.5％で過去最高（ロイター） - Yahoo!ニュース",
+      "actor": "US_JP",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "軍需",
+        "重工"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC"
+      ],
+      "mentioned_companies": [],
+      "summary": "ウクライナ国防費GDP比過去最高",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBQVFJhUFJ3b3VWcXlBWGFNMjdHLUpaRDZDQkFFaGlPTXpELUk2Q3B5Q0tKMzhMalVDTExkTTZoTElYdHBjMkctTFlpOFZqSXJuZHBiWXU1WFlhRks4Y0RzU1E2b2xwbGZEOVJzSHFNbmhxa1pkSmRKUHJVZEVvZjg?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T11:08:35",
+      "published": "Fri, 11 Dec 2026 00:56:04 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "地方自治体の防衛関連支出",
+      "title": "補正予算案など5件を委員会に付託 - 奈良県曽爾村議会 - 奈良新聞デジタル",
+      "actor": "JP_GOV",
+      "stance": "neutral",
+      "surprise_level": 1,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [
+        "防衛",
+        "地方自治体"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC"
+      ],
+      "mentioned_companies": [],
+      "summary": "地方議会で補正予算案が審議",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8wa2M3LUFRdV9QN3YyODZKd0lTT1hvZ0F1RnZ3TzJidlBWRHlfcHNtdl9NM0NPTDU0ZjluMDdTdWVVdVNOakt3TDR1d2RINTJQYkFmZmV4NFdjSDlVR3c4?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T11:08:32",
+      "published": "Fri, 11 Dec 2026 02:00:00 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "米中貿易戦争",
+      "title": "東南アジア株、米政策で二重苦 高率の追加関税 半導体規制も狙い撃ち - 日本経済新聞",
+      "actor": "US_JP",
+      "stance": "bearish_risk",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bearish",
+      "fx_bias": "neutral",
+      "impact_score": -3,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "輸出",
+        "半導体",
+        "東南アジア関連株"
+      ],
+      "related_tickers": [
+        "8035 東京エレク",
+        "6857 アドバンテスト",
+        "6920 レーザーテック",
+        "6146 ディスコ",
+        "4063 信越化学",
+        "7203 トヨタ"
+      ],
+      "mentioned_companies": [],
+      "summary": "東南アジア株に米関税・規制の逆風",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1zdFB2N0ZMOEdrdjktd2poSUhtX2Nid2dwODltSm9CRkxWMTR5dWQtRjR2ak80eng5eTY1WUlPVmo1X0xqTWZZb1Zkc01hOHQyQmM0MFVsa216M0RfeXk3cm5Dd0Z4aUhubThsVg?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T10:59:08",
+      "published": "Thu, 10 Dec 2026 19:51:00 GMT",
+      "feed_tag": "tech_industry",
+      "news_type": "tech_industry",
+      "theme": "創薬",
+      "title": "中外製薬・奥田社長CEO 26年は過去最多となる9製品13件の申請を達成 短中期の国内収益で成長を牽引 - ミクスOnline",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "医薬",
+        "創薬",
+        "バイオテクノロジー"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "4519 中外製薬",
+        "4568 第一三共",
+        "4502 武田薬品"
+      ],
+      "mentioned_companies": [],
+      "summary": "中外製薬、短中期成長牽引",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1sdUNyTGxGeGMtZkU3WHJILVFxM3VGdzZTMHdNb2d5UmwwMTB1dTJHdTMzUzZGRl8tbE1oRkZfa0hUT3A5T3Q0YUVPYjEwTlFtbFN3ZkZJLXNXX09BX2c?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T10:55:59",
+      "published": "Thu, 10 Dec 2026 19:43:20 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "貿易摩擦",
+      "title": "トランプ大統領 中国との貿易摩擦「休戦」延長の意向 | NHKニュース | 米中貿易摩擦、アメリカ、中国 - NHKニュース",
+      "actor": "US_JP",
+      "stance": "neutral",
+      "surprise_level": 2,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "輸出",
+        "製造業",
+        "外貨リスク"
+      ],
+      "related_tickers": [],
+      "mentioned_companies": [],
+      "summary": "米中貿易摩擦休戦延長意向",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBUa3J6Szhxd2dfY2ZRbHR0Q1dfWS1xamNKRC1pQVpFMEl4R2poUG52Q24wZDY2RjAzWWxVdUFiaHVnbHNkTUdfN2Z3dTNHZFZzdDdTcU1XSFZtZFdkLXNN?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T10:49:43",
+      "published": "Fri, 11 Dec 2026 01:10:57 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛",
+      "title": "政府、防衛費68兆円で調整 与党引き上げ要求で前回上回る増額幅 - 毎日新聞",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "重工",
+        "造船"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC",
+        "7004 カナデビア"
+      ],
+      "mentioned_companies": [],
+      "summary": "防衛費大幅増額で防衛関連株に追い風",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1fTGFtaXNqUEJnMGxLbERRVjhKY2RXMi13Q1JDd0dFdXF6TnJZb1ZXQ2F2OTEyZEVkRk9IVUNlOVd0dmdScjJmS1k2bno1RjVQbU81YlpvbjFZcE92ckhibFhxRzE3RWtq?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T10:43:29",
+      "published": "Thu, 10 Dec 2026 14:30:16 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "貿易摩擦",
+      "title": "トランプ氏、中国との貿易休戦延長を表明－G20での習氏との会談控え - Bloomberg",
+      "actor": "US_JP",
+      "stance": "neutral",
+      "surprise_level": 2,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "輸出",
+        "製造業",
+        "外貨リスク"
+      ],
+      "related_tickers": [],
+      "mentioned_companies": [],
+      "summary": "トランプ氏、中国貿易休戦延長表明",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBqMGY1RGwyXzFuMmNqZ2gzQ09BNm9NLWdsY0lic21VeUQ1QU9ZTXJIUGdEQmRQNlhoV0d1SHQ3c1ZZMkp5VnR3MHpaVy1sbEVaMVMyU1FxdktBX1NiYlprN053Vi1KYXhmdDNHQ2xiV1RYLVhGblE0?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T10:40:21",
+      "published": "Thu, 10 Dec 2026 06:05:11 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "輸出",
+      "title": "米国産バイオメタンを船舶燃料として供給 ～バイオメタンの国内外サプライチェーン構築に貢献～ - 大阪ガス",
+      "actor": "US_JP",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "輸出",
+        "エネルギー",
+        "環境技術"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7004 カナデビア",
+        "7003 三井E&S",
+        "9101 日本郵船",
+        "7203 トヨタ"
+      ],
+      "mentioned_companies": [],
+      "summary": "米国バイオメタン輸入で輸出業界に影響",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5BYUZQTnc4amxSSWoyQzJmcjcwS2R2cXBSY2ZkWjBYd1BucFZLVFRHazctRWotaUtneFNkZ0JiSnhEMjlDMmZuNVhKZWtTcHhDUjJtTmtSdEJmbzZNbV9JalNDNVdYTG5xWGQ3eDJmYjYxYkFN?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T10:40:20",
+      "published": "Thu, 10 Dec 2026 14:35:44 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "us_japan_alliance",
+      "theme": "サプライチェーン",
+      "title": "米ペプシコ、米国の食品・飲料部門トップを交代―北米サプライチェーン統合は中止 - 財経新聞",
+      "actor": "US_JP",
+      "stance": "neutral",
+      "surprise_level": 2,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "輸出",
+        "製造",
+        "サプライチェーン"
+      ],
+      "related_tickers": [],
+      "mentioned_companies": [],
+      "summary": "米ペプシコ、トップ交代で北米サプライチェーン中止",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA2d3hNdmdYNU5mLWF2UjA5cGdNclMxMlBJZjMtMTF5WGtKaXlhMkZwTkgxM0hqNG94MVYxUFNrSWRHUWtjM0JndVdETGN6MXVRRWMtZEgtbEswYmNxS0J5MzJJRdIBaEFVX3lxTE44eGRfMmQ5ZlBmSF9jeXdHREJzSXZ0X2VtNHJ0WUZ1MFlwYkNlb2xoOFVPbTBmU21vUUowZ0JTaUtIS3ZPbEhWTmZhNDBqMGFmMWQxbUZxUktpZGI4QXpzVDFsUXdsVHBF?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T10:40:18",
+      "published": "Fri, 11 Dec 2026 00:30:00 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "日米貿易",
+      "title": "いま見逃せない急成長市場の真実 塗り替わる世界経済の新潮流 - PRESIDENT Online（プレジデントオンライン）",
+      "actor": "US_JP",
+      "stance": "neutral",
+      "surprise_level": 2,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [
+        "輸出",
+        "グロース"
+      ],
+      "negative_sectors": [
+        "輸入",
+        "製造業"
+      ],
+      "related_tickers": [
+        "7203 トヨタ",
+        "7267 ホンダ",
+        "6902 デンソー",
+        "6758 ソニーG"
+      ],
+      "mentioned_companies": [],
+      "summary": "日米貿易関係の変化が市場に影響",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9ibzNCOTJ0Wm9UeUs0QjZ4VGQ0NHlESHUxZ29BbVhLU1ptdmFJTVE2QlFxc1F1LWVQSUk4bC1mX1pHaU9nbm1TdmxpbnFlMlVBcG9vWFd4QlRiT3hZRlRlR3laVElQRFUwYXc?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T10:21:39",
+      "published": "Fri, 11 Dec 2026 01:15:02 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "教育",
+      "title": "単位制高校等の就学支援金、旧制度を下回らぬよう見直し - リセマム",
+      "actor": "other",
+      "stance": "neutral",
+      "surprise_level": 1,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [],
+      "related_tickers": [],
+      "mentioned_companies": [],
+      "summary": "教育支援金見直し",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5sb09leHFIS29Qamt6V2w0WDFMQzA2dVk2enpjdmpJV3pQbDRyMnpwTGFOc2N4VnExakxpOGM0UVp3MmVVakVMdzhKLTNvR3RUOFBURGFiV2tsc2FULTlzbVBfYzJiZw?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T10:15:25",
+      "published": "Fri, 11 Dec 2026 00:18:00 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "為替",
+      "title": "【為替】米利上げの「オーバーキル」懸念？ - マネクリ",
+      "actor": "FED",
+      "stance": "hawkish",
+      "surprise_level": 2,
+      "nikkei_bias": "bearish",
+      "fx_bias": "yen_weak",
+      "impact_score": -2,
+      "positive_sectors": [
+        "輸出",
+        "銀行"
+      ],
+      "negative_sectors": [
+        "グロース",
+        "半導体"
+      ],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上"
+      ],
+      "mentioned_companies": [],
+      "summary": "米利上げのオーバーキル懸念",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9ESHBxSlZaS1cwTk1jM0JKYlUwM0dHNE9UQ21udTRROEFjVWtpLUpBeHJEWmNZX295NHF0SUZ3bzQ1VU5fWkdjbDl5XzZQZ2xtckNvVNIBV0FVX3lxTE0zZF9mdjVQWEhyQ1luazRPcTdpWXdOWEJwYUNsNURlOXdSVGN3clJqc3NJeUpKQVRKcTFZSklJQnc5ZURrS1ZwQUVSMXJVUEFsM2M2aGE5SQ?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T10:09:12",
+      "published": "Thu, 10 Dec 2026 20:30:15 GMT",
+      "feed_tag": "tech_industry",
+      "news_type": "geopolitics_trade",
+      "theme": "地政学リスク",
+      "title": "イスラエル議会、アイゼンコット内閣を承認－ネタニヤフ長期政権に幕 - Bloomberg",
+      "actor": "BOJ",
+      "stance": "bearish_risk",
+      "surprise_level": 2,
+      "nikkei_bias": "sector_bearish",
+      "fx_bias": "neutral",
+      "impact_score": -2,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "輸出",
+        "エネルギー",
+        "グロース"
+      ],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC",
+        "4519 中外製薬"
+      ],
+      "mentioned_companies": [],
+      "summary": "イスラエル政権承認、地政リスク高まる",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPX1Z2SkVkZGZxb2U2cEZRNl91cE1mOE51WnRSTHUycllEVDhUNFlnb1BzdnRoQkU3a2Fmb2g0U0QxaWw2aThMWmJ0WXBJRkJHeGdvZXpONG9WMUlmRllkdExiNXR6NVJyNnVSSEdyZmxVcGw4RENqS0hlUXZ2V2doT3dhS1ZiMm9HZ2NuTTdB?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T10:02:58",
+      "published": "Thu, 10 Dec 2026 08:13:00 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "半導体規制",
+      "title": "エヌビディア、台湾の顧客1社への出荷を調査 米輸出規制違反の可能性、社名は非公表 | 李瑋萱（リ・イセン） | ニュース - 風傳媒",
+      "actor": "US_JP",
+      "stance": "bearish_risk",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bearish",
+      "fx_bias": "neutral",
+      "impact_score": -3,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "半導体",
+        "AI・データセンター",
+        "輸出"
+      ],
+      "related_tickers": [
+        "8035 東京エレク",
+        "6857 アドバンテスト",
+        "6920 レーザーテック",
+        "6146 ディスコ",
+        "4063 信越化学",
+        "7203 トヨタ"
+      ],
+      "mentioned_companies": [],
+      "summary": "エヌビディア、台湾顧客出荷調査",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1tTy05bEJLdU5fR1QxWWd3dEIxY3ZFQVA0OVF1Z3lPdEQySkRUTlA1Q3pzQWNfWTlOX1pUWmJGRFlwQi1FN3liTTJpVnN0TDd6?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T09:53:37",
+      "published": "Thu, 10 Dec 2026 23:05:33 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "金利政策",
+      "title": "トルコ中銀が政策金利据え置き、数カ月中に利下げ再開の見方も - Reuters",
+      "actor": "other",
+      "stance": "neutral",
+      "surprise_level": 1,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [],
+      "related_tickers": [],
+      "mentioned_companies": [],
+      "summary": "トルコ中銀利下げ見通し",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5CbnQ2VXM5NmpQVy1vSWJHS3NxeUNnTGtxaGRJLVJGSjJROXJQU1BpRDlERzEtYjZoV2tWVEp3akM0ME5mOElSUWtfVXp6NFJDV0RGVVI1OGtic2s4YW0wS2hPTjNpUkF5ZjUxeWhjVG5jSEg4N2RaUTFJT0lxUQ?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T09:27:34",
+      "published": "Thu, 10 Dec 2026 23:37:00 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "金融緩和",
+      "title": "ＦＲＢ、銀行の資本規制緩和 成長分野へ融資後押し―米 - 時事ドットコム",
+      "actor": "FED",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "半導体",
+        "AI・データセンター",
+        "ベンチャーキャピタル"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "8035 東京エレク",
+        "6857 アドバンテスト",
+        "6920 レーザーテック",
+        "6146 ディスコ",
+        "4063 信越化学",
+        "9984 ソフトバンクG"
+      ],
+      "mentioned_companies": [],
+      "summary": "FRB、銀行資本規制緩和で成長分野融資促進",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5mVEhDTmFTR3RxVExBMVBFMHdRUlBra2xNdHdZMWZVeVZHbXl0LVlwWFR5X3dqMlhlZUhxUjNVb04xampXREdBVnJPekFBTUF4WWlYcVZQSi15V3hiYnU1ZDdXRQ?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T09:15:09",
+      "published": "Fri, 11 Dec 2026 00:06:17 GMT",
+      "feed_tag": "tech_industry",
+      "news_type": "tech_industry",
+      "theme": "医薬品",
+      "title": "武田薬品工業、２０３２年までに業界トップクラスの成長へ、Ｃｏｒｅ営業利益率３０％以上を目指す - kabu-ir.com",
+      "actor": "FED",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "医薬品",
+        "グロース"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [],
+      "mentioned_companies": [],
+      "summary": "武田薬品、2032年までにCore営業利益率30％目標",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9wVnRNYS0tYUNGT3E2eUdaUkNzLUxEMGVncDNpXzNxRzBBQ2dJaEdhQnRqVlFKOUZpTDBSdEVzQjBBN0FzWFoyam1rdXNvX0dyUVpJSQ?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T09:12:00",
+      "published": "Thu, 10 Dec 2026 22:03:24 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "地方防衛・インフラ",
+      "title": "追加の補正予算案発表　丸亀市｜四国新聞WEB朝刊 - 四国新聞",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "インフラ",
+        "地方自治体関連"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC"
+      ],
+      "mentioned_companies": [],
+      "summary": "四国地方補正予算案発表",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE95NnY1Q1d5V1FuaXZTa0FEY0hZeVIzdlJTelVQRVNZellKZUNmRVJ1NzB1ZWhXekp3anVqSFY0QjVzNTVzUk1IQXZvbGVsdTBvOVBvdDFrZmdobGNDa3pCRUNSam01NVBEcFNZUDVyb19ETXFPMGJV0gF8QVVfeXFMUFBRMFI0WHVaV1BiUzgwblJxUGZtR2dFT09vSEx5TWh1U1htcjJpMWhHM1lQQlczYVloallVaHF1RzdjSElJcTJMN29EZllTZy1yZzlmWjlnVFZmZ3RsazZubGI4ckxZZXp1ZDJRWUtmajFJeXdhRGZkZzQybw?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T09:08:51",
+      "published": "Thu, 10 Dec 2026 20:00:00 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "貿易摩擦緩和",
+      "title": "編集者の視点 ｢アウディやトヨタの関税､米国が軽減へ｣ - 日本経済新聞",
+      "actor": "US_JP",
+      "stance": "neutral",
+      "surprise_level": 2,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [
+        "輸出",
+        "自動車",
+        "部品"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7203 トヨタ",
+        "7267 ホンダ",
+        "6902 デンソー",
+        "6758 ソニーG"
+      ],
+      "mentioned_companies": [],
+      "summary": "米国がトヨタ・アウディ関税軽減",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBpS21xbzA4QXlmUUNfVEpjYTJPdUMwMTZuMl9vUmNaaFlDTTZkaVdkNjBMa19JLXUtNEhWZUlYdmlSLXpxSFBBOFBUUlhRZU11Y3d1a1Zxci1ZN0NYWE9RamdnMzJSeW9LYjBfNjZ0ckVQQml1bHp6SWlwckNKWG8?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T09:05:43",
+      "published": "Thu, 10 Dec 2026 23:07:24 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "米国金利政策",
+      "title": "現実味帯びる米連続利上げ CPIが後押し - 日本経済新聞",
+      "actor": "FED",
+      "stance": "hawkish",
+      "surprise_level": 3,
+      "nikkei_bias": "bearish",
+      "fx_bias": "yen_weak",
+      "impact_score": -3,
+      "positive_sectors": [
+        "輸出",
+        "銀行"
+      ],
+      "negative_sectors": [
+        "グロース",
+        "半導体"
+      ],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上"
+      ],
+      "mentioned_companies": [],
+      "summary": "米連続利上げが日本株に影響",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0zT014YUN3TGNsOFFnWjY0dnlZU1hXRW03NjlKTVpyczd5UUtuR21Zcm1lMjAwVVVJNkdHY056blZhaGRZdktySW9xZWdsem9Ublo5cmFVTWJ0QVhjMTBsdm1RZlhub2J3TWFZcg?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T09:02:35",
+      "published": "Thu, 10 Dec 2026 21:07:19 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "金利政策",
+      "title": "日銀、追加利上げ観測強まる 長期金利、再び3％へ。2027年は春に政策金利1.75％予想も 株式の需給、海外勢が焦点に - 健美家",
+      "actor": "BOJ",
+      "stance": "hawkish",
+      "surprise_level": 3,
+      "nikkei_bias": "bearish",
+      "fx_bias": "yen_strong",
+      "impact_score": -3,
+      "positive_sectors": [
+        "銀行",
+        "保険"
+      ],
+      "negative_sectors": [
+        "不動産",
+        "輸出"
+      ],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上",
+        "8801 三井不動産",
+        "8802 三菱地所"
+      ],
+      "mentioned_companies": [],
+      "summary": "日銀、追加利上げ観測強まる",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1zVzVQU2NjQ3hhSVlzNVczNzg0clBfTmU0MEV6QUFEaGJTYkNvNTdGMWIybUdoSzNxMllKbHNHSmxCZE5YN3lOX1Ruek1KR0drVnFSX0o2NFRURzl2c2RnanhTckFlUmVlVHVF?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T09:02:31",
+      "published": "Fri, 11 Dec 2026 00:00:02 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛",
+      "title": "ウクライナ27年予算、国防費が歳出全体の67%に膨張 - 日本経済新聞",
+      "actor": "US_JP",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "重工",
+        "軍需"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC"
+      ],
+      "mentioned_companies": [],
+      "summary": "ウクライナ防衛費大幅拡大",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5yYWNicmZOcGYyd0pjYnVSZ3dvdDZCbEJqSHdkY2hEc01OVXFSRnhfdUoyQXV5U0JVaHJxT1dXQVVudjlvd0NscF96QzNQZ2txaHZXUldfU1V0ZjhXbVNIVXdwMXpxcXFRTWFHZQ?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T08:56:17",
+      "published": "Thu, 10 Dec 2026 23:36:03 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "金融政策",
+      "title": "米FRB政策「正気ではない」 トランプ氏、株急落に不満爆発（共同通信） - Yahoo!ニュース",
+      "actor": "US_JP",
+      "stance": "neutral",
+      "surprise_level": 2,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [],
+      "related_tickers": [],
+      "mentioned_companies": [],
+      "summary": "トランプ氏、FRB政策批判",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBYWGhOWTh0R3p1QWppOWhzaWFmVE8zYzNKY3hFSTN1REhMRW4yU0dST0JPdFA2U2xLWkpkeE80dE5Gc1VlUHR3SUhFdVBXQVpLalczRzBPeXpQd212dF9Cb2FBeWNpXzEwbko1N2l2bUdzT2M4T3Atd2Y2eHJReU0?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T08:50:03",
+      "published": "Thu, 10 Dec 2026 20:00:00 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "米国金利政策",
+      "title": "【米利上げ】インフレへの対処強める - 高知新聞",
+      "actor": "FED",
+      "stance": "hawkish",
+      "surprise_level": 2,
+      "nikkei_bias": "bearish",
+      "fx_bias": "yen_weak",
+      "impact_score": -2,
+      "positive_sectors": [
+        "輸出",
+        "銀行"
+      ],
+      "negative_sectors": [
+        "グロース",
+        "半導体"
+      ],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上"
+      ],
+      "mentioned_companies": [],
+      "summary": "米利上げで日本株に影響",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9qS3oyYUlzX1RQdXBtc29ScHM3RWdrazJGQmFpMUVJVi1DdnRxRUZLc2lJbkt5eVU0Rk1zdzBvSU4xR29EZGl3Q3NBaHlfYjFmZGRrZ28zQlVZTDVPVG5V?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T08:40:42",
+      "published": "Thu, 10 Dec 2026 22:07:42 GMT",
+      "feed_tag": "tech_industry",
+      "news_type": "tech_industry",
+      "theme": "半導体",
+      "title": "エヌビディアのフアンCEO、半導体流出防止を約束－米下院情報委での声明全文 - Howl.Link",
+      "actor": "US_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "半導体",
+        "AI・データセンター",
+        "国産技術"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "8035 東京エレク",
+        "6857 アドバンテスト",
+        "6920 レーザーテック",
+        "6146 ディスコ",
+        "4063 信越化学",
+        "9984 ソフトバンクG"
+      ],
+      "mentioned_companies": [],
+      "summary": "エヌビディア、半導体流出防止誓約",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1sS2ZLa2xJNzhEMUk4S2NVM2x6NUNsbHhNYmR4QTU2WHNRazNzX2kwVkFyZHpVZXM5T2xJ?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T08:25:11",
+      "published": "Thu, 10 Dec 2026 10:55:00 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "貿易摩擦",
+      "title": "米国、14の経済圏に301条関税を追加へ 中国も同時に2件の貿易障壁調査を開始 - BigGo ファイナンス",
+      "actor": "US_JP",
+      "stance": "bearish_risk",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bearish",
+      "fx_bias": "neutral",
+      "impact_score": -3,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "輸出",
+        "製造",
+        "輸出入"
+      ],
+      "related_tickers": [
+        "7203 トヨタ",
+        "7267 ホンダ",
+        "6902 デンソー",
+        "6758 ソニーG"
+      ],
+      "mentioned_companies": [],
+      "summary": "米中関税拡大で貿易摩擦激化",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE12aWdvdE9adHZOdEZMUU1iRUptb1RRVjI5UGVhNDB6XzQ1SGp4cjBHQjVPWGh4bHNEcGZndV84X3E3eFVoQmdaMEVNTHZ4b29hWkZKcmVPaHIzWWxtNW9yOW8tTVdZSXF0eGZUellXemo4clda?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T08:15:57",
+      "published": "Thu, 10 Dec 2026 17:16:58 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "金利政策",
+      "title": "ウォーシュＦＲＢ議長は利下げへの「勇気」欠く、トランプ氏が不満 - Reuters",
+      "actor": "FED",
+      "stance": "hawkish",
+      "surprise_level": 2,
+      "nikkei_bias": "bearish",
+      "fx_bias": "yen_weak",
+      "impact_score": -2,
+      "positive_sectors": [
+        "輸出",
+        "銀行"
+      ],
+      "negative_sectors": [
+        "グロース",
+        "半導体"
+      ],
+      "related_tickers": [],
+      "mentioned_companies": [],
+      "summary": "FRB議長、利下げへの勇気欠く",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOZGhyQmtUMklpOXBUU1lFMWdYZEZRQ3l0bkM3MFU0RHVRSDFMczFSdGZLeExtZTAxU1FvZ3pkVFJYWG8wMHNtdE4xTXRXV2FWb1hhYTFmOWFSY1dJMnRHWXprM2xLcndFVUdRZ0ZqYUR6YXRJZk9kc0ZYMGdUaXhVTFBuVEhPbUhBS1BZX2pBU3BiMFE0cHo2NnFHaw?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T08:09:45",
+      "published": "Thu, 10 Dec 2026 22:30:00 GMT",
+      "feed_tag": "tech_industry",
+      "news_type": "tech_industry",
+      "theme": "医薬品",
+      "title": "武田薬品工業[4502]：2032年までに重点疾患領域でリーダーシップを確立し業界トップクラスの成長を実現へ（１／２） 2026年12月11日(適時開示) ：日経会社情報DIGITAL - 日本経済新聞",
+      "actor": "FED",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "医薬品",
+        "創薬",
+        "バイオテクノロジー"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "4519 中外製薬",
+        "4568 第一三共",
+        "4502 武田薬品"
+      ],
+      "mentioned_companies": [],
+      "summary": "武田薬品、2032年まで重点疾患でリーダーシップ",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1tWExKSmFSSEozeTFJN2hSQjFURUxxc1NVa1hNaHduTlFEUGJzeWxEenpfTk9ZalBBSE85S0VqYVN2UVg1ME1EdXJITHgzYUhCRnRsUlBIR1djdW1NM0k5RU9nNEwydXBWT1E?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T08:06:39",
+      "published": "Thu, 10 Dec 2026 23:00:00 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "米国金利政策",
+      "title": "米FOMCは無難に通過も「年末株高」への道筋は視界不良？（土信田雅之） - トウシル",
+      "actor": "FED",
+      "stance": "neutral",
+      "surprise_level": 1,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [
+        "金融",
+        "不動産"
+      ],
+      "negative_sectors": [
+        "輸出",
+        "製造"
+      ],
+      "related_tickers": [
+        "8801 三井不動産",
+        "8802 三菱地所",
+        "8830 住友不動産"
+      ],
+      "mentioned_companies": [],
+      "summary": "米金利政策の影響が株高に影響",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9hVWhLOHJXenhPZk8xVGtNdjQtdHp2TlJ5aU5laC1KX1U3RFU2b3dIS1EtMUhNLVdlelJmaVlpWUFJTDYtWjc4Zmt1a19lMV9OaXNrakJUcGlYZw?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T08:06:37",
+      "published": "Thu, 10 Dec 2026 01:41:45 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "半導体規制",
+      "title": "【米国の半導体輸出規制】中国ＡＩ開発減速も 「抜け穴」封じで打撃 - 沖縄タイムス社",
+      "actor": "US_JP",
+      "stance": "bearish_risk",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bearish",
+      "fx_bias": "neutral",
+      "impact_score": -3,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "半導体",
+        "AI・データセンター",
+        "輸出"
+      ],
+      "related_tickers": [
+        "8035 東京エレク",
+        "6857 アドバンテスト",
+        "6920 レーザーテック",
+        "6146 ディスコ",
+        "4063 信越化学",
+        "7203 トヨタ"
+      ],
+      "mentioned_companies": [],
+      "summary": "米中半導体規制で中国AI減速も",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1GSlI3NVpEcUgxdkJKWU0xMGJTM1paaEs2REpWTF8yaFJoeVpvM3hxcXpTemcwa1RhRWRDcFd5ZlZIYTcxQ09nellVc3dOYjMtbF9PMG4yRkFtVUZCaGc?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T08:00:27",
+      "published": "Thu, 10 Dec 2026 22:07:57 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛",
+      "title": "防衛費、高市首相がきょうにも表明へ 「真水」と関連経費に注目（ロイター） - Yahoo!ニュース",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "重工",
+        "造船"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC",
+        "7004 カナデビア"
+      ],
+      "mentioned_companies": [],
+      "summary": "防衛費増額表明へ",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBsRm52ekZTbGVIeGxKQ3BQRFBxZUNPbHNCcWJ5OW9zSzh3eVZNb2pTZlNldkdoeEluWTVJcDlHbXRyUjdTekowSEUtOXpBRkkyYXhvc2F5N0JIMVlKdWtQenNXd3NXTWhlaFUtRV94Q0pkTXU2d2RLQm9XS0xHeVE?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:57:21",
+      "published": "Thu, 10 Dec 2026 21:52:13 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "金価格",
+      "title": "2027年の金（ゴールド）価格見通し FRBの利上げ打ち止め後、上昇基調に転じるか 野村證券・髙島雄貴 - 野村證券",
+      "actor": "FED",
+      "stance": "neutral",
+      "surprise_level": 2,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [
+        "金鉱",
+        "金融機関"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上"
+      ],
+      "mentioned_companies": [],
+      "summary": "FRB利上げ打ち止め後、金価格上昇見通し",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9VWmN6cy03VUtNLXM3bXJmZ1MzRTZEZnFIRHVFcTZQdWM4bjlsM1dsZ1lZdEhOMnhKcEp4aFZ6TnhrRzJubndWN2VYaHVTTHN4eXh5SGo2MDAtVzFKX2tn?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:57:19",
+      "published": "Thu, 10 Dec 2026 22:41:44 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "為替介入",
+      "title": "為替介入は日銀利上げ後にある？ドル円161円台、市場と政府は何を待っているのか - 外為どっとコム",
+      "actor": "BOJ",
+      "stance": "neutral",
+      "surprise_level": 2,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上"
+      ],
+      "mentioned_companies": [],
+      "summary": "日銀利上げ後の為替介入の背景",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBaY2dTRG1NeXpnR29PMU1vYjlSSjBZNVdnODB5bFZPVmd2ZnFVQ0hELUFZS1N6Mjh1OXllWWRpclY0aVBzd0tZZk1iYnFzUmhic1BtTkVqSWFqOFN5N1JWcmg1Yw?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:57:18",
+      "published": "Thu, 10 Dec 2026 21:00:00 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "金利",
+      "title": "日銀ウオッチャーの利上げ予想、12月の次は3月が多数－ターミナルレートは初の2%に上昇 - Bloomberg",
+      "actor": "BOJ",
+      "stance": "hawkish",
+      "surprise_level": 3,
+      "nikkei_bias": "bearish",
+      "fx_bias": "yen_strong",
+      "impact_score": -3,
+      "positive_sectors": [
+        "銀行",
+        "保険"
+      ],
+      "negative_sectors": [
+        "不動産",
+        "輸出"
+      ],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上",
+        "8801 三井不動産",
+        "8802 三菱地所"
+      ],
+      "mentioned_companies": [],
+      "summary": "日銀利上げ予想、ターミナルレート2%へ",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPem9HakhRMjlySXRwNTZmYUc2VmpoVWJuT3Z0TTVDQk9vbEZKS3hCQkw4T1lMREprVTVCcm9KOGYzekNneVRJUGFVc0F5MEp0bjBwcHZIZTdoRUZ6XzBScVpUbHk5UFJza2ZLYUlPRFBsekNOR0xUelVLVXhMV1JVcDJ1NElMZUdHVldLbmpn?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:54:12",
+      "published": "Thu, 10 Dec 2026 21:00:00 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "地政学リスク",
+      "title": "米中ロ接近で「蚊帳の外」に置かれる日本、トランプ頼みの高市外交が直面する危機をどう打開するか？(4/7) - JBpress",
+      "actor": "US_JP",
+      "stance": "bearish_risk",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bearish",
+      "fx_bias": "neutral",
+      "impact_score": -3,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "輸出",
+        "製造業",
+        "外務省関連株"
+      ],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC"
+      ],
+      "mentioned_companies": [],
+      "summary": "米中ロ接近で日本外交の危機",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1aUm1zSDdCcUVXMWJDVnBWRnFIVVdoZGxoZFNYaV8zVGZvWWRCVDcyLWN0NGpSTVZVc092dTlocGp5c1A0TjBiWGk2QWxRamZpc1pMcFQ1SlFPN0gwdHM0?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:54:09",
+      "published": "Thu, 10 Dec 2026 10:25:00 GMT",
+      "feed_tag": "tech_industry",
+      "news_type": "tech_industry",
+      "theme": "AI・データセンター",
+      "title": "米スペースX、500億ドル規模のアリゾナAIデータセンターが10時間審議の末にゾーニング承認を獲得 - BigGo ファイナンス",
+      "actor": "US_JP",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "AI・データセンター",
+        "半導体",
+        "電力・原発"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "8035 東京エレク",
+        "6857 アドバンテスト",
+        "6920 レーザーテック",
+        "6146 ディスコ",
+        "4063 信越化学",
+        "9984 ソフトバンクG"
+      ],
+      "mentioned_companies": [],
+      "summary": "スペースX、AIデータセンター承認",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFAwWmRXaWtNWC0ydHRsaXZRS0lWSktWb3dOd0owUm80QnBaRzFoRzNsU3dndDkwcnhvcGVaRTFneXpxa25rYlpUV2lmOEtxRGc2d01TNUQwVEo0NnlfcmJMc3A2dGx6TnNLYkNCZ2J4bThFeDN4?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:47:58",
+      "published": "Thu, 10 Dec 2026 22:44:00 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "ドル円",
+      "title": "ドル円午前の為替予想、連続利上げを巡り投票権有する4名のFED高官発言に注目 2026/12/11 - 外為どっとコム",
+      "actor": "FED",
+      "stance": "neutral",
+      "surprise_level": 1,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上"
+      ],
+      "mentioned_companies": [],
+      "summary": "FED高官発言に注目",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1HRGxLWVpBS0xCeG1HTzFlZWIxZGFMWUJHQjUxRzBMaUxzZW9OaExYQVBqRDBLOFd3U1RwYnNQUGFDaHBRekh2aU5zcTBuX2thUjZHMFVwM2JxU0RUNXVUbHhUYw?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:44:53",
+      "published": "Thu, 10 Dec 2026 22:35:00 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "国際競争",
+      "title": "補助金廃止の韓国PHEV市場、BYD・Buick・KGMの新車で再編…価格競争は不可避 - BigGo ファイナンス",
+      "actor": "JP_GOV",
+      "stance": "neutral",
+      "surprise_level": 2,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [
+        "電気自動車",
+        "輸出"
+      ],
+      "negative_sectors": [
+        "自動車",
+        "競争"
+      ],
+      "related_tickers": [
+        "7203 トヨタ",
+        "7267 ホンダ",
+        "6902 デンソー",
+        "6758 ソニーG"
+      ],
+      "mentioned_companies": [],
+      "summary": "韓国PHEV市場再編、価格競争激化",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9ERGQzNkZyeW1NQ29iS0taTzNKVmU0Tjk3RloxQlo1dzRmbXBIYW14ZGlMZVdrSHJzUjZEVnFnblhNR3IxZncwWDhvc2o0SFplcDFKdEZTMDNiU0ZHU195TW9wVmVMU2FWMkN3TW1GbUNaUlln?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:38:44",
+      "published": "Thu, 10 Dec 2026 17:52:00 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "金利政策",
+      "title": "FRBの1月利上げ、CPIで変わらない訳 - WSJ",
+      "actor": "FED",
+      "stance": "neutral",
+      "surprise_level": 1,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上"
+      ],
+      "mentioned_companies": [],
+      "summary": "FRB利上げ見通しに変化なし",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQT3NRZTlETDMyTVhVUnBHbUJaQTJteV9nXzhiY0lidjduRzR2WXc2a0xFVHNBSkt3RVl2N3dONkFFdlpGQWRicG1fQVluRms0eUJxclZkVjlBaGV2SnNUbkxZZHgxV1Z0SVg1Vi1PaGZaSDVwRUFJb3dvbF8zaUg0YjNhWTROR2ZDU2hFLUs0Q3JuMFhkWksxWkpqNlJFSHVfNkZmQUxlMkwwbmVjUGJwTEFNQzZaLWtHblJv?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:32:35",
+      "published": "Thu, 10 Dec 2026 20:00:00 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "金利政策",
+      "title": "日銀の金融政策決定会合、政策金利１・５％への引き上げで調整…物価上振れリスクに対応 - 読売新聞",
+      "actor": "BOJ",
+      "stance": "hawkish",
+      "surprise_level": 3,
+      "nikkei_bias": "bearish",
+      "fx_bias": "yen_strong",
+      "impact_score": -3,
+      "positive_sectors": [
+        "銀行",
+        "保険"
+      ],
+      "negative_sectors": [
+        "不動産",
+        "輸出"
+      ],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上"
+      ],
+      "mentioned_companies": [],
+      "summary": "日銀利上げで物価上振れ対応",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5JYVI5Q3BzWG12Z1NKaHNlbTJjTU04eHpXb01Ba05WQUQtM2R4RmhYaG1BZU11N3pMZFJTOGc5ai1uQ1d0QlBvMUo2Zkk2SEU3NnhBTEF0ZHZzYnYtbnFUN2dtc2k?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:29:29",
+      "published": "Thu, 10 Dec 2026 08:59:08 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "金利",
+      "title": "FRBが0.25％利上げ 利上げに一段と積極的な姿勢が鮮明に 野村證券・小清水直和 - 野村證券",
+      "actor": "FED",
+      "stance": "hawkish",
+      "surprise_level": 3,
+      "nikkei_bias": "bearish",
+      "fx_bias": "yen_weak",
+      "impact_score": -3,
+      "positive_sectors": [
+        "輸出",
+        "銀行"
+      ],
+      "negative_sectors": [
+        "グロース",
+        "半導体"
+      ],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上"
+      ],
+      "mentioned_companies": [],
+      "summary": "FRB利上げ姿勢強化",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1EcFBGSWVVdzJ6LTlLQjBmVUxlZGtsVlhCZ3R2NURnM2hQa3hSSkFPUTZyY0JaX2Rna2pYMUZGWXpwNTZQQkRud0lnQmZ6d1kyNmJxaHFvZkpkZUlMb1lR?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:29:27",
+      "published": "Thu, 10 Dec 2026 20:00:00 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "金利政策",
+      "title": "ＦＲＢ、積極利上げ鮮明 慎重論を一蹴、来年「３回」声も - 朝日新聞",
+      "actor": "FED",
+      "stance": "hawkish",
+      "surprise_level": 3,
+      "nikkei_bias": "bearish",
+      "fx_bias": "yen_weak",
+      "impact_score": -3,
+      "positive_sectors": [
+        "輸出",
+        "銀行"
+      ],
+      "negative_sectors": [
+        "グロース",
+        "半導体"
+      ],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上"
+      ],
+      "mentioned_companies": [],
+      "summary": "FRBが積極利上げを表明",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1wTXd6OEJfRVQtWmR3MFRmVllPRGZwOTVTcTlyc1FVWlkxM3JhOWlHcWt4bjMzZ3lDd0dsZDhXVV9NNVNJdEg4aVlZbElzMDQ4blNGTjNtcVlPWldD?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:29:25",
+      "published": "Thu, 10 Dec 2026 21:18:26 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "金利",
+      "title": "日銀 来週の決定会合で政策金利1.5%へ引き上げ議論へ 利上げなら9月以来3か月ぶり - TBS NEWS DIG",
+      "actor": "BOJ",
+      "stance": "hawkish",
+      "surprise_level": 3,
+      "nikkei_bias": "bearish",
+      "fx_bias": "yen_strong",
+      "impact_score": -3,
+      "positive_sectors": [
+        "銀行",
+        "保険"
+      ],
+      "negative_sectors": [
+        "不動産",
+        "輸出"
+      ],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上",
+        "8801 三井不動産",
+        "8802 三菱地所"
+      ],
+      "mentioned_companies": [],
+      "summary": "日銀利上げ議論出る",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE42eVZwemtWYjAzUGhQZ0kybHZmdlE5N1dDOThZZ2dOY05EOVV6Nzl0dHRUZk5QN19QWThVWDN2dkJ5dUVxUHRKTUpPRXR5Z25zc1Nvd0hZbw?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:29:23",
+      "published": "Thu, 10 Dec 2026 22:04:58 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "米国金利政策",
+      "title": "ダウ平均5万ドル割れ 約2週間ぶり FRB早期追加利上げ警戒 - NHKニュース",
+      "actor": "FED",
+      "stance": "hawkish",
+      "surprise_level": 3,
+      "nikkei_bias": "bearish",
+      "fx_bias": "yen_weak",
+      "impact_score": -3,
+      "positive_sectors": [
+        "輸出",
+        "銀行"
+      ],
+      "negative_sectors": [
+        "グロース",
+        "半導体"
+      ],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上"
+      ],
+      "mentioned_companies": [],
+      "summary": "FRB早期利上げ警戒",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE55OWZsSFZrZ0k3ckJkdm94TFhUQXFyb19hYlZCNm5TZV9WekF6MXE5TjRMX1gzTklmUWhESGxkV2RRYUdpazMzSWd1bGdPYjBSRnZYaVN6ckFpcU96WnFv?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:29:21",
+      "published": "Thu, 10 Dec 2026 20:18:09 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "米国金融政策",
+      "title": "トランプ氏、ＦＲＢが株価1500ポイント押し下げ 「正気でない」と批判（ロイター） - Yahoo!ニュース",
+      "actor": "US_JP",
+      "stance": "bearish_risk",
+      "surprise_level": 2,
+      "nikkei_bias": "sector_bearish",
+      "fx_bias": "neutral",
+      "impact_score": -2,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "金融",
+        "株式市場",
+        "為替"
+      ],
+      "related_tickers": [],
+      "mentioned_companies": [],
+      "summary": "トランプ氏、FRB批判",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8xLVlDSW4zRUZtMjVXRU1kSGJjN2tTZHl6Q1M1TEpSQlhIZDJsZTFQaWJYa3JLYTBuS1ZjOXdpZzJyUVRzdktLTWs2YXd3Qm9OMEM3VnB4Q3ZHcE1WaFJvYzlGSk05XzNCSkkzbk5vZ1FkNHlVdm9fZFdLaS1hdWM?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:29:20",
+      "published": "Thu, 10 Dec 2026 19:50:52 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "金融政策",
+      "title": "トランプ氏、ＦＲＢが株価1500ポイント押し下げ 「正気でない」と批判 - Reuters",
+      "actor": "US_JP",
+      "stance": "neutral",
+      "surprise_level": 2,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [],
+      "related_tickers": [],
+      "mentioned_companies": [],
+      "summary": "トランプ氏、FRB批判",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbW5ndUhIcDBJSjduT1M4X21xLWo5YnU0eGQxckY3QXBXM2lkZE00Y1lwUUNsWXlUbVgwcldaVnVYNnI3SHRwS1hydngwUVFCTE1zNG1oWk1faUYybWpsanZod3BrV3ZucjZmVnNtTnRGS1NZMm5CS3NNd044VURPZFFVSGkzU19XMWVib25NV2VFNUZJSkJLR3Y0Zw?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:29:18",
+      "published": "Thu, 10 Dec 2026 21:00:00 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛",
+      "title": "防衛費の議論大詰め、高市首相が近く表明見通し 増額幅が焦点に [高市政権の安保見直し][安全保障関連3文書] - 朝日新聞",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "重工",
+        "造船"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC",
+        "7004 カナデビア"
+      ],
+      "mentioned_companies": [],
+      "summary": "防衛費増額表明見通し",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5iYTJaNXd3ejNIODFPZ1VzSW9QNzlsMHhta2FPR2ExckpTeW9SUG14TlI3SXhCc3drYUV4QkgtNWhhWlNLYXhvQmdnN0s5bHdKMU9QRmkzNkFObHhJZE5nX0ROcHgyOVU?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:29:16",
+      "published": "Thu, 10 Dec 2026 22:08:11 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛",
+      "title": "防衛費、高市首相がきょうにも表明へ 「真水」と関連経費に注目 - Reuters",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "重工",
+        "造船"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC",
+        "9501 東京電力HD"
+      ],
+      "mentioned_companies": [],
+      "summary": "防衛費増額表明へ",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQVXU3eDdvTmF0Z29vUEtYam1td0FtaXVxZGxNNkd0VnMyRG5ZQjMyYWVMOVkycWVDb3RGRzVDYVF1UnpCUVdFcGhrUzJYR04zbnBFMjNWT0R4WXVsVUpxcFBaZHhQY1lOTzh0QUgwbGZVREx0Q1FuOFoyUzlyeWE1Mk85cw?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:29:15",
+      "published": "Thu, 10 Dec 2026 20:32:46 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛費増税反対",
+      "title": "防衛費「増税なら増やす必要ない」40％で最多 毎日世論調査（毎日新聞） - Yahoo!ニュース",
+      "actor": "JP_GOV",
+      "stance": "neutral",
+      "surprise_level": 2,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "防衛",
+        "国際関係",
+        "軍事"
+      ],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC"
+      ],
+      "mentioned_companies": [],
+      "summary": "防衛費増税反対世論拡大",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9XQk1TNDM2N1lEdUJ3ZWRHYlJybTVvMnE1V2ptdktJRW5mSU1rOTdlcGVtS0E3bncydVd4N2VZWGc4X0pmZlFzWE9ZRmFZellCanRYTXM0RW5iREVNekxPVFotQlJSOE03d0tOZmtxTHU2VE14MmEwbDBySnV2OUU?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:29:13",
+      "published": "Thu, 10 Dec 2026 20:55:20 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛",
+      "title": "防衛費60兆円台後半 2031年度にGDP3％程度の案を軸に調整 - NHKニュース",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "重工",
+        "造船"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC",
+        "7004 カナデビア"
+      ],
+      "mentioned_companies": [],
+      "summary": "防衛費60兆円台後半案に調整",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBhT3lmSGd5bkw5SWQtLThHS3BRamwyY0tZc1VTRGVBLVFsNFJ6ak1aZDRDNzdSVnJIWmZBWTNwa3FGRmRIMEZSNDdiMVhGRVNzX1JvSW9tZFFDMmxrVGNr?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:29:11",
+      "published": "Thu, 10 Dec 2026 20:00:00 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛",
+      "title": "防衛費、５年６０兆円台半ばで最終調整…高市首相がきょう財源確保を含めた対応指示 - 読売新聞",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "重工",
+        "造船"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC",
+        "7004 カナデビア"
+      ],
+      "mentioned_companies": [],
+      "summary": "防衛費増額、財源確保指示",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE95ZG9rTzBjWkc3UTRCeUR4U2E2aUJ3N0xSMXhzZTlvRlhCVzNYeDFhbUF6aGhyNnhFTDkyMjVDRlc0NHhMa0U0c21EUEJVWlZkYlVTXzBpYUVwYUZYMjNUSUZfQ18xUQ?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:29:10",
+      "published": "Thu, 10 Dec 2026 08:13:46 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "社会保障・税制",
+      "title": "支援金導入で現役勤労者の税・社会保険料の負担を軽減税制調査会・社会保障制度調査会合同会議 | お知らせ | ニュース - 自由民主党",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 2,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 2,
+      "positive_sectors": [
+        "防衛",
+        "社会インフラ",
+        "公共サービス"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC",
+        "8306 三菱UFJ"
+      ],
+      "mentioned_companies": [],
+      "summary": "支援金で勤労者負担軽減",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9fUlUwQl92ZThhNXFIQkY4c2tNS1ZobG5zcE5iZUdiN2FIUTdtYTZoVE5jUDdCRzRBNGY0bm5tVGgyRmk5bDVvQ3I3ODEzRXlYWXRCN0NSS0NRQUFjbEE?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:29:08",
+      "published": "Thu, 10 Dec 2026 12:22:28 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛",
+      "title": "防衛費総額「86兆、70兆、67兆円」…与党から増額要求相次ぐ 迫る首相判断 - 産経ニュース",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "重工",
+        "造船"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC",
+        "7004 カナデビア"
+      ],
+      "mentioned_companies": [],
+      "summary": "防衛費増額要求続く",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeG9YSTlNUmJLNUZhWTRwdjIyeTc2VHdXeHRONlRyQ2RwOTY1NHdTYk5BOVFzVUN1eHFsb3B4X0pWQm9jUkRQTk9BUlVSTE5kdHBQbUNVNVJsQXozeS1HcThra3h6ZlUxb2pDXzNfTHZpMHRBUW5UZ0t6MGxBSzZjUlAxeTdVeEstTlZmYmRzZERyZGhNUlk0RDFOaEdSM095STVncGw5bDM?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:29:06",
+      "published": "Thu, 10 Dec 2026 21:45:59 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛",
+      "title": "防衛費と関連経費のイメージ - 防衛・関連費、2031年度にGDP比3％程度に 5年総額80兆円超で政府調整 高市早苗首相12月11日に財源確保指示へ - 写真・画像(2/2) - 西日本新聞me",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "重工",
+        "造船"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC",
+        "7004 カナデビア"
+      ],
+      "mentioned_companies": [],
+      "summary": "防衛費2031年GDP比3％目標",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFA5cmpqSjlsN2ljNEVZazNISldGYW81Q0FVT2dsUEdvN1pnS0tOa05OOXpaS3lrQ2FkMUxJRVpPRW02RWFUZDhuanlpMHRpNEpTektwZWJMVQ?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:29:04",
+      "published": "Thu, 10 Dec 2026 21:53:00 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "貿易摩擦",
+      "title": "米11月財政赤字、1830億ドルに拡大 関税収入急減 - ニューズウィーク日本版",
+      "actor": "US_JP",
+      "stance": "neutral",
+      "surprise_level": 1,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "輸出",
+        "製造業",
+        "関税"
+      ],
+      "related_tickers": [
+        "7203 トヨタ",
+        "7267 ホンダ",
+        "6902 デンソー",
+        "6758 ソニーG"
+      ],
+      "mentioned_companies": [],
+      "summary": "米財政赤字拡大、関税収入減",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBZNER1ZDFJV2szc1hHdzNzekhMVFFfU1hoNGtiaFdyYld3X1BsalNhemZ4QUNtbjU1Q0pWYmFxaDF4dHhnSFpCejZxYkxqSWtzUUJwRXplZXpiUQ?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:29:03",
+      "published": "Thu, 10 Dec 2026 22:00:23 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "貿易摩擦",
+      "title": "米11月財政赤字、1830億ドルに拡大 関税収入急減（ロイター） - Yahoo!ニュース",
+      "actor": "US_JP",
+      "stance": "neutral",
+      "surprise_level": 1,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "輸出",
+        "製造業",
+        "関税"
+      ],
+      "related_tickers": [
+        "7203 トヨタ",
+        "7267 ホンダ",
+        "6902 デンソー",
+        "6758 ソニーG"
+      ],
+      "mentioned_companies": [],
+      "summary": "米財政赤字拡大、関税収入減",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1iMzFyanNHdVNpWXB1YTVueVRJSF8ydno0akZSOEpyQUNkdW9DYzY5TUVPYlBRTkJLdXpYZ3J2VUx0QzJKRFFuVzZVSmNCX3JrS1U5UTVNeW50ZmRxbUl2dURFU21yd2JleHZ2ODA5Rm1JVUx0QUxXRlpESkxHdTA?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:29:01",
+      "published": "Thu, 10 Dec 2026 05:23:10 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "半導体規制",
+      "title": "エヌビディア、フアンCEOの基本給を1ドルに　米政府から多額制裁金を科される恐れあると - BBC",
+      "actor": "US_JP",
+      "stance": "bearish_risk",
+      "surprise_level": 2,
+      "nikkei_bias": "sector_bearish",
+      "fx_bias": "neutral",
+      "impact_score": -2,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "半導体",
+        "AI・データセンター",
+        "輸出"
+      ],
+      "related_tickers": [
+        "8035 東京エレク",
+        "6857 アドバンテスト",
+        "6920 レーザーテック",
+        "6146 ディスコ",
+        "4063 信越化学"
+      ],
+      "mentioned_companies": [],
+      "summary": "エヌビディア、CEO報酬削減で制裁リスク",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1jSUVPc19RaHpMNnYzbVUwSmdKTUNRUnA4Qllaa19WOXZxRTVzeFZRa2tsdUVUSFFVUHNmZnNja2x0WDZXZVh1TVRaWnJLSzd1d2hub2h6NGtpQWd1dWlTaNIBZkFVX3lxTE5kcnlWZ2ZMQWY3Z2l1VUw5Z1RfX2J4eVNLYUg5dGhZRjZSUkt6bFZNdDZwX2xpdjRtN2g4NFBSSFl0UkhPVzZuVzhnb1pwRGgyTGRwUmRxMWE4ZWhVdGIxV1VlaFFIQQ?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:29:00",
+      "published": "Thu, 10 Dec 2026 07:45:00 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "半導体",
+      "title": "TSMC11月売上高63%増、35カ月プラス 米輸出規制で影響も - 日本経済新聞",
+      "actor": "US_JP",
+      "stance": "neutral",
+      "surprise_level": 2,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [
+        "半導体"
+      ],
+      "negative_sectors": [
+        "輸出",
+        "技術"
+      ],
+      "related_tickers": [
+        "8035 東京エレク",
+        "6857 アドバンテスト",
+        "6920 レーザーテック",
+        "6146 ディスコ",
+        "4063 信越化学",
+        "7203 トヨタ"
+      ],
+      "mentioned_companies": [],
+      "summary": "TSMC売上高大幅増加",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB6YWlSbWdKcXl0YjA3ci1xTFlVTjRRVVQxX1AyaHI5eVhUZmdGbV9SbjJqN3o4WlZLbVNFUUdfNGV0QnVZOXYwUWlMN0k2MjdfTGJUOVBKcldEbU9md2RYeHdnRGstMUhlaVdoVw?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:28:58",
+      "published": "Wed, 09 Dec 2026 23:04:11 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "us_japan_alliance",
+      "theme": "日米関係",
+      "title": "りくりゅう、W杯、日米首脳会談。日本で最もダウンロードされた報道写真で2026年を振り返る - finders.me",
+      "actor": "other",
+      "stance": "neutral",
+      "surprise_level": 1,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [],
+      "related_tickers": [],
+      "mentioned_companies": [],
+      "summary": "日米関係イベントの市場影響分析",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9sb2dobFRJZk9wZ2plTVAxblJPYURqSUp0Wk42ZjJmUTdXRlZPVzZrZ3FzdE9LckVrQUJQYjczVmx5c0hJdG1hT2RyS1FSQQ?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:28:56",
+      "published": "Thu, 10 Dec 2026 05:55:00 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "半導体",
+      "title": "米FBI長官カシュ・パテル氏、関税停止発表日に3倍レバレッジ半導体ETFを購入か 倫理審査の対象に - BigGo ファイナンス",
+      "actor": "US_JP",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "半導体",
+        "AI・データセンター",
+        "電力・原発"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "8035 東京エレク",
+        "6857 アドバンテスト",
+        "6920 レーザーテック",
+        "6146 ディスコ",
+        "4063 信越化学",
+        "9984 ソフトバンクG"
+      ],
+      "mentioned_companies": [],
+      "summary": "米FBI長官が半導体ETF購入で関税停止を示唆",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9CX2J3eHJuRk5leXlVQ3lGNFlmbEo5WHdlM2dTdWFpUmhwXzV2cFIxd004UlZpalRORlpJRjRmRDh3QkE1dHVaNll2c1JSQkpiN1BRVHNfRFBGRms3YTNnRDhReXVCblZLcTRHdzhZRkFLR2Na?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:28:54",
+      "published": "Thu, 10 Dec 2026 04:43:13 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "policy_defense",
+      "theme": "防衛",
+      "title": "【防衛費増】高市官邸の対トランプ「隠し玉」 - 現代ビジネス",
+      "actor": "US_JP",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "重工",
+        "造船"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC",
+        "7004 カナデビア"
+      ],
+      "mentioned_companies": [],
+      "summary": "防衛費増の隠し玉報道",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE43bVg4dUdJRTFlclFpZnJGYnFFR1hKUjd4T0dVU3QxOGF2M2VCSDk3dVJMa0U0TE1LbEw0WFFETl9GSXR3NGJoVUowdzlIM3Y5TzdKVXdCdG0?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:28:52",
+      "published": "Thu, 10 Dec 2026 14:58:56 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "米中貿易摩擦",
+      "title": "米司法省、エヌビディア製GPU搭載サーバーの対中不正輸出で中国人実業家を起訴 - 東京報道新聞",
+      "actor": "US_JP",
+      "stance": "bearish_risk",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bearish",
+      "fx_bias": "neutral",
+      "impact_score": -3,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "半導体",
+        "AI・データセンター",
+        "輸出"
+      ],
+      "related_tickers": [
+        "8035 東京エレク",
+        "6857 アドバンテスト",
+        "6920 レーザーテック",
+        "6146 ディスコ",
+        "4063 信越化学",
+        "9984 ソフトバンクG"
+      ],
+      "mentioned_companies": [],
+      "summary": "米中貿易摩擦で中国人実業家起訴",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1GalRfdVRpUUdVQktDQV9Wa0tEWEZ2M3FCZ21DVlBOQ3Jya3g0WlpYenVWMTVSa0pORTVfVkdMaGZ6TEJrbGMwYUlDMEx3YV9vNWtz?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:28:51",
+      "published": "Thu, 10 Dec 2026 13:35:00 GMT",
+      "feed_tag": "tech_industry",
+      "news_type": "tech_industry",
+      "theme": "AI・データセンター",
+      "title": "SpaceXのアリゾナ6ギガワット・データセンターが承認通過 ブロードコム「カスタムAIチップがGPUの版図を侵食加速」 - BigGo ファイナンス",
+      "actor": "US_JP",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "AI・データセンター",
+        "半導体",
+        "通信"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "8035 東京エレク",
+        "6857 アドバンテスト",
+        "6920 レーザーテック",
+        "6146 ディスコ",
+        "4063 信越化学",
+        "9984 ソフトバンクG"
+      ],
+      "mentioned_companies": [],
+      "summary": "SpaceXデータセンター承認、AIチップ競争激化",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1PVFV4WDkzdG5RRFlQNEtfRlNETzFtY3U3TWRMUi1WYVk1Tmoxa3R4QXE1YVhfRkk5aXIxbXZFMUpydXQ3WFN5dFlkV0dTSWtuLW5GLUw4X1drRE53SVd0M29YallhTUJZNzdaakdMQndXcm1I?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:28:49",
+      "published": "Thu, 10 Dec 2026 18:24:31 GMT",
+      "feed_tag": "tech_industry",
+      "news_type": "tech_industry",
+      "theme": "AI・データセンター",
+      "title": "社内ルールに反する“シャドーAI”経験は58％、現場に即したルールが課題に。人事が見直したい「社内のAIリテラシー」 - HRプロ",
+      "actor": "other",
+      "stance": "neutral",
+      "surprise_level": 1,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "AI・データセンター"
+      ],
+      "related_tickers": [
+        "9984 ソフトバンクG",
+        "5803 フジクラ",
+        "5801 古河電工",
+        "6702 富士通",
+        "3697 SHIFT"
+      ],
+      "mentioned_companies": [],
+      "summary": "AI導入の現場課題浮き彫り",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5udDRkUEcxT080VzFld0JRcXYxb2xYNWFQSWhCU0UtSVFLZnRLTU1QcmFrX3Y2SVdtWk8ydXpDcHhnd3kwb3FGdWd5Rl8yY29Ibkh2SWU4UmFRdmtSRzlnWg?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:28:46",
+      "published": "Thu, 10 Dec 2026 08:03:56 GMT",
+      "feed_tag": "tech_industry",
+      "news_type": "tech_industry",
+      "theme": "AI・データセンター",
+      "title": "【開催報告】AWS FSI GenAI Builders Guild － 金融の未来を、生成AIで共に創る － - Amazon Web Services (AWS)",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "AI・データセンター",
+        "金融IT",
+        "クラウドサービス"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "9984 ソフトバンクG",
+        "5803 フジクラ",
+        "5801 古河電工",
+        "6702 富士通",
+        "3697 SHIFT"
+      ],
+      "mentioned_companies": [],
+      "summary": "AWSが金融分野の生成AI推進を発表",
+      "link": "https://news.google.com/rss/articles/CBMi0gJBVV95cUxPVWVvUjFnZnZITWZZc3VTekM4aEFqZjRROW1aWklGTzE4VzJrRXhhSEJYSXl6Sk9ZQzVwTTVkREtFdFZqVW55aUNHNGh6N3h5UmJ0Zl9wbFVJQUVWMjVJRmpINUhOSWlFS2paWXZwYzJhUUlUQXNlTGN5eDQybU9TNmRGWUNjOWpQOFgxVktmRjBmWXRyb29yaUZsRTRsTE5RRGdELTdPNzA2cE9XMXZ0eFNmSldVTXM5Rk5RWndiRWtRV0ZVRnViSm1USlRtRlc1b3BaYVRfYmNPeVZMbFE5RHZ2UlJQaFBRYVZ5cFFDUkRPRmpFTTI3cEJhYWpiOVd0T0EyLVl2VzVFblFRVHF4aDdEejRnU0lmMGVMN0cxc1pEWlRRUXpSQ0RmdXVLNTR1TWZkUXNIM21Ebl9VTGNMeDIwRlZsd3c0ZzRNb1hnOXIwQQ?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:28:44",
+      "published": "Thu, 10 Dec 2026 14:45:16 GMT",
+      "feed_tag": "tech_industry",
+      "news_type": "tech_industry",
+      "theme": "創薬",
+      "title": "BRAF融合遺伝子陽性の低悪性度神経膠腫にも有効な、II型RAF阻害薬 - 日経メディカル",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "医薬",
+        "バイオテクノロジー"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "4519 中外製薬",
+        "4568 第一三共",
+        "4502 武田薬品"
+      ],
+      "mentioned_companies": [],
+      "summary": "RAF阻害薬、新適応承認",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPaENtTnBJZmpGX1ZKN2NXc3NKMVQxVjZid3Z5VDd4T0RYblBPRnRxVlJjaU5kZVpjcGJWTWhmN0dFTzNUNkZCN2czbldBUTJaSVFyeVp0VGVOWm5MQXZVZFJmNlFJZUVzN2ppYjYtVVEwbnFiUEpQcmxJc1p0MTdsdy1XYw?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:28:42",
+      "published": "Thu, 10 Dec 2026 09:15:00 GMT",
+      "feed_tag": "tech_industry",
+      "news_type": "tech_industry",
+      "theme": "創薬",
+      "title": "ニプロ、国内未承認のヒト合成セクレチンを開発／アルフレッサファーマ、ALS薬のP3試験開始へ｜製薬業界きょうのニュースまとめ読み（2026年12月10日） - Answers（アンサーズ）",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "製薬",
+        "創薬",
+        "医療機器"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "4519 中外製薬",
+        "4568 第一三共",
+        "4502 武田薬品"
+      ],
+      "mentioned_companies": [],
+      "summary": "製薬業界、新薬開発進展",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE16eks1d2Q3NTRYZmpOZ3E0MUoxYnVqbjI1T2p3VTR3cGNSWEtTMWFWam5vMkpnTUhTU3JrM3lHalR1cm84ZXJFUlpTeE1JX1U5WFZ4b2l2aw?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:28:41",
+      "published": "Thu, 10 Dec 2026 13:15:00 GMT",
+      "feed_tag": "tech_industry",
+      "news_type": "tech_industry",
+      "theme": "半導体・AI・データセンター",
+      "title": "台湾ＴＳＭＣ、半導体製造装置メーカーを公然批判 スペースＸやテスラに商機との指摘 - 株探",
+      "actor": "US_JP",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "半導体",
+        "AI・データセンター",
+        "宇宙開発"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "8035 東京エレク",
+        "6857 アドバンテスト",
+        "6920 レーザーテック",
+        "6146 ディスコ",
+        "4063 信越化学",
+        "9984 ソフトバンクG"
+      ],
+      "mentioned_companies": [],
+      "summary": "TSMCが半導体メーカーを批判、スペースＸ・テスラに商機",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1KeWRrdDRkbENTZGZSWEx0WlZDM0NLTWNFV0NtVjlHOEUxUWFBeGJaZV9tZ2Zvbkw4ZldENVM2OVJLWGJmY1p5M3M2ZmtzeEFnY3c?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:28:38",
+      "published": "Thu, 10 Dec 2026 05:21:23 GMT",
+      "feed_tag": "tech_industry",
+      "news_type": "tech_industry",
+      "theme": "創薬",
+      "title": "米FDAが成人の全身性エリテマトーデス治療薬としてガザイバを承認 - 薬事日報",
+      "actor": "US_JP",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "医薬",
+        "バイオ",
+        "創薬"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "4519 中外製薬",
+        "4568 第一三共",
+        "4502 武田薬品"
+      ],
+      "mentioned_companies": [],
+      "summary": "米FDAがガザイバを成人用エリテマトーデス治療薬に承認",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1FajJ0dWphZGhab2Zjel9wd1E5YmVVZFQ3R1lEdTZTYzZuRWt2cGZFeHlMNjFtSEg5SV9JLXJaY0hrQl9rU2w4NGNieTdrYURKbzkw?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T07:28:36",
+      "published": "Thu, 10 Dec 2026 06:45:10 GMT",
+      "feed_tag": "tech_industry",
+      "news_type": "tech_industry",
+      "theme": "創薬",
+      "title": "ビボゾン、非麻薬性鎮痛薬「アナプラ注射剤」の米国第3相試験実施機関を確定 - 매일경제",
+      "actor": "BOJ",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "医薬",
+        "バイオテクノロジー"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "4519 中外製薬",
+        "4568 第一三共",
+        "4502 武田薬品"
+      ],
+      "mentioned_companies": [],
+      "summary": "ビボゾン、米国第3相試験実施機関確定",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBaZXhQeTFNZ2x4WUQ4QzQ1Tm1rNGxwYnJqNTV3TVNYZ2pwT29OVW5ocjBxY3dKeFRLMC1nRmV2aDRhWEFmN19fdE83dw?oc=5"
+    }
+  ]
+}

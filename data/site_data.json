@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_iso": "2026-12-11T16:00:50+09:00",
-    "generated_at_jst": "2026-12-11 16:00:50 JST",
+    "generated_at_iso": "2026-12-11T16:01:06+09:00",
+    "generated_at_jst": "2026-12-11 16:01:06 JST",
     "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
     "discord_retired": true,
     "auto_trade_commit": "bb44e97 feat(iter9): enforce no-weekend-carry (Mon-Fri) and dual 1W/1M 300k virtual sim"
@@ -12710,6 +12710,37 @@
     }
   ],
   "news_feed": [
+    {
+      "logged_at": "2026-12-11T16:01:06",
+      "published": "Fri, 11 Dec 2026 00:57:34 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛",
+      "title": "ウクライナが27年予算案可決、国防費ＧＤＰ比43.5％で過去最高 - Reuters",
+      "actor": "US_JP",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "重工",
+        "輸出"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC",
+        "7203 トヨタ"
+      ],
+      "mentioned_companies": [],
+      "summary": "ウクライナ国防費GDP比43.5％に",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPVWVXZFltSDBCUzNsRGpaRXlYeFZSV3hsY3hic29vdVQyekxlbTBtRFh5dVVlVmNxaFREbzVtTVV2OXFVendIT0pNTDNPekltT3hCY2dyRHdFcDZuVGtxcEs1ajdNeGE4UjZNSU04eUdqZ1IyRllkU1JXU1I4VjRNU3FEUG1vQQ?oc=5"
+    },
     {
       "logged_at": "2026-12-11T15:54:34",
       "published": "Fri, 11 Dec 2026 06:45:00 GMT",

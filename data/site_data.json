@@ -1,18 +1,18 @@
 {
   "meta": {
-    "generated_at_iso": "2026-12-11T11:18:04+09:00",
-    "generated_at_jst": "2026-12-11 11:18:04 JST",
+    "generated_at_iso": "2026-12-11T11:49:34+09:00",
+    "generated_at_jst": "2026-12-11 11:49:34 JST",
     "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
     "discord_retired": true,
-    "auto_trade_commit": "6ab4863 Iter 6 [ALL_DONE]: Adopt L1 macro-sector news (PF 1.57), L2 causal N225 tape gate (PF 0.98), complete 1-time Holdout & log"
+    "auto_trade_commit": "efa94b2 feat: replace Discord with auto_trade_public publisher and add LightGBM HPO grid search spec"
   },
   "system_status": {
-    "event": "稼働監視・モデル公開同期中",
-    "detail": "Layer 1 / Layer 2 テレメトリ同期済み",
-    "updated_at": "2026-12-11 11:18:04",
+    "event": "Antigravity 自動再開ループ開始（残量%制御）",
+    "detail": "対象: `Gemini` / 5h停止ライン: `20.0%` / 週次停止ライン: `20.0%`\n\n**現在の残りリソース:**\n```\nGemini Models\tWeekly Limit Remaining\t80%\t2026-12-13T11:23:55Z\nGemini Models\tFive Hour Limit Remaining\t87%\t2026-12-11T03:32:10Z\nClaude and GPT models\tWeekly Limit Remaining\t50%\t2026-12-13T11:45:43Z\nClaude and GPT models\tFive Hour Limit Remaining\t100%\n```",
+    "updated_at": "2026-12-11 11:49:34 JST",
     "agy_usage": {
-      "summary": "Gemini | 5時間枠: 残89% (リセット 12/11 12:32) / 週次枠: 残80% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
-      "five_hour_pct": 89.0,
+      "summary": "Gemini | 5時間枠: 残87% (リセット 12/11 12:32) / 週次枠: 残80% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
+      "five_hour_pct": 87.0,
       "five_hour_reset": "12/11 12:32",
       "weekly_pct": 80.0,
       "weekly_reset": "12/13 20:23"
@@ -1429,6 +1429,91 @@
   ],
   "tdnet_feed": [
     {
+      "logged_at": "2026-12-11T11:30:16",
+      "pub_time": "11:30",
+      "code": "7279",
+      "company": "ハイレックス",
+      "title": "特別損失（関係会社株式評価損）の計上に関するお知らせ",
+      "category": "earnings",
+      "sentiment": "negative",
+      "impact_score": -3,
+      "summary": "関係会社株式評価損835.5億円計上",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594733.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-11T11:30:14",
+      "pub_time": "11:30",
+      "code": "7279",
+      "company": "ハイレックス",
+      "title": "特別損失（減損損失）の計上に関するお知らせ",
+      "category": "earnings",
+      "sentiment": "negative",
+      "impact_score": -3,
+      "summary": "減損損失934億円計上",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594736.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-11T11:30:13",
+      "pub_time": "11:30",
+      "code": "7279",
+      "company": "ハイレックス",
+      "title": "2026年10月期 決算短信〔日本基準〕（連結）",
+      "category": "dividend",
+      "sentiment": "neutral",
+      "impact_score": 0,
+      "summary": "配当変化+1",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594453.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-11T11:30:11",
+      "pub_time": "11:30",
+      "code": "9556",
+      "company": "Ｇ－ＩＮＴＬＯＯＰ",
+      "title": "2027年７月期 第１四半期決算短信［日本基準］（連結）",
+      "category": "earnings",
+      "sentiment": "negative",
+      "impact_score": -2,
+      "summary": "四半期純利益減、配当変化なし",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261211595102.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
+      "logged_at": "2026-12-11T11:30:09",
+      "pub_time": "11:30",
+      "code": "7279",
+      "company": "ハイレックス",
+      "title": "個別業績と前期実績との差異に関するお知らせ",
+      "category": "earnings",
+      "sentiment": "positive",
+      "impact_score": 4,
+      "summary": "通期業績大幅増益",
+      "pdf_url": "https://www.release.tdnet.info/inbs/140120261210594698.pdf",
+      "pdf_rev_pct": null,
+      "pdf_buyback_pct": null,
+      "pdf_div_change": null,
+      "lgbm_score": null,
+      "signal_tier": ""
+    },
+    {
       "logged_at": "2026-12-11T11:00:12",
       "pub_time": "11:00",
       "code": "3474",
@@ -2093,6 +2178,182 @@
     }
   ],
   "news_feed": [
+    {
+      "logged_at": "2026-12-11T11:49:27",
+      "published": "Thu, 10 Dec 2026 13:48:25 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "防衛",
+      "title": "日本維新の会・安全保障調査会による提言手交 - 首相官邸",
+      "actor": "JP_GOV",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "防衛",
+        "重工",
+        "造船"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "7011 三菱重工",
+        "7012 川崎重工",
+        "7013 IHI",
+        "6503 三菱電機",
+        "6701 NEC",
+        "7004 カナデビア"
+      ],
+      "mentioned_companies": [],
+      "summary": "維新の会が防衛提言提出",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBETkV4T3N2WFlXSEowX3R5cjZUX0ZVOGtPMUJVX2ZJVS1MeUpOSTh5eUl6TjhLeGZHQ2h3YlZiTnEtd1Q3Uk1GU2txUkRQeElmazVIM3psVk9MVTFaLU9ucHVfc253dF82dFN3NGxR?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T11:46:19",
+      "published": "Thu, 10 Dec 2026 23:30:00 GMT",
+      "feed_tag": "monetary",
+      "news_type": "monetary_policy",
+      "theme": "金利政策",
+      "title": "インフレ抑制の「本気」がうかがえるFRB ドットチャートは2回以上利上げで一致 - 日経CNBC online",
+      "actor": "FED",
+      "stance": "hawkish",
+      "surprise_level": 3,
+      "nikkei_bias": "bearish",
+      "fx_bias": "yen_weak",
+      "impact_score": -3,
+      "positive_sectors": [
+        "輸出",
+        "銀行"
+      ],
+      "negative_sectors": [
+        "グロース",
+        "半導体"
+      ],
+      "related_tickers": [
+        "8306 三菱UFJ",
+        "8316 三井住友FG",
+        "8411 みずほFG",
+        "8766 東京海上",
+        "8801 三井不動産",
+        "8802 三菱地所"
+      ],
+      "mentioned_companies": [],
+      "summary": "FRB、2回以上利上げでインフレ抑制姿勢強化",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB5ZkFfVXlLMS1JN2VvSUJCeE1vS053VUg5N0NKcGhfMU00SEVjZmxHS1FSb0JEcXE2MkJBWlU0Z3NNY1JldmNOUUVHdEtQMDdiNnlzVQ?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T11:46:18",
+      "published": "Fri, 11 Dec 2026 02:33:11 GMT",
+      "feed_tag": "policy_defense",
+      "news_type": "policy_defense",
+      "theme": "移住支援",
+      "title": "移住支援金、創設からこれまでに何人が活用？ 大田原 - 下野新聞社",
+      "actor": "other",
+      "stance": "neutral",
+      "surprise_level": 1,
+      "nikkei_bias": "neutral",
+      "fx_bias": "neutral",
+      "impact_score": 0,
+      "positive_sectors": [
+        "不動産",
+        "地方活性化"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "8801 三井不動産",
+        "8802 三菱地所",
+        "8830 住友不動産"
+      ],
+      "mentioned_companies": [],
+      "summary": "移住支援金活用者数確認",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1pMEVIN1dqVm4wcUZhRGJVdmdLbkxHMXdVN3hhUGNYMy1QdTFoYXRGVFM4a1NjbWNGOVFaaTBvdFVaaDJvRnQzTFhEbG5EV0lUSkg0bkEyanYxclU?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T11:43:08",
+      "published": "Fri, 11 Dec 2026 02:00:00 GMT",
+      "feed_tag": "tech_industry",
+      "news_type": "tech_industry",
+      "theme": "AI・データセンター",
+      "title": "「WebコアCMS SaaS」AI統合運用機能を提供開始 - ZDNET Japan",
+      "actor": "CORP",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "AI・データセンター",
+        "SaaS",
+        "ITサービス"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "9984 ソフトバンクG",
+        "5803 フジクラ",
+        "5801 古河電工",
+        "6702 富士通",
+        "3697 SHIFT"
+      ],
+      "mentioned_companies": [],
+      "summary": "AI統合機能搭載CMS SaaS開始",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9Yc0pzczRVVzJFSXVidThIenNfWVpqdDVZaGhoS05XcUZwLWhPc0pIMXNKTFR1SWU1NFg4dGUybnpveS1lMmZxS2NmTk9OMmtNeDMw?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T11:24:17",
+      "published": "Fri, 11 Dec 2026 01:51:14 GMT",
+      "feed_tag": "tech_industry",
+      "news_type": "tech_industry",
+      "theme": "AI・データセンター",
+      "title": "米FCC、宇宙データセンターの追加承認を検討 SpaceXに続き - 디지털투데이",
+      "actor": "FED",
+      "stance": "bullish_catalyst",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bullish",
+      "fx_bias": "neutral",
+      "impact_score": 3,
+      "positive_sectors": [
+        "AI・データセンター",
+        "宇宙技術",
+        "半導体"
+      ],
+      "negative_sectors": [],
+      "related_tickers": [
+        "8035 東京エレク",
+        "6857 アドバンテスト",
+        "6920 レーザーテック",
+        "6146 ディスコ",
+        "4063 信越化学",
+        "9984 ソフトバンクG"
+      ],
+      "mentioned_companies": [],
+      "summary": "宇宙データセンター承認検討",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMDdwVHhjbl9FaldJMUlNMElJSl9CNElSVTVIXy1ZWExwTGhLX3BGSW44UWFEYXJiMENoNlg1UnJ3Rmd3dU16M3VmdWxqdnBXV2dpMTdzMTdoN0xvZk9FcDdIbVllUWI1ZkpIZDJfS044YWc5ak9TM2FxaXJsYnVjODRvTDJxWjZqMFE0MDBvMU1wNmM0Wl92QlhvRkh5Y1FNRVlCZ2R1U0lsbjBmeXlxOHhIY1ZVdENyY0NEaFF1UnBuZ1E?oc=5"
+    },
+    {
+      "logged_at": "2026-12-11T11:21:08",
+      "published": "Fri, 11 Dec 2026 02:12:05 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "日米貿易摩擦",
+      "title": "国益の相違「当然あり得る」と経産相、米の資金拠出要請に抗議との報道で｜Infoseekニュース - Infoseek",
+      "actor": "JP_GOV",
+      "stance": "bearish_risk",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bearish",
+      "fx_bias": "neutral",
+      "impact_score": -3,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "輸出",
+        "製造業",
+        "外務"
+      ],
+      "related_tickers": [],
+      "mentioned_companies": [],
+      "summary": "日米貿易摩擦、経産相が抗議",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9zZzFVNnJweGdITjFaUTBWM3BHNjdkVWxIR0g0Zmkwak1QcDlnODVUaDAzUG5LUVJjUEtPVEtJWXI2UXZPTVhCSktYSHJkN1ZWU3JqMllrZU1id2J4V3hyXzV0bDFRYmVtSDJYV29B?oc=5"
+    },
     {
       "logged_at": "2026-12-11T11:11:45",
       "published": "Thu, 10 Dec 2026 23:27:49 GMT",

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at_iso": "2026-12-11T13:48:34+09:00",
-    "generated_at_jst": "2026-12-11 13:48:34 JST",
+    "generated_at_iso": "2026-12-11T13:57:58+09:00",
+    "generated_at_jst": "2026-12-11 13:57:58 JST",
     "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
     "discord_retired": true,
     "auto_trade_commit": "d856f3d feat(iter8): complete LGBM HPO Block 3 (L1) & Block 4 (L2 5-seed PF 1.05)"
@@ -11064,6 +11064,37 @@
     }
   ],
   "news_feed": [
+    {
+      "logged_at": "2026-12-11T13:57:58",
+      "published": "Fri, 11 Dec 2026 04:17:15 GMT",
+      "feed_tag": "us_japan_trade",
+      "news_type": "geopolitics_trade",
+      "theme": "半導体輸出規制",
+      "title": "NVIDIA疑惑「メガスピード以外にも中国への迂回輸出ル－ト」 - 現代ビジネス",
+      "actor": "US_JP",
+      "stance": "bearish_risk",
+      "surprise_level": 3,
+      "nikkei_bias": "sector_bearish",
+      "fx_bias": "neutral",
+      "impact_score": -3,
+      "positive_sectors": [],
+      "negative_sectors": [
+        "半導体",
+        "AI・データセンター",
+        "電力・原発"
+      ],
+      "related_tickers": [
+        "8035 東京エレク",
+        "6857 アドバンテスト",
+        "6920 レーザーテック",
+        "6146 ディスコ",
+        "4063 信越化学",
+        "7203 トヨタ"
+      ],
+      "mentioned_companies": [],
+      "summary": "NVIDIA迂回輸出ルート疑惑",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5KdVN3RjVNOW1PbmNISE0zQWsyNzJpRlRhanNyc1hnQ2RsaEpVT2t1TzlFSENuSy1Yd2txemJDbWpYQ05nZ1FMNEdaay1ZdklTM3lYX090LWE?oc=5"
+    },
     {
       "logged_at": "2026-12-11T13:48:33",
       "published": "Fri, 11 Dec 2026 04:30:43 GMT",

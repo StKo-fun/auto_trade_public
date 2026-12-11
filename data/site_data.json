@@ -1,20 +1,20 @@
 {
   "meta": {
-    "generated_at_iso": "2026-12-11T19:34:57+09:00",
-    "generated_at_jst": "2026-12-11 19:34:57 JST",
+    "generated_at_iso": "2026-12-11T21:35:32+09:00",
+    "generated_at_jst": "2026-12-11 21:35:32 JST",
     "is_backtest_disclaimer": "本サイトに掲載されている損益・取引シミュレーション（30万円×1週間等）は過去データを用いたモデル学習・検証用テスト結果であり、本番のリアルタイム実口座売買ではありません。",
     "discord_retired": true,
-    "auto_trade_commit": "8728d39 feat(iter12): Layer 2 Hetero-5 ensemble + Stock_E26 + PosCat/SL18/Gap5 + Prompt Rev.3"
+    "auto_trade_commit": "782d664 feat(iter13): J-Quants 6-Fold expansion + F33 Hetero-5 equal + L3 InvATR/ATR32 + L2 resync (Prompt Rev.4)"
   },
   "system_status": {
     "event": "ループ実行完了 (2/30) - 39.8分",
     "detail": "**最新コミット:** `8728d39 feat(iter12): Layer 2 Hetero-5 ensemble + Stock_E26 + PosCat/SL18/Gap5 + Prompt Rev.3`\n**ログ:** `agy_iter_20261211_185507.log`\n\n**出力末尾:**\n```\n印Holdout完全未参照）。\n- **ログ・自己プロンプト更新**: [EXPERIMENT_LOG.md](file:///C:/auto_trade/EXPERIMENT_LOG.md) へ Iteration 12 を追記し、[AUTO_TRAIN_PROMPT.md](file:///C:/auto_trade/AUTO_TRAIN_PROMPT.md) を **Rev. 3** へ改訂（次期最優先テーマを Layer 1 新因果クロスセクショナル特徴量・J-Quants 過去決算ピーク遡及拡充・Layer 3 動的ポートフォリオ制御へシフト）。HPO 結果（Block 8A/8B）は [hpo_grid_results.json](file:///C:/auto_trade/logs/hpo_grid_results.json) に反映済み。\n- **Gitコミット ＆ 公開サイト反映**: `C:\\auto_trade` コミット完了（`8728d39`）、`utils/notify_discord.py` (`send_iteration_report`) 経由で `auto_trade_public` の更新・Git Push 成功を確認済み。\n\nroot agent idle; waiting for 1 background task(s) to finish\n```\n**残りリソース:**\n```\nGemini Models\tWeekly Limit Remaining\t75%\t2026-12-13T11:23:55Z\nGemini Models\tFive Hour Limit Remaining\t92%\t2026-12-11T13:32:10Z\nClaude and GPT models\tWeekly Limit Remaining\t50%\t2026-12-13T11:45:43Z\nClaude and GPT models\tFive Hour Limit Remaining\t100%\n```",
     "updated_at": "2026-12-11 19:34:57 JST",
     "agy_usage": {
-      "summary": "Gemini | 5時間枠: 残92% (リセット 12/11 22:32) / 週次枠: 残75% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
-      "five_hour_pct": 92.0,
+      "summary": "Gemini | 5時間枠: 残87% (リセット 12/11 22:32) / 週次枠: 残74% (リセット 12/13 20:23)\nClaude/GPT | 5時間枠: 残100% / 週次枠: 残50% (リセット 12/13 20:45)",
+      "five_hour_pct": 87.0,
       "five_hour_reset": "12/11 22:32",
-      "weekly_pct": 75.0,
+      "weekly_pct": 74.0,
       "weekly_reset": "12/13 20:23"
     }
   },
@@ -31,13 +31,13 @@
   },
   "models": {
     "layer1": {
-      "strategy_name": "Iter11_L1_Hetero3Eq_G15_ATR42",
-      "iteration": 11,
-      "objective": "hetero_3eq(lgbm_l1+catboost_huber+xgb_pseudohuber)",
-      "target_mode": "cs_raw_excess",
+      "strategy_name": "Iter13_L1_F33_Hetero5Eq_G15_ATR32_InvATRPrio",
+      "iteration": 13,
+      "objective": "hetero_5eq(lgbm_l1+catboost_huber+xgb_pseudohuber+lgbm_volhuber+huber_rg)",
+      "target_mode": "cs_raw_excess+cs_vol_scaled_excess",
       "hold_days": 5,
       "no_weekend_carry": true,
-      "feature_count": 28,
+      "feature_count": 33,
       "feature_cols": [
         "op_rev_pct",
         "sales_rev_pct",
@@ -66,273 +66,312 @@
         "vol_ratio_20d_log",
         "surprise_x_neg_ma20",
         "macro_sector_tailwind_3d",
-        "has_news_signal"
+        "has_news_signal",
+        "vol_shock_x_sector_tw",
+        "atr_ratio_5_20",
+        "ma60_dev_atr",
+        "turnover_trend_5_20",
+        "ret_5d_atr"
       ],
       "lgb_params": {
-        "n_estimators": 110,
-        "learning_rate": 0.025,
-        "max_depth": 4,
-        "num_leaves": 15,
-        "min_child_samples": 55,
-        "subsample": 0.7,
-        "colsample_bytree": 0.7,
-        "reg_alpha": 2.0,
-        "reg_lambda": 8.0
+        "ensemble": "5-family equal (LGBM_L1 + CatBoost_Huber + XGB_PseudoHuber + LGBM_VolHuber + Huber_RG)",
+        "seeds_per_family": 5,
+        "total_models": 25,
+        "disagreement_gamma": 0.15,
+        "rank_mode": "score_div_atr",
+        "max_atr_pct": 0.032
       },
       "thresholds": {
-        "q_hi": 0.9617124595866818,
-        "q_strong": 1.2932318044895716,
-        "q_lo": -0.5117001495904782,
+        "q_hi": 0.9118941882279853,
+        "q_strong": 1.385720340882012,
+        "q_lo": -0.6037617882961038,
         "top_quantile": 0.9,
         "catalyst_sample_weight": 5.0,
         "sl_atr_mult": 1.8,
         "min_median_turnover_jpy": 50000000.0
       },
-      "train_rows": 9227,
+      "train_rows": 11977,
       "train_max_exit_date": "2026-08-07",
       "holdout_start": "2026-08-10",
       "metrics": {
-        "pooled_rank_ic": 0.1417069918192615,
-        "mean_fold_ic": 0.1102257747421889,
+        "pooled_rank_ic": 0.12503175099637062,
+        "mean_fold_ic": 0.08044786868355273,
         "monotonic_net": true,
         "monotonic_excess": true,
-        "pos_folds_net": "5/5",
-        "pos_folds_ex": "5/5",
+        "pos_folds_net": "6/6",
+        "pos_folds_ex": "5/6",
         "top": {
-          "n": 656,
-          "win_rate": 63.262195121951216,
-          "net_ret": 1.1531067424966626,
-          "net_ex_n225": 1.3540045259141138,
-          "net_ex_sec": -0.02716108502434869,
-          "pf": 2.204597067990626,
-          "cum_ret": 756.4380230778106
+          "n": 433,
+          "win_rate": 61.43187066974596,
+          "net_ret": 1.2560256207406286,
+          "net_ex_n225": 1.4741107914061962,
+          "net_ex_sec": 0.41596198196247497,
+          "pf": 2.2571832606422135,
+          "cum_ret": 543.8590937806921
         },
         "base": {
-          "n": 5051,
-          "win_rate": 50.940407840031675,
-          "net_ret": 0.1380648188345991,
-          "net_ex_n225": -0.012492712480581685,
-          "net_ex_sec": -0.7911038145883807,
-          "pf": 1.1008771332984293,
-          "cum_ret": 697.36539993356
+          "n": 5058,
+          "win_rate": 49.18940292605773,
+          "net_ret": 0.0557324862266306,
+          "net_ex_n225": -0.10178865602206118,
+          "net_ex_sec": -0.7975228442365858,
+          "pf": 1.043111992585934,
+          "cum_ret": 281.89491533429754
         },
         "bot": {
-          "n": 576,
-          "win_rate": 46.875,
-          "net_ret": -0.21309886281352539,
-          "net_ex_n225": -0.9393966958132117,
-          "net_ex_sec": -1.1249402386825178,
-          "pf": 0.8618237573880012,
-          "cum_ret": -122.7449449805906
+          "n": 1146,
+          "win_rate": 39.9650959860384,
+          "net_ret": -0.5481357780568931,
+          "net_ex_n225": -0.7754388388070701,
+          "net_ex_sec": -1.1131344758380997,
+          "pf": 0.65936206122947,
+          "cum_ret": -628.1636016531994
         },
         "port_top": {
-          "sharpe": 4.967072640277076,
-          "total_ret": 15.621976790251102,
-          "max_dd": -0.6219024322601071,
-          "calmar": 25.01302168948821
+          "sharpe": 4.532517602472914,
+          "total_ret": 14.357218976096409,
+          "max_dd": -0.6796464103126306,
+          "calmar": 16.83905768404916
         },
         "port_base": {
-          "sharpe": -0.39069168520062975,
-          "total_ret": -0.7108619451873577,
-          "max_dd": -4.080220997616268,
-          "calmar": -0.17353525348791693
+          "sharpe": -0.8155016339235647,
+          "total_ret": -1.5291830640177806,
+          "max_dd": -3.5887459900887557,
+          "calmar": -0.34248916999328854
         },
         "folds": [
           {
-            "fold": "Fold2",
-            "period": "2025-07-20..2025-09-30",
-            "train_n": 1451,
-            "val_n": 1538,
-            "pred_std": 0.8465324737079246,
-            "rank_ic": 0.08127795268611367,
+            "fold": "Fold1",
+            "period": "2025-04-01..2025-06-30",
+            "train_n": 2750,
+            "val_n": 1451,
+            "pred_std": 0.8973793994184348,
+            "rank_ic": -0.0007999652648599531,
             "top": {
-              "n": 34,
-              "win_rate": 64.70588235294117,
-              "net_ret": 2.0077117409065544,
-              "net_ex_n225": 0.19146618146253408,
-              "net_ex_sec": 0.08270595330207811,
-              "pf": 2.5085381702106924,
-              "cum_ret": 68.26219919082284
+              "n": 50,
+              "win_rate": 57.99999999999999,
+              "net_ret": 1.0163054829726441,
+              "net_ex_n225": 1.195607542951824,
+              "net_ex_sec": 0.8560342664414682,
+              "pf": 1.9907915087810313,
+              "cum_ret": 50.815274148632206
             },
             "base": {
-              "n": 1093,
-              "win_rate": 55.26075022872827,
-              "net_ret": 0.4731727453012217,
-              "net_ex_n225": -1.2402278557461361,
-              "net_ex_sec": -1.4243212995460084,
-              "pf": 1.437558602200013,
-              "cum_ret": 517.1778106142353
+              "n": 842,
+              "win_rate": 37.410926365795724,
+              "net_ret": -0.7105721949204868,
+              "net_ex_n225": -0.7659636258047126,
+              "net_ex_sec": -1.1551802540919194,
+              "pf": 0.5657042566475629,
+              "cum_ret": -598.30178812305
             },
             "bot": {
-              "n": 287,
-              "win_rate": 52.613240418118465,
-              "net_ret": 0.10424649728421925,
-              "net_ex_n225": -1.7951276163674277,
-              "net_ex_sec": -1.7339780670061926,
-              "pf": 1.101778447575006,
-              "cum_ret": 29.918744720570928
+              "n": 573,
+              "win_rate": 34.72949389179756,
+              "net_ret": -0.849125426681566,
+              "net_ex_n225": -0.8890824211370928,
+              "net_ex_sec": -1.2977225923117792,
+              "pf": 0.5091848607343411,
+              "cum_ret": -486.5488694885373
+            }
+          },
+          {
+            "fold": "Fold2",
+            "period": "2025-07-20..2025-09-30",
+            "train_n": 4201,
+            "val_n": 1538,
+            "pred_std": 0.5160392188594655,
+            "rank_ic": 0.007968042656304406,
+            "top": {
+              "n": 12,
+              "win_rate": 58.333333333333336,
+              "net_ret": 0.5568177125010052,
+              "net_ex_n225": -0.6421943597404514,
+              "net_ex_sec": -1.171142967024407,
+              "pf": 1.5308886124162726,
+              "cum_ret": 6.681812550012063
+            },
+            "base": {
+              "n": 997,
+              "win_rate": 55.867602808425275,
+              "net_ret": 0.4761641468098608,
+              "net_ex_n225": -1.2302174652896634,
+              "net_ex_sec": -1.4158986384576158,
+              "pf": 1.4783947767101988,
+              "cum_ret": 474.73565436943124
+            },
+            "bot": {
+              "n": 266,
+              "win_rate": 53.75939849624061,
+              "net_ret": 0.2589039338452728,
+              "net_ex_n225": -1.5805951696689833,
+              "net_ex_sec": -1.557569602014283,
+              "pf": 1.2519368850819885,
+              "cum_ret": 68.86844640284258
             }
           },
           {
             "fold": "Fold3",
             "period": "2025-10-01..2025-11-30",
-            "train_n": 2989,
+            "train_n": 5739,
             "val_n": 1631,
-            "pred_std": 0.9732762008398993,
-            "rank_ic": 0.08230100540049194,
+            "pred_std": 0.8503150105958984,
+            "rank_ic": 0.10815743343164821,
             "top": {
-              "n": 299,
-              "win_rate": 58.862876254180605,
-              "net_ret": 0.31292895821474376,
-              "net_ex_n225": 1.3719127936348652,
-              "net_ex_sec": 0.19760276607708854,
-              "pf": 1.2959690188039303,
-              "cum_ret": 93.56575850620838
+              "n": 133,
+              "win_rate": 63.1578947368421,
+              "net_ret": 0.7692213898213652,
+              "net_ex_n225": 1.871478791842571,
+              "net_ex_sec": 0.4625355773390535,
+              "pf": 1.8460000415510134,
+              "cum_ret": 102.30644484624159
             },
             "base": {
-              "n": 1092,
-              "win_rate": 49.81684981684982,
-              "net_ret": -0.19723805906320568,
-              "net_ex_n225": 0.8824635302901754,
-              "net_ex_sec": -0.05018298863462845,
-              "pf": 0.8602302222975209,
-              "cum_ret": -215.3839604970206
+              "n": 941,
+              "win_rate": 51.32837407013815,
+              "net_ret": -0.06955820083680428,
+              "net_ex_n225": 1.013530140948254,
+              "net_ex_sec": 0.048174941876492766,
+              "pf": 0.9443349142049476,
+              "cum_ret": -65.45426698743282
             },
             "bot": {
-              "n": 55,
-              "win_rate": 47.27272727272727,
-              "net_ret": 0.07193997494440142,
-              "net_ex_n225": 0.6184220121148291,
-              "net_ex_sec": 0.4253639375548101,
-              "pf": 1.04564603690505,
-              "cum_ret": 3.9566986219420786
+              "n": 58,
+              "win_rate": 37.93103448275862,
+              "net_ret": -0.9473224493325849,
+              "net_ex_n225": 0.0941082313924276,
+              "net_ex_sec": -0.2257505287245475,
+              "pf": 0.48309595910372516,
+              "cum_ret": -54.94470206128993
             }
           },
           {
             "fold": "Fold4",
             "period": "2026-01-01..2026-03-31",
-            "train_n": 4620,
+            "train_n": 7370,
             "val_n": 1763,
-            "pred_std": 1.0175651310010099,
-            "rank_ic": 0.14587981821323193,
+            "pred_std": 0.9439748129767724,
+            "rank_ic": 0.1289618498515822,
             "top": {
-              "n": 167,
-              "win_rate": 64.07185628742515,
-              "net_ret": 1.609890326766085,
-              "net_ex_n225": 1.128757186651152,
-              "net_ex_sec": -1.2144739034915633,
-              "pf": 2.922537697053526,
-              "cum_ret": 268.8516845699362
+              "n": 123,
+              "win_rate": 54.47154471544715,
+              "net_ret": 1.1274235609964673,
+              "net_ex_n225": 0.7201176890323858,
+              "net_ex_sec": -1.1238025538101284,
+              "pf": 1.9490181422172725,
+              "cum_ret": 138.6730980025655
             },
             "base": {
-              "n": 1160,
-              "win_rate": 49.224137931034484,
-              "net_ret": 0.2517407227389224,
-              "net_ex_n225": -0.07193673000880707,
-              "net_ex_sec": -1.693878444738773,
-              "pf": 1.182375331553174,
-              "cum_ret": 292.01923837715
+              "n": 977,
+              "win_rate": 49.744114636642784,
+              "net_ret": 0.3030629689755889,
+              "net_ex_n225": -0.038597190773731145,
+              "net_ex_sec": -1.6370540734653094,
+              "pf": 1.2435765538484145,
+              "cum_ret": 296.0925206891503
             },
             "bot": {
-              "n": 65,
-              "win_rate": 40.0,
-              "net_ret": -0.38744225957615874,
-              "net_ex_n225": -0.7701201880164166,
-              "net_ex_sec": -1.7446690730913903,
-              "pf": 0.8274174147746888,
-              "cum_ret": -25.183746872450318
+              "n": 69,
+              "win_rate": 33.33333333333333,
+              "net_ret": -0.7656931947087419,
+              "net_ex_n225": -0.5656242633027325,
+              "net_ex_sec": -1.923798804681208,
+              "pf": 0.6671374724210194,
+              "cum_ret": -52.83283043490319
             }
           },
           {
             "fold": "Fold5",
             "period": "2026-04-01..2026-06-30",
-            "train_n": 6383,
+            "train_n": 9133,
             "val_n": 1741,
-            "pred_std": 0.8647741663814189,
-            "rank_ic": 0.11679886239731536,
+            "pred_std": 0.9691033268179471,
+            "rank_ic": 0.10654439376895414,
             "top": {
-              "n": 93,
-              "win_rate": 65.59139784946237,
-              "net_ret": 1.623547681601118,
-              "net_ex_n225": 2.3557924800179464,
-              "net_ex_sec": 1.3137274785494877,
-              "pf": 2.5059355615149372,
-              "cum_ret": 150.98993438890398
+              "n": 77,
+              "win_rate": 63.63636363636363,
+              "net_ret": 1.7105651360139449,
+              "net_ex_n225": 2.566928856711511,
+              "net_ex_sec": 2.4496617973408683,
+              "pf": 2.670752343407618,
+              "cum_ret": 131.71351547307376
             },
             "base": {
-              "n": 1052,
-              "win_rate": 44.58174904942966,
-              "net_ret": -0.3322912136850118,
-              "net_ex_n225": 0.5122989271064078,
-              "net_ex_sec": 0.20971104972681318,
-              "pf": 0.8145893148801872,
-              "cum_ret": -349.5703567966324
+              "n": 809,
+              "win_rate": 44.87021013597033,
+              "net_ret": -0.13746352005679555,
+              "net_ex_n225": 0.6812837226708456,
+              "net_ex_sec": 0.4517746118405512,
+              "pf": 0.9118901492830579,
+              "cum_ret": -111.2079877259476
             },
             "bot": {
-              "n": 141,
-              "win_rate": 36.17021276595745,
-              "net_ret": -0.9818694867763618,
-              "net_ex_n225": 0.04283337185874937,
-              "net_ex_sec": -0.0714285368436185,
-              "pf": 0.5594806775366435,
-              "cum_ret": -138.443597635467
+              "n": 177,
+              "win_rate": 38.983050847457626,
+              "net_ret": -0.6033148284378562,
+              "net_ex_n225": 0.4284204178194646,
+              "net_ex_sec": 0.16944553511435992,
+              "pf": 0.6569454528762206,
+              "cum_ret": -106.78672463350054
             }
           },
           {
             "fold": "Fold6",
             "period": "2026-07-01..2026-08-09",
-            "train_n": 8124,
+            "train_n": 10874,
             "val_n": 1103,
-            "pred_std": 0.9540960543573093,
-            "rank_ic": 0.12487123501379171,
+            "pred_std": 0.9421049596590868,
+            "rank_ic": 0.13185545765768733,
             "top": {
-              "n": 63,
-              "win_rate": 77.77777777777779,
-              "net_ret": 2.774102324157765,
-              "net_ex_n225": 1.0146673447729582,
-              "net_ex_sec": 0.014723573534855934,
-              "pf": 7.602537067220435,
-              "cum_ret": 174.76844642193922
+              "n": 38,
+              "win_rate": 78.94736842105263,
+              "net_ret": 2.991288125267555,
+              "net_ex_n225": 1.34424344250909,
+              "net_ex_sec": 1.0381595897177898,
+              "pf": 5.976643952932255,
+              "cum_ret": 113.66894876016708
             },
             "base": {
-              "n": 654,
-              "win_rate": 58.86850152905198,
-              "net_ret": 0.6928481165685438,
-              "net_ex_n225": -0.19369064830502727,
-              "net_ex_sec": -0.9785923423681042,
-              "pf": 1.6441150220717382,
-              "cum_ret": 453.1226682358277
+              "n": 492,
+              "win_rate": 57.72357723577236,
+              "net_ret": 0.5813633803092406,
+              "net_ex_n225": -0.22471499029534298,
+              "net_ex_sec": -0.9369395958743695,
+              "pf": 1.5553303608418347,
+              "cum_ret": 286.03078311214637
             },
             "bot": {
-              "n": 28,
-              "win_rate": 57.14285714285714,
-              "net_ret": 0.25024843517191797,
-              "net_ex_n225": -0.5673490988675137,
-              "net_ex_sec": -1.7940705489277484,
-              "pf": 1.1475663739639017,
-              "cum_ret": 7.006956184813702
+              "n": 3,
+              "win_rate": 66.66666666666666,
+              "net_ret": 1.3603595207296628,
+              "net_ex_n225": -0.34366134543868754,
+              "net_ex_sec": -0.6332537687426847,
+              "pf": 2.3098178117605235,
+              "cum_ret": 4.0810785621889885
             }
           }
         ],
         "top_importances": {
-          "atr_pct_14": 14.12,
-          "log_turnover_20d": 7.23,
-          "div_rev_pct": 6.71,
-          "op_margin": 5.57,
-          "vol_ratio_20d_log": 4.65,
-          "div_hike_flag": 4.48,
-          "macro_sector_tailwind_3d": 4.37,
-          "rel_return_sector_5d": 4.26,
-          "ma20_dev_atr": 4.1,
-          "close_pos_20d": 4.0,
-          "primary_op_surprise": 3.78,
-          "rel_return_5d_n225": 3.7
+          "atr_pct_14": 10.63,
+          "div_rev_pct": 7.49,
+          "log_turnover_20d": 5.2,
+          "op_margin": 4.03,
+          "vol_shock_x_sector_tw": 4.02,
+          "actual_vs_forecast_op_pct": 3.9,
+          "rel_return_sector_5d": 3.87,
+          "close_pos_20d": 3.6,
+          "vol_ratio_20d_log": 3.58,
+          "ma20_dev_atr": 3.58,
+          "macro_sector_tailwind_3d": 3.28,
+          "ma60_dev_atr": 3.25,
+          "ret_5d_atr": 3.24,
+          "turnover_trend_5_20": 3.17
         }
       }
     },
     "layer2": {
-      "strategy_name": "Iter12_L2_Hetero5Eq_G15_PBLite_PosCat_SL18_Gap5",
-      "iteration": 12,
+      "strategy_name": "Iter12_L2_Hetero5Eq_G15_PBLite_PosCat_SL18_Gap5_ResyncI13",
+      "iteration": 13,
       "bar_interval": "5m",
       "target_mode": "excess_n225+binary+vol_scaled",
       "no_weekend_carry": true,
@@ -412,28 +451,28 @@
         "disagreement_gamma": 0.15
       },
       "thresholds": {
-        "q_hi": 0.5899267023519384,
-        "q_strong": 1.0681970909336798,
-        "q_lo": -0.786740888322089,
+        "q_hi": 0.5608869256007051,
+        "q_strong": 1.046735769691626,
+        "q_lo": -0.7700417222216982,
         "top_quantile": 0.7
       },
       "train_rows": 2921,
       "train_date_range": "2026-11-10..2026-12-10",
       "metrics": {
-        "pooled_rank_ic": 0.3229300298814092,
-        "mean_fold_ic": 0.20921371968607386,
+        "pooled_rank_ic": 0.3348103374550663,
+        "mean_fold_ic": 0.22771706168345154,
         "monotonic": true,
         "top": {
-          "n": 25,
-          "win_rate": 60.0,
-          "mean_net_pct": 0.6790019381474547,
+          "n": 23,
+          "win_rate": 56.52173913043478,
+          "mean_net_pct": 0.42925420672595943,
           "median_net_pct": 0.15995607613469986,
-          "excl_top1_mean_net_pct": 0.3602152832034014,
-          "mean_ex_n225_pct": 1.4587001023779251,
-          "pf": 2.8260890169857547,
+          "excl_top1_mean_net_pct": 0.23374847430660742,
+          "mean_ex_n225_pct": 1.2972540465522413,
+          "pf": 2.209213239459423,
           "s_carry_count": 0,
           "hit_limit_up_count": 0,
-          "max_win_pct": 8.329881656804734,
+          "max_win_pct": 4.730380319951705,
           "max_loss_pct": -2.3134920634920633
         },
         "base": {
@@ -463,13 +502,13 @@
           "max_loss_pct": -6.250000000000014
         },
         "bot": {
-          "n": 11,
-          "win_rate": 36.36363636363637,
-          "mean_net_pct": -0.7177963155759165,
-          "median_net_pct": -0.5889830508474576,
-          "excl_top1_mean_net_pct": -1.3130991538845629,
-          "mean_ex_n225_pct": -0.2801838689336562,
-          "pf": 0.5154783154129273,
+          "n": 14,
+          "win_rate": 28.57142857142857,
+          "mean_net_pct": -1.2291311181935958,
+          "median_net_pct": -0.9325348516743177,
+          "excl_top1_mean_net_pct": -1.7263898247862224,
+          "mean_ex_n225_pct": -0.8075760712494882,
+          "pf": 0.32803059023271264,
           "s_carry_count": 0,
           "hit_limit_up_count": 0,
           "max_win_pct": 5.235232067510549,
@@ -481,7 +520,7 @@
             "val_range": "2026-11-16..2026-11-19",
             "train_rows": 1558,
             "val_rows": 789,
-            "ic": 0.27002428316368793,
+            "ic": 0.2941656999427374,
             "top": {
               "n": 4,
               "win_rate": 25.0,
@@ -527,19 +566,19 @@
             "val_range": "2026-11-20..2026-11-26",
             "train_rows": 2347,
             "val_rows": 135,
-            "ic": -0.04231166150670795,
+            "ic": -0.007223942208462332,
             "top": {
-              "n": 1,
+              "n": 0,
               "win_rate": 0.0,
-              "mean_net_pct": -1.8830451488952928,
-              "median_net_pct": -1.8830451488952928,
-              "excl_top1_mean_net_pct": -1.8830451488952928,
-              "mean_ex_n225_pct": -0.6754447743574439,
+              "mean_net_pct": 0.0,
+              "median_net_pct": 0.0,
+              "excl_top1_mean_net_pct": 0.0,
+              "mean_ex_n225_pct": 0.0,
               "pf": 0.0,
               "s_carry_count": 0,
               "hit_limit_up_count": 0,
-              "max_win_pct": -1.8830451488952928,
-              "max_loss_pct": -1.8830451488952928
+              "max_win_pct": 0.0,
+              "max_loss_pct": 0.0
             },
             "base": {
               "n": 5,
@@ -573,19 +612,19 @@
             "val_range": "2026-11-27..2026-12-02",
             "train_rows": 2482,
             "val_rows": 195,
-            "ic": 0.6900324942703402,
+            "ic": 0.6373739193854876,
             "top": {
-              "n": 11,
-              "win_rate": 90.9090909090909,
-              "mean_net_pct": 1.8664682230072318,
-              "median_net_pct": 0.22421458209839948,
-              "excl_top1_mean_net_pct": 1.2201268796274816,
-              "mean_ex_n225_pct": 1.7070082987751856,
-              "pf": 83.1246018123182,
+              "n": 10,
+              "win_rate": 80.0,
+              "mean_net_pct": 1.1545903605194956,
+              "median_net_pct": 0.2657956082713306,
+              "excl_top1_mean_net_pct": 0.7572803650270279,
+              "mean_ex_n225_pct": 1.1470987023423014,
+              "pf": 12.524214368616631,
               "s_carry_count": 0,
               "hit_limit_up_count": 0,
-              "max_win_pct": 8.329881656804734,
-              "max_loss_pct": -0.25
+              "max_win_pct": 4.730380319951705,
+              "max_loss_pct": -0.7518820577164366
             },
             "base": {
               "n": 21,
@@ -601,17 +640,17 @@
               "max_loss_pct": -5.690613026819923
             },
             "bot": {
-              "n": 2,
+              "n": 5,
               "win_rate": 0.0,
-              "mean_net_pct": -0.4887544641065768,
-              "median_net_pct": -0.4887544641065768,
-              "excl_top1_mean_net_pct": -0.9622507122507123,
-              "mean_ex_n225_pct": -1.0679147493826293,
+              "mean_net_pct": -2.0579170223176835,
+              "median_net_pct": -1.1574410163339384,
+              "excl_top1_mean_net_pct": -2.5685817239064943,
+              "mean_ex_n225_pct": -2.071974387597576,
               "pf": 0.0,
               "s_carry_count": 0,
               "hit_limit_up_count": 0,
               "max_win_pct": -0.015258215962441314,
-              "max_loss_pct": -0.9622507122507123
+              "max_loss_pct": -5.690613026819923
             }
           },
           {
@@ -619,7 +658,7 @@
             "val_range": "2026-12-03..2026-12-07",
             "train_rows": 2677,
             "val_rows": 176,
-            "ic": 0.3828689370485036,
+            "ic": 0.3869969040247678,
             "top": {
               "n": 8,
               "win_rate": 37.5,
@@ -665,7 +704,7 @@
             "val_range": "2026-12-08..2026-12-10",
             "train_rows": 2853,
             "val_rows": 68,
-            "ic": -0.2545454545454546,
+            "ic": -0.17272727272727276,
             "top": {
               "n": 1,
               "win_rate": 100.0,
@@ -708,60 +747,60 @@
           }
         ],
         "top_importances": {
-          "log_prev_close": 177.77004181146623,
-          "prior_ret_5d": 138.90237299799918,
-          "open_gap_pct": 129.42911670282484,
-          "max_pullback_from_high_pct": 107.53539209067822,
-          "daily_atr_pct_14": 103.54603376984596,
-          "layer1_lgbm_score": 94.31236018538475,
-          "mins_since_event": 66.35368835031986,
-          "retrace_ratio": 62.483243483304975,
-          "log_median_turnover_20d": 60.653260071575644,
-          "prior_rel_sec_5d": 56.472055457532406,
-          "dist_to_limit_up": 50.43473523259163,
-          "init_spike_pct": 47.0551958322525
+          "log_prev_close": 187.7136440038681,
+          "layer1_lgbm_score": 155.61607963591814,
+          "prior_ret_5d": 121.28430007696151,
+          "open_gap_pct": 118.84107202515005,
+          "max_pullback_from_high_pct": 106.50843758881092,
+          "mins_since_event": 69.93958675563336,
+          "daily_atr_pct_14": 67.77818813025951,
+          "log_median_turnover_20d": 67.76543096750974,
+          "prior_rel_sec_5d": 54.10859537273645,
+          "retrace_ratio": 53.21628211522475,
+          "dist_to_limit_up": 52.04897948503494,
+          "rebound_from_trough_pct": 46.04647175222635
         }
       }
     },
     "holdout": {
-      "model_strategy": "Iter11_L1_Hetero3Eq_G15_ATR42",
+      "model_strategy": "Iter13_L1_F33_Hetero5Eq_G15_ATR32_InvATRPrio",
       "holdout_date_range": "2026-08-10..2026-09-18",
       "train_max_exit_date": "2026-08-07",
-      "holdout_liq_rows": 462,
+      "holdout_liq_rows": 355,
       "no_weekend_carry": true,
-      "pooled_rank_ic": -0.08921004820746417,
+      "pooled_rank_ic": -0.1312007639054667,
       "top": {
-        "n": 38,
-        "win_rate": 57.89473684210527,
-        "net_ret": 1.692122664192297,
-        "net_ex_n225": -0.935690873339062,
-        "net_ex_sec": -0.5732327557228059,
-        "pf": 2.9704282406328906,
-        "cum_ret": 64.30066123930729
+        "n": 33,
+        "win_rate": 57.57575757575758,
+        "net_ret": 0.7967077002930829,
+        "net_ex_n225": -1.0602314718879486,
+        "net_ex_sec": -0.46840597336578316,
+        "pf": 1.7804013473195672,
+        "cum_ret": 26.291354109671733
       },
       "base": {
-        "n": 462,
-        "win_rate": 64.5021645021645,
-        "net_ret": 1.1794297666883482,
-        "net_ex_n225": -1.0127807000312117,
-        "net_ex_sec": -0.5987650174063903,
-        "pf": 2.0813807939231874,
-        "cum_ret": 544.8965522100169
+        "n": 355,
+        "win_rate": 66.19718309859155,
+        "net_ret": 1.2700290678644761,
+        "net_ex_n225": -1.1303771420618272,
+        "net_ex_sec": -0.4655077640524966,
+        "pf": 2.3724748160971787,
+        "cum_ret": 450.86031909188904
       },
       "bot": {
-        "n": 38,
-        "win_rate": 63.1578947368421,
-        "net_ret": 1.268697492090266,
-        "net_ex_n225": 0.4786163569276548,
-        "net_ex_sec": -0.5200779789250009,
-        "pf": 1.7409907601401453,
-        "cum_ret": 48.2105046994301
+        "n": 10,
+        "win_rate": 70.0,
+        "net_ret": 1.4500185248158104,
+        "net_ex_n225": 0.6847472148016437,
+        "net_ex_sec": 0.36498542890182745,
+        "pf": 3.994529475877731,
+        "cum_ret": 14.500185248158104
       },
       "port_top": {
-        "sharpe": 9.077948858303323,
-        "total_ret": 2.096558779323421,
-        "max_dd": -0.14886090911805833,
-        "calmar": 132.7258043630552
+        "sharpe": 7.4721768973887075,
+        "total_ret": 1.7358993951207102,
+        "max_dd": -0.4958966127390242,
+        "calmar": 32.52912246029987
       }
     }
   },
@@ -770,115 +809,115 @@
     "no_weekend_carry": true,
     "disclaimer": "過去データを用いたモデル学習・検証用の仮想取引（初期資金30万円・現物100株・月〜金完結/土日持ち越しなし・往復コスト0.25%控除）であり、本番売買の成績ではありません。",
     "layer1_walk_forward": {
-      "label": "Layer 1 WF OOS（月〜金完結 21週）",
+      "label": "Layer 1 WF OOS（月〜金完結 25週）",
       "span": "1w",
       "top": {
-        "n_windows": 21,
-        "n_active_windows": 17,
-        "mean_end_capital": 305523.2052509232,
-        "median_end_capital": 303916.76763098664,
-        "worst_week": 292673.51306431426,
-        "best_week": 331909.375,
-        "active_mean_end_capital": 306822.7829570227,
-        "active_median_end_capital": 306101.4062923786,
-        "avg_trades_per_week": 1.9047619047619047,
-        "win_week_rate": 82.35294117647058,
+        "n_windows": 25,
+        "n_active_windows": 20,
+        "mean_end_capital": 302602.2034287385,
+        "median_end_capital": 300000.0,
+        "worst_week": 290816.11671966646,
+        "best_week": 315914.368056369,
+        "active_mean_end_capital": 303252.7542859231,
+        "active_median_end_capital": 302435.34597955056,
+        "avg_trades_per_week": 1.76,
+        "win_week_rate": 60.0,
         "no_weekend_carry": true,
-        "unique_stocks_traded": 36,
-        "unique_trades_count": 40,
+        "unique_stocks_traded": 42,
+        "unique_trades_count": 44,
         "top_winners": [
           {
-            "code": "5532",
-            "name": "リアルゲイト",
-            "pnl_yen": 31909.0,
-            "ret_pct": 14.49,
+            "code": "6524",
+            "name": "湖北工業",
+            "pnl_yen": 15914.0,
+            "ret_pct": 6.37,
             "count": 1
           },
           {
-            "code": "8801",
-            "name": "三井不動産",
-            "pnl_yen": 16692.0,
-            "ret_pct": 10.77,
+            "code": "8803",
+            "name": "平和不動産",
+            "pnl_yen": 10813.0,
+            "ret_pct": 4.9,
             "count": 1
           },
           {
-            "code": "5482",
-            "name": "愛知製鋼",
-            "pnl_yen": 11249.0,
-            "ret_pct": 4.42,
+            "code": "6703",
+            "name": "沖電気工業",
+            "pnl_yen": 10251.0,
+            "ret_pct": 9.36,
             "count": 1
           }
         ],
         "top_losers": [
           {
-            "code": "4475",
-            "name": "ＨＥＮＮＧＥ",
-            "pnl_yen": -9967.0,
-            "ret_pct": -7.03,
+            "code": "3635",
+            "name": "コーエーテクモホールディングス",
+            "pnl_yen": -11583.0,
+            "ret_pct": -3.57,
+            "count": 2
+          },
+          {
+            "code": "9619",
+            "name": "イチネンホールディングス",
+            "pnl_yen": -5893.0,
+            "ret_pct": -2.71,
             "count": 1
           },
           {
-            "code": "5832",
-            "name": "ちゅうぎんフィナンシャルグループ",
-            "pnl_yen": -7326.0,
-            "ret_pct": -2.52,
+            "code": "7282",
+            "name": "豊田合成",
+            "pnl_yen": -4900.0,
+            "ret_pct": -5.21,
             "count": 1
-          },
-          {
-            "code": "8714",
-            "name": "池田泉州ホールディングス",
-            "pnl_yen": -6064.0,
-            "ret_pct": -2.21,
-            "count": 3
           }
         ],
         "latest_week_summary": {
           "period": "2026-08-03..2026-08-07",
-          "end_capital": 307809.0,
-          "pnl_yen": 7809.0,
+          "end_capital": 315491.0,
+          "pnl_yen": 15491.0,
           "trades": [
             {
-              "code": "7327",
-              "name": "第四北越フィナンシャルグループ",
+              "code": "4045",
+              "name": "東亞合成",
               "entry_date": "08/03",
               "shares": 100,
-              "invested": 228195.28593500995,
-              "pnl_yen": 5236.0,
-              "ret_pct": 2.29
+              "invested": 181626.75,
+              "pnl_yen": 6837.0,
+              "ret_pct": 3.76
             },
             {
-              "code": "4826",
-              "name": "ＣＩＪ",
-              "entry_date": "08/06",
+              "code": "3176",
+              "name": "三洋貿易",
+              "entry_date": "08/04",
               "shares": 100,
-              "invested": 49862.25,
-              "pnl_yen": 2572.0,
-              "ret_pct": 5.16
+              "invested": 95815.48498739133,
+              "pnl_yen": 8654.0,
+              "ret_pct": 9.03
             }
           ]
         }
       },
       "base": {
-        "n_windows": 21,
-        "n_active_windows": 21,
-        "mean_end_capital": 300041.9555195439,
-        "median_end_capital": 299990.6729015165,
-        "worst_week": 291262.9168286272,
-        "best_week": 312336.8362280454,
-        "active_mean_end_capital": 300041.9555195439,
-        "active_median_end_capital": 299990.6729015165,
-        "avg_trades_per_week": 3.380952380952381,
-        "win_week_rate": 47.61904761904761,
+        "n_windows": 25,
+        "n_active_windows": 25,
+        "mean_end_capital": 300184.38247621956,
+        "median_end_capital": 300243.449125086,
+        "worst_week": 289654.8907813276,
+        "best_week": 311479.86311802524,
+        "active_mean_end_capital": 300184.38247621956,
+        "active_median_end_capital": 300243.449125086,
+        "avg_trades_per_week": 3.36,
+        "win_week_rate": 56.00000000000001,
         "no_weekend_carry": true,
-        "unique_stocks_traded": 58,
-        "unique_trades_count": 71,
+        "unique_stocks_traded": 70,
+        "unique_trades_count": 84,
         "top_winners": [
           {
             "code": "1332",
             "name": "ニッスイ",
-            "pnl_yen": 12145.0,
-            "ret_pct": 5.27,
-            "count": 2
+            "pnl_yen": 12683.0,
+            "ret_pct": 4.08,
+            "count": 3
           },
           {
             "code": "1879",
@@ -888,50 +927,41 @@
             "count": 1
           },
           {
-            "code": "145A",
-            "name": "Ｌ　ｉｓ　Ｂ",
-            "pnl_yen": 7204.0,
-            "ret_pct": 6.28,
+            "code": "2413",
+            "name": "エムスリー",
+            "pnl_yen": 7136.0,
+            "ret_pct": 3.96,
             "count": 1
           }
         ],
         "top_losers": [
-          {
-            "code": "5659",
-            "name": "日本精線",
-            "pnl_yen": -9476.0,
-            "ret_pct": -6.77,
-            "count": 1
-          },
-          {
-            "code": "8377",
-            "name": "ほくほくフィナンシャルグループ",
-            "pnl_yen": -7086.0,
-            "ret_pct": -6.41,
-            "count": 2
-          },
           {
             "code": "5423",
             "name": "東京製鐵",
             "pnl_yen": -6551.0,
             "ret_pct": -3.79,
             "count": 1
+          },
+          {
+            "code": "2220",
+            "name": "亀田製菓",
+            "pnl_yen": -5964.0,
+            "ret_pct": -4.03,
+            "count": 1
+          },
+          {
+            "code": "2804",
+            "name": "ブルドックソース",
+            "pnl_yen": -5918.0,
+            "ret_pct": -3.12,
+            "count": 1
           }
         ],
         "latest_week_summary": {
           "period": "2026-08-03..2026-08-07",
-          "end_capital": 309399.0,
-          "pnl_yen": 9399.0,
+          "end_capital": 310965.0,
+          "pnl_yen": 10965.0,
           "trades": [
-            {
-              "code": "1514",
-              "name": "住石ホールディングス",
-              "entry_date": "08/03",
-              "shares": 100,
-              "invested": 60475.5,
-              "pnl_yen": -850.0,
-              "ret_pct": -1.41
-            },
             {
               "code": "1879",
               "name": "新日本建設",
@@ -942,72 +972,81 @@
               "ret_pct": 4.8
             },
             {
-              "code": "5955",
-              "name": "ワイズホールディングス",
+              "code": "3580",
+              "name": "小松マテーレ",
               "entry_date": "08/03",
               "shares": 100,
-              "invested": 8110.125,
-              "pnl_yen": 180.0,
-              "ret_pct": 2.21
+              "invested": 70575.84085932864,
+              "pnl_yen": 1491.0,
+              "ret_pct": 2.11
+            },
+            {
+              "code": "9424",
+              "name": "日本通信",
+              "entry_date": "08/07",
+              "shares": 100,
+              "invested": 11214.0,
+              "pnl_yen": -596.0,
+              "ret_pct": -5.31
             }
           ]
         }
       }
     },
     "layer1_walk_forward_1m": {
-      "label": "Layer 1 WF OOS（1か月複利 11窓）",
+      "label": "Layer 1 WF OOS（1か月複利 12窓）",
       "span": "1m",
       "top": {
-        "n_windows": 11,
-        "n_active_windows": 11,
-        "mean_end_capital": 312608.87504553975,
-        "median_end_capital": 308027.30844021286,
-        "worst_week": 293587.3412651753,
-        "best_week": 365073.24559309264,
-        "active_mean_end_capital": 312608.87504553975,
-        "active_median_end_capital": 308027.30844021286,
-        "avg_trades_per_week": 5.0,
-        "win_week_rate": 90.9090909090909,
+        "n_windows": 12,
+        "n_active_windows": 12,
+        "mean_end_capital": 308953.8758687691,
+        "median_end_capital": 305832.8250493341,
+        "worst_week": 301729.88194833865,
+        "best_week": 320230.8777145522,
+        "active_mean_end_capital": 308953.8758687691,
+        "active_median_end_capital": 305832.8250493341,
+        "avg_trades_per_week": 4.916666666666667,
+        "win_week_rate": 100.0,
         "no_weekend_carry": true,
-        "unique_stocks_traded": 36,
-        "unique_trades_count": 39,
+        "unique_stocks_traded": 44,
+        "unique_trades_count": 46,
         "top_winners": [
           {
-            "code": "5532",
-            "name": "リアルゲイト",
-            "pnl_yen": 31909.0,
-            "ret_pct": 14.49,
+            "code": "6524",
+            "name": "湖北工業",
+            "pnl_yen": 15914.0,
+            "ret_pct": 6.37,
             "count": 1
           },
           {
-            "code": "8801",
-            "name": "三井不動産",
-            "pnl_yen": 16692.0,
-            "ret_pct": 10.77,
+            "code": "8803",
+            "name": "平和不動産",
+            "pnl_yen": 10813.0,
+            "ret_pct": 4.9,
             "count": 1
           },
           {
-            "code": "5482",
-            "name": "愛知製鋼",
-            "pnl_yen": 11249.0,
-            "ret_pct": 4.42,
+            "code": "6703",
+            "name": "沖電気工業",
+            "pnl_yen": 10251.0,
+            "ret_pct": 9.36,
             "count": 1
           }
         ],
         "top_losers": [
           {
-            "code": "5832",
-            "name": "ちゅうぎんフィナンシャルグループ",
-            "pnl_yen": -7326.0,
-            "ret_pct": -2.52,
-            "count": 1
+            "code": "3635",
+            "name": "コーエーテクモホールディングス",
+            "pnl_yen": -11583.0,
+            "ret_pct": -3.57,
+            "count": 2
           },
           {
-            "code": "8714",
-            "name": "池田泉州ホールディングス",
-            "pnl_yen": -6064.0,
-            "ret_pct": -2.21,
-            "count": 3
+            "code": "9619",
+            "name": "イチネンホールディングス",
+            "pnl_yen": -5893.0,
+            "ret_pct": -2.71,
+            "count": 1
           },
           {
             "code": "7282",
@@ -1019,81 +1058,65 @@
         ],
         "latest_week_summary": {
           "period": "2026-07-10..2026-08-07",
-          "end_capital": 311116.0,
-          "pnl_yen": 11116.0,
+          "end_capital": 318036.0,
+          "pnl_yen": 18036.0,
           "trades": [
             {
-              "code": "8714",
-              "name": "池田泉州ホールディングス",
+              "code": "3771",
+              "name": "システムリサーチ",
               "entry_date": "07/29",
               "shares": 100,
-              "invested": 102681.68415888515,
-              "pnl_yen": -6413.0,
-              "ret_pct": -6.25
+              "invested": 180925.875,
+              "pnl_yen": 2544.0,
+              "ret_pct": 1.41
             },
             {
-              "code": "7976",
-              "name": "三菱鉛筆",
-              "entry_date": "07/31",
-              "shares": 100,
-              "invested": 267033.375,
-              "pnl_yen": 9720.0,
-              "ret_pct": 3.64
-            },
-            {
-              "code": "7327",
-              "name": "第四北越フィナンシャルグループ",
+              "code": "4045",
+              "name": "東亞合成",
               "entry_date": "08/03",
               "shares": 100,
-              "invested": 228195.28593500995,
-              "pnl_yen": 5236.0,
-              "ret_pct": 2.29
+              "invested": 181626.75,
+              "pnl_yen": 6837.0,
+              "ret_pct": 3.76
             },
             {
-              "code": "4826",
-              "name": "ＣＩＪ",
-              "entry_date": "08/06",
+              "code": "3176",
+              "name": "三洋貿易",
+              "entry_date": "08/04",
               "shares": 100,
-              "invested": 49862.25,
-              "pnl_yen": 2572.0,
-              "ret_pct": 5.16
+              "invested": 95815.48498739133,
+              "pnl_yen": 8654.0,
+              "ret_pct": 9.03
             }
           ]
         },
-        "worst_month": 293587.3412651753,
-        "best_month": 365073.24559309264,
-        "avg_trades_per_month": 5.0,
-        "win_month_rate": 90.9090909090909,
-        "max_intra_month_dd_pct": -2.393483592390851
+        "worst_month": 301729.88194833865,
+        "best_month": 320230.8777145522,
+        "avg_trades_per_month": 4.916666666666667,
+        "win_month_rate": 100.0,
+        "max_intra_month_dd_pct": -3.390720225921575
       },
       "base": {
-        "n_windows": 11,
-        "n_active_windows": 11,
-        "mean_end_capital": 300495.390240754,
-        "median_end_capital": 300911.8429133286,
-        "worst_week": 285200.3316426029,
-        "best_week": 316371.8851822108,
-        "active_mean_end_capital": 300495.390240754,
-        "active_median_end_capital": 300911.8429133286,
-        "avg_trades_per_week": 15.363636363636363,
-        "win_week_rate": 63.63636363636363,
+        "n_windows": 12,
+        "n_active_windows": 12,
+        "mean_end_capital": 305521.43260379223,
+        "median_end_capital": 302438.0899581603,
+        "worst_week": 294702.2675104628,
+        "best_week": 319745.638964082,
+        "active_mean_end_capital": 305521.43260379223,
+        "active_median_end_capital": 302438.0899581603,
+        "avg_trades_per_week": 13.25,
+        "win_week_rate": 58.333333333333336,
         "no_weekend_carry": true,
-        "unique_stocks_traded": 68,
-        "unique_trades_count": 81,
+        "unique_stocks_traded": 77,
+        "unique_trades_count": 91,
         "top_winners": [
           {
             "code": "1332",
             "name": "ニッスイ",
-            "pnl_yen": 12145.0,
-            "ret_pct": 5.27,
-            "count": 2
-          },
-          {
-            "code": "145A",
-            "name": "Ｌ　ｉｓ　Ｂ",
-            "pnl_yen": 7204.0,
-            "ret_pct": 6.28,
-            "count": 1
+            "pnl_yen": 12683.0,
+            "ret_pct": 4.08,
+            "count": 3
           },
           {
             "code": "2157",
@@ -1101,16 +1124,16 @@
             "pnl_yen": 7040.0,
             "ret_pct": 7.24,
             "count": 1
+          },
+          {
+            "code": "2060",
+            "name": "フィード・ワン",
+            "pnl_yen": 6844.0,
+            "ret_pct": 6.31,
+            "count": 1
           }
         ],
         "top_losers": [
-          {
-            "code": "5659",
-            "name": "日本精線",
-            "pnl_yen": -9476.0,
-            "ret_pct": -6.77,
-            "count": 1
-          },
           {
             "code": "2502",
             "name": "アサヒグループホールディングス",
@@ -1119,44 +1142,60 @@
             "count": 1
           },
           {
-            "code": "8377",
-            "name": "ほくほくフィナンシャルグループ",
-            "pnl_yen": -7086.0,
-            "ret_pct": -6.41,
-            "count": 2
+            "code": "5423",
+            "name": "東京製鐵",
+            "pnl_yen": -6551.0,
+            "ret_pct": -3.79,
+            "count": 1
+          },
+          {
+            "code": "2220",
+            "name": "亀田製菓",
+            "pnl_yen": -5964.0,
+            "ret_pct": -4.03,
+            "count": 1
           }
         ],
         "latest_week_summary": {
           "period": "2026-07-10..2026-08-07",
-          "end_capital": 306865.0,
-          "pnl_yen": 6865.0,
+          "end_capital": 319746.0,
+          "pnl_yen": 19746.0,
           "trades": [
             {
-              "code": "5659",
-              "name": "日本精線",
-              "entry_date": "07/27",
+              "code": "5423",
+              "name": "東京製鐵",
+              "entry_date": "07/21",
               "shares": 100,
-              "invested": 140001.48457769433,
-              "pnl_yen": -9476.0,
-              "ret_pct": -6.77
+              "invested": 173049.8838099336,
+              "pnl_yen": -6551.0,
+              "ret_pct": -3.79
             },
             {
-              "code": "8377",
-              "name": "ほくほくフィナンシャルグループ",
-              "entry_date": "07/27",
+              "code": "8622",
+              "name": "水戸証券",
+              "entry_date": "07/22",
               "shares": 100,
-              "invested": 78244.26176234381,
-              "pnl_yen": -5459.0,
-              "ret_pct": -6.98
+              "invested": 74989.83000247745,
+              "pnl_yen": 1479.0,
+              "ret_pct": 1.97
             },
             {
-              "code": "3911",
-              "name": "Ａｉｍｉｎｇ",
-              "entry_date": "07/30",
+              "code": "3242",
+              "name": "アーバネットコーポレーション",
+              "entry_date": "07/24",
               "shares": 100,
-              "invested": 19724.625,
-              "pnl_yen": -1185.0,
-              "ret_pct": -6.01
+              "invested": 50262.75,
+              "pnl_yen": -825.0,
+              "ret_pct": -1.64
+            },
+            {
+              "code": "8595",
+              "name": "ジャフコ　グループ",
+              "entry_date": "07/27",
+              "shares": 100,
+              "invested": 221647.0704628395,
+              "pnl_yen": -4238.0,
+              "ret_pct": -1.91
             },
             {
               "code": "4765",
@@ -1168,24 +1207,6 @@
               "ret_pct": 7.92
             },
             {
-              "code": "1946",
-              "name": "トーエネック",
-              "entry_date": "07/30",
-              "shares": 100,
-              "invested": 196685.06355285645,
-              "pnl_yen": 5221.0,
-              "ret_pct": 2.65
-            },
-            {
-              "code": "1514",
-              "name": "住石ホールディングス",
-              "entry_date": "08/03",
-              "shares": 100,
-              "invested": 60475.5,
-              "pnl_yen": -850.0,
-              "ret_pct": -1.41
-            },
-            {
               "code": "1879",
               "name": "新日本建設",
               "entry_date": "08/03",
@@ -1195,21 +1216,30 @@
               "ret_pct": 4.8
             },
             {
-              "code": "5955",
-              "name": "ワイズホールディングス",
+              "code": "3580",
+              "name": "小松マテーレ",
               "entry_date": "08/03",
               "shares": 100,
-              "invested": 8110.125,
-              "pnl_yen": 180.0,
-              "ret_pct": 2.21
+              "invested": 70575.84085932864,
+              "pnl_yen": 1491.0,
+              "ret_pct": 2.11
+            },
+            {
+              "code": "9434",
+              "name": "ソフトバンク（優先株式）",
+              "entry_date": "08/05",
+              "shares": 100,
+              "invested": 22034.220495055415,
+              "pnl_yen": 612.0,
+              "ret_pct": 2.78
             }
           ]
         },
-        "worst_month": 285200.3316426029,
-        "best_month": 316371.8851822108,
-        "avg_trades_per_month": 15.363636363636363,
-        "win_month_rate": 63.63636363636363,
-        "max_intra_month_dd_pct": -5.590972813514341
+        "worst_month": 294702.2675104628,
+        "best_month": 319745.638964082,
+        "avg_trades_per_month": 13.25,
+        "win_month_rate": 58.333333333333336,
+        "max_intra_month_dd_pct": -4.5905676522232195
       }
     },
     "layer1_holdout": {
@@ -1217,47 +1247,47 @@
       "span": "1w",
       "top": {
         "n_windows": 6,
-        "n_active_windows": 5,
-        "mean_end_capital": 302151.67574288516,
-        "median_end_capital": 299397.99347013066,
-        "worst_week": 297384.875,
-        "best_week": 314150.07325200335,
-        "active_mean_end_capital": 302582.0108914622,
-        "active_median_end_capital": 298795.9869402613,
-        "avg_trades_per_week": 1.3333333333333333,
-        "win_week_rate": 40.0,
+        "n_active_windows": 6,
+        "mean_end_capital": 300056.25779200095,
+        "median_end_capital": 300648.21698601637,
+        "worst_week": 286271.04703105753,
+        "best_week": 307404.0833018323,
+        "active_mean_end_capital": 300056.25779200095,
+        "active_median_end_capital": 300648.21698601637,
+        "avg_trades_per_week": 1.8333333333333333,
+        "win_week_rate": 66.66666666666666,
         "no_weekend_carry": true,
-        "unique_stocks_traded": 8,
-        "unique_trades_count": 8,
+        "unique_stocks_traded": 11,
+        "unique_trades_count": 11,
         "top_winners": [
           {
-            "code": "8388",
-            "name": "阿波銀行",
-            "pnl_yen": 14622.0,
-            "ret_pct": 8.12,
+            "code": "8628",
+            "name": "松井証券",
+            "pnl_yen": 7325.0,
+            "ret_pct": 6.62,
             "count": 1
           },
           {
-            "code": "6463",
-            "name": "ＴＰＲ",
-            "pnl_yen": 4924.0,
-            "ret_pct": 3.34,
+            "code": "2120",
+            "name": "ＬＩＦＵＬＬ",
+            "pnl_yen": 3528.0,
+            "ret_pct": 17.67,
             "count": 1
           },
           {
-            "code": "8410",
-            "name": "セブン銀行",
-            "pnl_yen": 223.0,
-            "ret_pct": 0.68,
+            "code": "1870",
+            "name": "矢作建設工業",
+            "pnl_yen": 3009.0,
+            "ret_pct": 1.52,
             "count": 1
           }
         ],
         "top_losers": [
           {
-            "code": "4812",
-            "name": "電通総研",
-            "pnl_yen": -2615.0,
-            "ret_pct": -0.91,
+            "code": "7279",
+            "name": "ハイレックスコーポレーション",
+            "pnl_yen": -13729.0,
+            "ret_pct": -5.26,
             "count": 1
           },
           {
@@ -1277,8 +1307,8 @@
         ],
         "latest_week_summary": {
           "period": "2026-09-14..2026-09-18",
-          "end_capital": 298796.0,
-          "pnl_yen": -1204.0,
+          "end_capital": 300040.0,
+          "pnl_yen": 40.0,
           "trades": [
             {
               "code": "8613",
@@ -1288,6 +1318,15 @@
               "invested": 128050.12757695062,
               "pnl_yen": -1204.0,
               "ret_pct": -0.94
+            },
+            {
+              "code": "8622",
+              "name": "水戸証券",
+              "entry_date": "09/18",
+              "shares": 100,
+              "invested": 90616.80735293523,
+              "pnl_yen": 1244.0,
+              "ret_pct": 1.37
             }
           ]
         }
@@ -1295,23 +1334,30 @@
       "base": {
         "n_windows": 6,
         "n_active_windows": 6,
-        "mean_end_capital": 296742.1681253083,
-        "median_end_capital": 295947.4991042922,
-        "worst_week": 291536.97002589656,
-        "best_week": 305598.40279169916,
-        "active_mean_end_capital": 296742.1681253083,
-        "active_median_end_capital": 295947.4991042922,
-        "avg_trades_per_week": 3.5,
-        "win_week_rate": 16.666666666666664,
+        "mean_end_capital": 301108.1160463426,
+        "median_end_capital": 299922.32942070195,
+        "worst_week": 297257.4840529839,
+        "best_week": 306563.2755919688,
+        "active_mean_end_capital": 301108.1160463426,
+        "active_median_end_capital": 299922.32942070195,
+        "avg_trades_per_week": 3.1666666666666665,
+        "win_week_rate": 50.0,
         "no_weekend_carry": true,
-        "unique_stocks_traded": 20,
-        "unique_trades_count": 21,
+        "unique_stocks_traded": 18,
+        "unique_trades_count": 19,
         "top_winners": [
           {
-            "code": "277A",
-            "name": "グロービング",
-            "pnl_yen": 4578.0,
-            "ret_pct": 2.43,
+            "code": "8628",
+            "name": "松井証券",
+            "pnl_yen": 7325.0,
+            "ret_pct": 6.62,
+            "count": 1
+          },
+          {
+            "code": "4579",
+            "name": "ラクオリア創薬",
+            "pnl_yen": 4164.0,
+            "ret_pct": 7.97,
             "count": 1
           },
           {
@@ -1320,23 +1366,9 @@
             "pnl_yen": 4139.0,
             "ret_pct": 3.11,
             "count": 2
-          },
-          {
-            "code": "1822",
-            "name": "大豊建設",
-            "pnl_yen": 3002.0,
-            "ret_pct": 3.86,
-            "count": 1
           }
         ],
         "top_losers": [
-          {
-            "code": "1436",
-            "name": "グリーンエナジー＆カンパニー",
-            "pnl_yen": -15026.0,
-            "ret_pct": -7.49,
-            "count": 1
-          },
           {
             "code": "2108",
             "name": "日本甜菜製糖",
@@ -1349,6 +1381,13 @@
             "name": "アサヒグループホールディングス",
             "pnl_yen": -4375.0,
             "ret_pct": -2.54,
+            "count": 1
+          },
+          {
+            "code": "2910",
+            "name": "ロック・フィールド",
+            "pnl_yen": -3446.0,
+            "ret_pct": -2.39,
             "count": 1
           }
         ],
@@ -1403,30 +1442,30 @@
       "top": {
         "n_windows": 10,
         "n_active_windows": 10,
-        "mean_end_capital": 311045.85047157074,
-        "median_end_capital": 310531.097972134,
-        "worst_week": 308815.38575200335,
-        "best_week": 314114.06751704967,
-        "active_mean_end_capital": 311045.85047157074,
-        "active_median_end_capital": 310531.097972134,
-        "avg_trades_per_week": 4.6,
-        "win_week_rate": 100.0,
+        "mean_end_capital": 297816.39083337254,
+        "median_end_capital": 294529.4307457338,
+        "worst_week": 292211.7119957338,
+        "best_week": 317851.0123296847,
+        "active_mean_end_capital": 297816.39083337254,
+        "active_median_end_capital": 294529.4307457338,
+        "avg_trades_per_week": 6.6,
+        "win_week_rate": 20.0,
         "no_weekend_carry": true,
-        "unique_stocks_traded": 11,
-        "unique_trades_count": 11,
+        "unique_stocks_traded": 14,
+        "unique_trades_count": 14,
         "top_winners": [
           {
-            "code": "8388",
-            "name": "阿波銀行",
-            "pnl_yen": 14622.0,
-            "ret_pct": 8.12,
+            "code": "3040",
+            "name": "ソリトンシステムズ",
+            "pnl_yen": 20786.0,
+            "ret_pct": 8.84,
             "count": 1
           },
           {
-            "code": "6463",
-            "name": "ＴＰＲ",
-            "pnl_yen": 4924.0,
-            "ret_pct": 3.34,
+            "code": "8628",
+            "name": "松井証券",
+            "pnl_yen": 7325.0,
+            "ret_pct": 6.62,
             "count": 1
           },
           {
@@ -1439,10 +1478,10 @@
         ],
         "top_losers": [
           {
-            "code": "4812",
-            "name": "電通総研",
-            "pnl_yen": -2615.0,
-            "ret_pct": -0.91,
+            "code": "7279",
+            "name": "ハイレックスコーポレーション",
+            "pnl_yen": -5387.0,
+            "ret_pct": -2.07,
             "count": 1
           },
           {
@@ -1462,8 +1501,8 @@
         ],
         "latest_week_summary": {
           "period": "2026-08-24..2026-09-18",
-          "end_capital": 310331.0,
-          "pnl_yen": 10331.0,
+          "end_capital": 294972.0,
+          "pnl_yen": -5028.0,
           "trades": [
             {
               "code": "8572",
@@ -1475,22 +1514,40 @@
               "ret_pct": -0.98
             },
             {
-              "code": "8388",
-              "name": "阿波銀行",
+              "code": "8766",
+              "name": "東京海上ホールディングス",
               "entry_date": "08/26",
               "shares": 100,
-              "invested": 179970.06178336142,
-              "pnl_yen": 14622.0,
-              "ret_pct": 8.12
+              "invested": 49894.3609786776,
+              "pnl_yen": 551.0,
+              "ret_pct": 1.1
             },
             {
-              "code": "4812",
-              "name": "電通総研",
+              "code": "8628",
+              "name": "松井証券",
+              "entry_date": "08/27",
+              "shares": 100,
+              "invested": 110693.90552231093,
+              "pnl_yen": 7325.0,
+              "ret_pct": 6.62
+            },
+            {
+              "code": "8174",
+              "name": "日本瓦斯",
               "entry_date": "08/31",
               "shares": 100,
-              "invested": 287358.75,
-              "pnl_yen": -2615.0,
-              "ret_pct": -0.91
+              "invested": 99207.3222144144,
+              "pnl_yen": 1256.0,
+              "ret_pct": 1.27
+            },
+            {
+              "code": "7279",
+              "name": "ハイレックスコーポレーション",
+              "entry_date": "09/07",
+              "shares": 100,
+              "invested": 260843.4807318801,
+              "pnl_yen": -13729.0,
+              "ret_pct": -5.26
             },
             {
               "code": "8613",
@@ -1500,30 +1557,46 @@
               "invested": 128050.12757695062,
               "pnl_yen": -1204.0,
               "ret_pct": -0.94
+            },
+            {
+              "code": "8622",
+              "name": "水戸証券",
+              "entry_date": "09/18",
+              "shares": 100,
+              "invested": 90616.80735293523,
+              "pnl_yen": 1244.0,
+              "ret_pct": 1.37
             }
           ]
         },
-        "worst_month": 308815.38575200335,
-        "best_month": 314114.06751704967,
-        "avg_trades_per_month": 4.6,
-        "win_month_rate": 100.0,
-        "max_intra_month_dd_pct": -1.3720848403541543
+        "worst_month": 292211.7119957338,
+        "best_month": 317851.0123296847,
+        "avg_trades_per_month": 6.6,
+        "win_month_rate": 20.0,
+        "max_intra_month_dd_pct": -4.997156137247972
       },
       "base": {
         "n_windows": 10,
         "n_active_windows": 10,
-        "mean_end_capital": 288531.3572507184,
-        "median_end_capital": 289636.15100929554,
-        "worst_week": 270129.9876703101,
-        "best_week": 299541.39940831455,
-        "active_mean_end_capital": 288531.3572507184,
-        "active_median_end_capital": 289636.15100929554,
-        "avg_trades_per_week": 14.6,
-        "win_week_rate": 0.0,
+        "mean_end_capital": 301762.6999785023,
+        "median_end_capital": 302593.4874538056,
+        "worst_week": 291287.6165488369,
+        "best_week": 309501.3457834621,
+        "active_mean_end_capital": 301762.6999785023,
+        "active_median_end_capital": 302593.4874538056,
+        "avg_trades_per_week": 13.7,
+        "win_week_rate": 60.0,
         "no_weekend_carry": true,
-        "unique_stocks_traded": 33,
-        "unique_trades_count": 34,
+        "unique_stocks_traded": 30,
+        "unique_trades_count": 31,
         "top_winners": [
+          {
+            "code": "2124",
+            "name": "ジェイエイシーリクルートメント",
+            "pnl_yen": 9851.0,
+            "ret_pct": 10.42,
+            "count": 1
+          },
           {
             "code": "3076",
             "name": "あい　ホールディングス",
@@ -1532,28 +1605,14 @@
             "count": 1
           },
           {
-            "code": "1433",
-            "name": "ベステラ",
-            "pnl_yen": 5499.0,
-            "ret_pct": 4.67,
-            "count": 1
-          },
-          {
-            "code": "277A",
-            "name": "グロービング",
-            "pnl_yen": 4578.0,
-            "ret_pct": 2.43,
+            "code": "8628",
+            "name": "松井証券",
+            "pnl_yen": 7325.0,
+            "ret_pct": 6.62,
             "count": 1
           }
         ],
         "top_losers": [
-          {
-            "code": "1436",
-            "name": "グリーンエナジー＆カンパニー",
-            "pnl_yen": -15026.0,
-            "ret_pct": -7.49,
-            "count": 1
-          },
           {
             "code": "2108",
             "name": "日本甜菜製糖",
@@ -1562,17 +1621,24 @@
             "count": 1
           },
           {
-            "code": "147A",
-            "name": "ソラコム",
-            "pnl_yen": -6788.0,
-            "ret_pct": -6.04,
+            "code": "1414",
+            "name": "ショーボンドホールディングス",
+            "pnl_yen": -5472.0,
+            "ret_pct": -4.16,
+            "count": 1
+          },
+          {
+            "code": "2502",
+            "name": "アサヒグループホールディングス",
+            "pnl_yen": -4375.0,
+            "ret_pct": -2.54,
             "count": 1
           }
         ],
         "latest_week_summary": {
           "period": "2026-08-24..2026-09-18",
-          "end_capital": 296574.0,
-          "pnl_yen": -3426.0,
+          "end_capital": 299321.0,
+          "pnl_yen": -679.0,
           "trades": [
             {
               "code": "2910",
@@ -1648,11 +1714,11 @@
             }
           ]
         },
-        "worst_month": 270129.9876703101,
-        "best_month": 299541.39940831455,
-        "avg_trades_per_month": 14.6,
-        "win_month_rate": 0.0,
-        "max_intra_month_dd_pct": -9.956670776563309
+        "worst_month": 291287.6165488369,
+        "best_month": 309501.3457834621,
+        "avg_trades_per_month": 13.7,
+        "win_month_rate": 60.0,
+        "max_intra_month_dd_pct": -2.9071169999282347
       }
     },
     "layer2_intraday": {
@@ -1660,17 +1726,17 @@
       "span": "1w",
       "top": {
         "n_windows": 10,
-        "n_active_windows": 9,
-        "mean_end_capital": 299800.1520111084,
-        "median_end_capital": 300082.260055542,
+        "n_active_windows": 7,
+        "mean_end_capital": 300178.7770111084,
+        "median_end_capital": 300000.0,
         "worst_week": 297765.5,
-        "best_week": 303354.625,
-        "active_mean_end_capital": 299777.94667900936,
+        "best_week": 302151.625,
+        "active_mean_end_capital": 300255.3957301549,
         "active_median_end_capital": 300164.520111084,
-        "win_week_rate": 55.55555555555556,
-        "avg_trades_per_week": 2.6,
-        "unique_stocks_traded": 8,
-        "unique_trades_count": 8,
+        "win_week_rate": 57.14285714285714,
+        "avg_trades_per_week": 2.1,
+        "unique_stocks_traded": 7,
+        "unique_trades_count": 7,
         "top_winners": [
           {
             "code": "9934",
@@ -1710,10 +1776,10 @@
             "count": 1
           },
           {
-            "code": "166A",
-            "name": "タスキホールディングス",
-            "pnl_yen": -1960.0,
-            "ret_pct": -1.88,
+            "code": "9009",
+            "name": "京成電鉄",
+            "pnl_yen": -1198.0,
+            "ret_pct": -0.75,
             "count": 1
           }
         ],
@@ -1899,17 +1965,17 @@
         "span_days": 14,
         "n_windows": 1,
         "n_active_windows": 1,
-        "mean_end_capital": 296188.447555542,
-        "median_end_capital": 296188.447555542,
-        "worst_month": 296188.447555542,
-        "best_month": 296188.447555542,
-        "active_mean_end_capital": 296188.447555542,
-        "active_median_end_capital": 296188.447555542,
+        "mean_end_capital": 296945.697555542,
+        "median_end_capital": 296945.697555542,
+        "worst_month": 296945.697555542,
+        "best_month": 296945.697555542,
+        "active_mean_end_capital": 296945.697555542,
+        "active_median_end_capital": 296945.697555542,
         "win_month_rate": 0.0,
-        "max_intra_month_dd_pct": -1.3982500000000009,
-        "avg_trades_per_month": 8.0,
-        "unique_stocks_traded": 8,
-        "unique_trades_count": 8,
+        "max_intra_month_dd_pct": -1.144333333333336,
+        "avg_trades_per_month": 7.0,
+        "unique_stocks_traded": 7,
+        "unique_trades_count": 7,
         "top_winners": [
           {
             "code": "9934",
@@ -1949,18 +2015,18 @@
             "count": 1
           },
           {
-            "code": "166A",
-            "name": "タスキホールディングス",
-            "pnl_yen": -1960.0,
-            "ret_pct": -1.88,
+            "code": "9009",
+            "name": "京成電鉄",
+            "pnl_yen": -1198.0,
+            "ret_pct": -0.75,
             "count": 1
           }
         ],
         "latest_month_summary": {
           "period": "2026-11-17..2026-12-07",
-          "end_capital": 296188.0,
-          "pnl_yen": -3812.0,
-          "max_dd_pct": -1.4,
+          "end_capital": 296946.0,
+          "pnl_yen": -3054.0,
+          "max_dd_pct": -1.14,
           "trades": [
             {
               "code": "7283",
@@ -1972,22 +2038,13 @@
               "ret_pct": -1.05
             },
             {
-              "code": "166A",
-              "name": "タスキホールディングス",
-              "entry_date": "11/26 10:20",
-              "shares": 100,
-              "invested": 104100.0,
-              "pnl_yen": -1960.0,
-              "ret_pct": -1.88
-            },
-            {
               "code": "9009",
               "name": "京成電鉄",
-              "entry_date": "11/30 09:50",
+              "entry_date": "11/30 10:40",
               "shares": 100,
-              "invested": 158200.0,
-              "pnl_yen": 4.0,
-              "ret_pct": 0.0
+              "invested": 159400.0,
+              "pnl_yen": -1198.0,
+              "ret_pct": -0.75
             },
             {
               "code": "9934",
@@ -2182,7 +2239,7 @@
     }
   },
   "hpo_grid": {
-    "updated_at": "2026-12-11T19:31:39+09:00",
+    "updated_at": "2026-12-11T21:17:35+09:00",
     "holdout_sealed": true,
     "blocks": [
       {
@@ -18586,6 +18643,1898 @@
             "is_selected": false
           }
         ]
+      },
+      {
+        "iteration": 13,
+        "layer": "layer1",
+        "block_id": "Block9A",
+        "block_name": "Iter 13 / Block 9A: 拡充6-Fold(2024-10〜2026-08) 新因果特徴量5セット×異種7アンサンブル (35点)",
+        "holdout_sealed": true,
+        "seeds": [
+          42,
+          102,
+          202
+        ],
+        "n_trials": 35,
+        "n_monotonic_pass": 35,
+        "n_neighborhood_stable": 18,
+        "selected_params": {
+          "feature_set": "F6_Pruned33",
+          "ensemble_5eq": [
+            "M01_LGBM_L1",
+            "M02_CatBoost_Huber",
+            "M03_XGB_PseudoHuber",
+            "M09_LGBM_VolHuber",
+            "M10_Huber_RG"
+          ],
+          "gamma": 0.15
+        },
+        "trials": [
+          {
+            "params": {
+              "feature_set": "F6_Pruned33",
+              "ensemble": "H5_Eq_+LGBVol+HRG_G15"
+            },
+            "pooled_rank_ic": 0.1244,
+            "mean_fold_ic": 0.0803,
+            "top_n": 524,
+            "top_win_rate": 60.88,
+            "top_pf": 2.133,
+            "top_net_ret": 1.188,
+            "top_ex_n225": 1.392,
+            "port_sharpe": 4.796,
+            "port_max_dd": -0.62,
+            "monotonic": true,
+            "sim_300k_mean": 301145.0,
+            "sim_300k_1m_mean": 298954.0,
+            "sim_300k_1m_dd": -5.28,
+            "robust_score": 4.748,
+            "is_selected": true
+          },
+          {
+            "params": {
+              "feature_set": "F7_LiveBest39",
+              "ensemble": "H4_Eq_+HuberRG_G15"
+            },
+            "pooled_rank_ic": 0.1227,
+            "mean_fold_ic": 0.0836,
+            "top_n": 503,
+            "top_win_rate": 59.44,
+            "top_pf": 1.94,
+            "top_net_ret": 1.049,
+            "top_ex_n225": 1.296,
+            "port_sharpe": 4.724,
+            "port_max_dd": -0.63,
+            "monotonic": true,
+            "sim_300k_mean": 301921.0,
+            "sim_300k_1m_mean": 299093.0,
+            "sim_300k_1m_dd": -5.28,
+            "robust_score": 4.711,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F5_All46",
+              "ensemble": "H5_Eq_+LGBVol+HRG_G15"
+            },
+            "pooled_rank_ic": 0.1221,
+            "mean_fold_ic": 0.0918,
+            "top_n": 525,
+            "top_win_rate": 59.24,
+            "top_pf": 1.899,
+            "top_net_ret": 1.017,
+            "top_ex_n225": 1.245,
+            "port_sharpe": 4.584,
+            "port_max_dd": -1.02,
+            "monotonic": true,
+            "sim_300k_mean": 301397.0,
+            "sim_300k_1m_mean": 298407.0,
+            "sim_300k_1m_dd": -4.95,
+            "robust_score": 4.6018,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F5_All46",
+              "ensemble": "H4_Eq_+HuberRG_G15"
+            },
+            "pooled_rank_ic": 0.1206,
+            "mean_fold_ic": 0.0891,
+            "top_n": 498,
+            "top_win_rate": 58.43,
+            "top_pf": 1.862,
+            "top_net_ret": 0.975,
+            "top_ex_n225": 1.223,
+            "port_sharpe": 4.484,
+            "port_max_dd": -1.02,
+            "monotonic": true,
+            "sim_300k_mean": 301296.0,
+            "sim_300k_1m_mean": 298862.0,
+            "sim_300k_1m_dd": -4.95,
+            "robust_score": 4.5575,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F7_LiveBest39",
+              "ensemble": "H5_Eq_+LGBVol+HRG_G15"
+            },
+            "pooled_rank_ic": 0.1218,
+            "mean_fold_ic": 0.0853,
+            "top_n": 529,
+            "top_win_rate": 60.11,
+            "top_pf": 1.999,
+            "top_net_ret": 1.096,
+            "top_ex_n225": 1.298,
+            "port_sharpe": 4.437,
+            "port_max_dd": -0.65,
+            "monotonic": true,
+            "sim_300k_mean": 301065.0,
+            "sim_300k_1m_mean": 297250.0,
+            "sim_300k_1m_dd": -5.28,
+            "robust_score": 4.4759,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F7_LiveBest39",
+              "ensemble": "H4_W_30_30_25_15HRG_G15"
+            },
+            "pooled_rank_ic": 0.1181,
+            "mean_fold_ic": 0.0847,
+            "top_n": 540,
+            "top_win_rate": 60.19,
+            "top_pf": 1.983,
+            "top_net_ret": 1.062,
+            "top_ex_n225": 1.204,
+            "port_sharpe": 4.45,
+            "port_max_dd": -0.64,
+            "monotonic": true,
+            "sim_300k_mean": 301402.0,
+            "sim_300k_1m_mean": 298095.0,
+            "sim_300k_1m_dd": -5.28,
+            "robust_score": 4.3426,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F6_Pruned33",
+              "ensemble": "H4_W_30_30_25_15HRG_G15"
+            },
+            "pooled_rank_ic": 0.1203,
+            "mean_fold_ic": 0.0807,
+            "top_n": 533,
+            "top_win_rate": 60.41,
+            "top_pf": 2.031,
+            "top_net_ret": 1.101,
+            "top_ex_n225": 1.234,
+            "port_sharpe": 4.35,
+            "port_max_dd": -0.75,
+            "monotonic": true,
+            "sim_300k_mean": 301370.0,
+            "sim_300k_1m_mean": 297900.0,
+            "sim_300k_1m_dd": -6.12,
+            "robust_score": 4.2456,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F7_LiveBest39",
+              "ensemble": "H5_Eq_+CBVol+HRG_G15"
+            },
+            "pooled_rank_ic": 0.1236,
+            "mean_fold_ic": 0.0862,
+            "top_n": 510,
+            "top_win_rate": 59.41,
+            "top_pf": 1.935,
+            "top_net_ret": 1.036,
+            "top_ex_n225": 1.241,
+            "port_sharpe": 4.232,
+            "port_max_dd": -0.66,
+            "monotonic": true,
+            "sim_300k_mean": 300902.0,
+            "sim_300k_1m_mean": 297422.0,
+            "sim_300k_1m_dd": -5.28,
+            "robust_score": 4.2382,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F0_Base28",
+              "ensemble": "H5_Eq_+LGBVol+HRG_G15"
+            },
+            "pooled_rank_ic": 0.1277,
+            "mean_fold_ic": 0.0803,
+            "top_n": 537,
+            "top_win_rate": 59.4,
+            "top_pf": 1.999,
+            "top_net_ret": 1.067,
+            "top_ex_n225": 1.265,
+            "port_sharpe": 4.051,
+            "port_max_dd": -1.31,
+            "monotonic": true,
+            "sim_300k_mean": 300448.0,
+            "sim_300k_1m_mean": 296131.0,
+            "sim_300k_1m_dd": -6.12,
+            "robust_score": 4.157,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F1_GrpA35",
+              "ensemble": "H4_Eq_+HuberRG_G15"
+            },
+            "pooled_rank_ic": 0.1328,
+            "mean_fold_ic": 0.0897,
+            "top_n": 525,
+            "top_win_rate": 59.24,
+            "top_pf": 1.983,
+            "top_net_ret": 1.056,
+            "top_ex_n225": 1.273,
+            "port_sharpe": 4.289,
+            "port_max_dd": -0.6,
+            "monotonic": true,
+            "sim_300k_mean": 299897.0,
+            "sim_300k_1m_mean": 295211.0,
+            "sim_300k_1m_dd": -5.28,
+            "robust_score": 4.1121,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F6_Pruned33",
+              "ensemble": "H4_Eq_+HuberRG_G15"
+            },
+            "pooled_rank_ic": 0.1258,
+            "mean_fold_ic": 0.079,
+            "top_n": 501,
+            "top_win_rate": 60.08,
+            "top_pf": 2.004,
+            "top_net_ret": 1.088,
+            "top_ex_n225": 1.251,
+            "port_sharpe": 5.012,
+            "port_max_dd": -0.61,
+            "monotonic": true,
+            "sim_300k_mean": 300738.0,
+            "sim_300k_1m_mean": 298104.0,
+            "sim_300k_1m_dd": -7.78,
+            "robust_score": 4.1,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F1_GrpA35",
+              "ensemble": "H5_Eq_+CBVol+HRG_G15"
+            },
+            "pooled_rank_ic": 0.1311,
+            "mean_fold_ic": 0.0907,
+            "top_n": 528,
+            "top_win_rate": 58.52,
+            "top_pf": 1.889,
+            "top_net_ret": 0.983,
+            "top_ex_n225": 1.189,
+            "port_sharpe": 3.957,
+            "port_max_dd": -0.91,
+            "monotonic": true,
+            "sim_300k_mean": 300314.0,
+            "sim_300k_1m_mean": 296325.0,
+            "sim_300k_1m_dd": -5.28,
+            "robust_score": 4.0694,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F0_Base28",
+              "ensemble": "H5_Eq_+CBVol+HRG_G15"
+            },
+            "pooled_rank_ic": 0.1283,
+            "mean_fold_ic": 0.0815,
+            "top_n": 538,
+            "top_win_rate": 60.22,
+            "top_pf": 2.051,
+            "top_net_ret": 1.104,
+            "top_ex_n225": 1.315,
+            "port_sharpe": 4.247,
+            "port_max_dd": -1.31,
+            "monotonic": true,
+            "sim_300k_mean": 300172.0,
+            "sim_300k_1m_mean": 295587.0,
+            "sim_300k_1m_dd": -6.12,
+            "robust_score": 4.0443,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F1_GrpA35",
+              "ensemble": "H4_W_30_30_25_15HRG_G15"
+            },
+            "pooled_rank_ic": 0.1287,
+            "mean_fold_ic": 0.0918,
+            "top_n": 546,
+            "top_win_rate": 59.71,
+            "top_pf": 2.006,
+            "top_net_ret": 1.073,
+            "top_ex_n225": 1.181,
+            "port_sharpe": 4.281,
+            "port_max_dd": -0.78,
+            "monotonic": true,
+            "sim_300k_mean": 300601.0,
+            "sim_300k_1m_mean": 295669.0,
+            "sim_300k_1m_dd": -6.12,
+            "robust_score": 4.0287,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F5_All46",
+              "ensemble": "H5_Eq_+CBVol+HRG_G15"
+            },
+            "pooled_rank_ic": 0.1233,
+            "mean_fold_ic": 0.092,
+            "top_n": 500,
+            "top_win_rate": 58.4,
+            "top_pf": 1.772,
+            "top_net_ret": 0.9,
+            "top_ex_n225": 1.148,
+            "port_sharpe": 4.282,
+            "port_max_dd": -0.95,
+            "monotonic": true,
+            "sim_300k_mean": 300677.0,
+            "sim_300k_1m_mean": 296860.0,
+            "sim_300k_1m_dd": -5.28,
+            "robust_score": 3.9883,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F5_All46",
+              "ensemble": "H4_W_30_30_25_15HRG_G15"
+            },
+            "pooled_rank_ic": 0.1181,
+            "mean_fold_ic": 0.0896,
+            "top_n": 513,
+            "top_win_rate": 58.67,
+            "top_pf": 1.817,
+            "top_net_ret": 0.957,
+            "top_ex_n225": 1.17,
+            "port_sharpe": 4.249,
+            "port_max_dd": -1.05,
+            "monotonic": true,
+            "sim_300k_mean": 301116.0,
+            "sim_300k_1m_mean": 296087.0,
+            "sim_300k_1m_dd": -6.12,
+            "robust_score": 3.9411,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F0_Base28",
+              "ensemble": "H4_W_30_30_25_15HRG_G15"
+            },
+            "pooled_rank_ic": 0.1246,
+            "mean_fold_ic": 0.0825,
+            "top_n": 543,
+            "top_win_rate": 59.48,
+            "top_pf": 1.996,
+            "top_net_ret": 1.052,
+            "top_ex_n225": 1.195,
+            "port_sharpe": 3.819,
+            "port_max_dd": -1.31,
+            "monotonic": true,
+            "sim_300k_mean": 300104.0,
+            "sim_300k_1m_mean": 295063.0,
+            "sim_300k_1m_dd": -6.12,
+            "robust_score": 3.7812,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F6_Pruned33",
+              "ensemble": "H5_Eq_+CBVol+HRG_G15"
+            },
+            "pooled_rank_ic": 0.1255,
+            "mean_fold_ic": 0.0813,
+            "top_n": 509,
+            "top_win_rate": 60.12,
+            "top_pf": 2.03,
+            "top_net_ret": 1.1,
+            "top_ex_n225": 1.34,
+            "port_sharpe": 4.225,
+            "port_max_dd": -0.76,
+            "monotonic": true,
+            "sim_300k_mean": 299806.0,
+            "sim_300k_1m_mean": 294567.0,
+            "sim_300k_1m_dd": -8.03,
+            "robust_score": 3.5813,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F6_Pruned33",
+              "ensemble": "H3_Eq_G15"
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.59,
+            "top_pf": 1.562,
+            "top_net_ret": 0.69,
+            "top_ex_n225": 0.716,
+            "port_sharpe": 3.865,
+            "port_max_dd": -1.7,
+            "monotonic": true,
+            "sim_300k_mean": 301031.0,
+            "sim_300k_1m_mean": 297984.0,
+            "sim_300k_1m_dd": -4.95,
+            "robust_score": 3.319,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F7_LiveBest39",
+              "ensemble": "H3_Eq_G15"
+            },
+            "pooled_rank_ic": 0.0977,
+            "mean_fold_ic": 0.0859,
+            "top_n": 668,
+            "top_win_rate": 57.49,
+            "top_pf": 1.665,
+            "top_net_ret": 0.782,
+            "top_ex_n225": 0.817,
+            "port_sharpe": 3.968,
+            "port_max_dd": -1.21,
+            "monotonic": true,
+            "sim_300k_mean": 301527.0,
+            "sim_300k_1m_mean": 297114.0,
+            "sim_300k_1m_dd": -6.12,
+            "robust_score": 3.2575,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F5_All46",
+              "ensemble": "H3_Eq_G15"
+            },
+            "pooled_rank_ic": 0.1022,
+            "mean_fold_ic": 0.0904,
+            "top_n": 627,
+            "top_win_rate": 57.42,
+            "top_pf": 1.694,
+            "top_net_ret": 0.825,
+            "top_ex_n225": 0.884,
+            "port_sharpe": 4.498,
+            "port_max_dd": -0.82,
+            "monotonic": true,
+            "sim_300k_mean": 300688.0,
+            "sim_300k_1m_mean": 294700.0,
+            "sim_300k_1m_dd": -6.12,
+            "robust_score": 3.1402,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F5_All46",
+              "ensemble": "H4_Eq_+CBVol_G15"
+            },
+            "pooled_rank_ic": 0.1067,
+            "mean_fold_ic": 0.093,
+            "top_n": 623,
+            "top_win_rate": 56.82,
+            "top_pf": 1.638,
+            "top_net_ret": 0.762,
+            "top_ex_n225": 0.915,
+            "port_sharpe": 4.297,
+            "port_max_dd": -0.84,
+            "monotonic": true,
+            "sim_300k_mean": 300104.0,
+            "sim_300k_1m_mean": 294627.0,
+            "sim_300k_1m_dd": -6.12,
+            "robust_score": 3.0847,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F6_Pruned33",
+              "ensemble": "H4_Eq_+CBVol_G15"
+            },
+            "pooled_rank_ic": 0.0999,
+            "mean_fold_ic": 0.0846,
+            "top_n": 683,
+            "top_win_rate": 56.08,
+            "top_pf": 1.521,
+            "top_net_ret": 0.64,
+            "top_ex_n225": 0.711,
+            "port_sharpe": 3.418,
+            "port_max_dd": -1.8,
+            "monotonic": true,
+            "sim_300k_mean": 300018.0,
+            "sim_300k_1m_mean": 296075.0,
+            "sim_300k_1m_dd": -4.95,
+            "robust_score": 2.9764,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F7_LiveBest39",
+              "ensemble": "H4_Eq_+CBVol_G15"
+            },
+            "pooled_rank_ic": 0.1009,
+            "mean_fold_ic": 0.088,
+            "top_n": 669,
+            "top_win_rate": 56.2,
+            "top_pf": 1.571,
+            "top_net_ret": 0.685,
+            "top_ex_n225": 0.758,
+            "port_sharpe": 3.645,
+            "port_max_dd": -1.3,
+            "monotonic": true,
+            "sim_300k_mean": 300701.0,
+            "sim_300k_1m_mean": 295458.0,
+            "sim_300k_1m_dd": -6.12,
+            "robust_score": 2.9017,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F1_GrpA35",
+              "ensemble": "H4_Eq_+LGBVol_G15"
+            },
+            "pooled_rank_ic": 0.1048,
+            "mean_fold_ic": 0.092,
+            "top_n": 729,
+            "top_win_rate": 56.24,
+            "top_pf": 1.576,
+            "top_net_ret": 0.696,
+            "top_ex_n225": 0.746,
+            "port_sharpe": 3.85,
+            "port_max_dd": -1.26,
+            "monotonic": true,
+            "sim_300k_mean": 300359.0,
+            "sim_300k_1m_mean": 294610.0,
+            "sim_300k_1m_dd": -6.12,
+            "robust_score": 2.8741,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F5_All46",
+              "ensemble": "H4_Eq_+LGBVol_G15"
+            },
+            "pooled_rank_ic": 0.1034,
+            "mean_fold_ic": 0.092,
+            "top_n": 663,
+            "top_win_rate": 56.11,
+            "top_pf": 1.594,
+            "top_net_ret": 0.722,
+            "top_ex_n225": 0.817,
+            "port_sharpe": 4.226,
+            "port_max_dd": -1.07,
+            "monotonic": true,
+            "sim_300k_mean": 300430.0,
+            "sim_300k_1m_mean": 294056.0,
+            "sim_300k_1m_dd": -6.69,
+            "robust_score": 2.8204,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F1_GrpA35",
+              "ensemble": "H4_Eq_+CBVol_G15"
+            },
+            "pooled_rank_ic": 0.107,
+            "mean_fold_ic": 0.0929,
+            "top_n": 692,
+            "top_win_rate": 56.07,
+            "top_pf": 1.568,
+            "top_net_ret": 0.696,
+            "top_ex_n225": 0.748,
+            "port_sharpe": 3.955,
+            "port_max_dd": -1.34,
+            "monotonic": true,
+            "sim_300k_mean": 300131.0,
+            "sim_300k_1m_mean": 293667.0,
+            "sim_300k_1m_dd": -6.12,
+            "robust_score": 2.7898,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F6_Pruned33",
+              "ensemble": "H4_Eq_+LGBVol_G15"
+            },
+            "pooled_rank_ic": 0.0966,
+            "mean_fold_ic": 0.0827,
+            "top_n": 708,
+            "top_win_rate": 55.51,
+            "top_pf": 1.529,
+            "top_net_ret": 0.646,
+            "top_ex_n225": 0.675,
+            "port_sharpe": 3.609,
+            "port_max_dd": -1.99,
+            "monotonic": true,
+            "sim_300k_mean": 300709.0,
+            "sim_300k_1m_mean": 295735.0,
+            "sim_300k_1m_dd": -6.12,
+            "robust_score": 2.7815,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F1_GrpA35",
+              "ensemble": "H3_Eq_G15"
+            },
+            "pooled_rank_ic": 0.1074,
+            "mean_fold_ic": 0.0928,
+            "top_n": 674,
+            "top_win_rate": 56.68,
+            "top_pf": 1.643,
+            "top_net_ret": 0.766,
+            "top_ex_n225": 0.76,
+            "port_sharpe": 4.048,
+            "port_max_dd": -1.63,
+            "monotonic": true,
+            "sim_300k_mean": 299624.0,
+            "sim_300k_1m_mean": 292658.0,
+            "sim_300k_1m_dd": -6.12,
+            "robust_score": 2.7445,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F7_LiveBest39",
+              "ensemble": "H4_Eq_+LGBVol_G15"
+            },
+            "pooled_rank_ic": 0.0969,
+            "mean_fold_ic": 0.0865,
+            "top_n": 700,
+            "top_win_rate": 56.0,
+            "top_pf": 1.522,
+            "top_net_ret": 0.646,
+            "top_ex_n225": 0.702,
+            "port_sharpe": 3.257,
+            "port_max_dd": -1.63,
+            "monotonic": true,
+            "sim_300k_mean": 300639.0,
+            "sim_300k_1m_mean": 295262.0,
+            "sim_300k_1m_dd": -6.12,
+            "robust_score": 2.7015,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F0_Base28",
+              "ensemble": "H4_Eq_+HuberRG_G15"
+            },
+            "pooled_rank_ic": 0.1308,
+            "mean_fold_ic": 0.0799,
+            "top_n": 519,
+            "top_win_rate": 60.31,
+            "top_pf": 2.093,
+            "top_net_ret": 1.13,
+            "top_ex_n225": 1.344,
+            "port_sharpe": 4.093,
+            "port_max_dd": -1.16,
+            "monotonic": true,
+            "sim_300k_mean": 299171.0,
+            "sim_300k_1m_mean": 288264.0,
+            "sim_300k_1m_dd": -9.66,
+            "robust_score": 2.6986,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F1_GrpA35",
+              "ensemble": "H5_Eq_+LGBVol+HRG_G15"
+            },
+            "pooled_rank_ic": 0.1308,
+            "mean_fold_ic": 0.0905,
+            "top_n": 545,
+            "top_win_rate": 58.72,
+            "top_pf": 1.87,
+            "top_net_ret": 0.962,
+            "top_ex_n225": 1.166,
+            "port_sharpe": 3.89,
+            "port_max_dd": -1.16,
+            "monotonic": true,
+            "sim_300k_mean": 300294.0,
+            "sim_300k_1m_mean": 289340.0,
+            "sim_300k_1m_dd": -9.66,
+            "robust_score": 2.601,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F0_Base28",
+              "ensemble": "H4_Eq_+CBVol_G15"
+            },
+            "pooled_rank_ic": 0.1016,
+            "mean_fold_ic": 0.0857,
+            "top_n": 711,
+            "top_win_rate": 55.27,
+            "top_pf": 1.493,
+            "top_net_ret": 0.605,
+            "top_ex_n225": 0.641,
+            "port_sharpe": 3.285,
+            "port_max_dd": -1.98,
+            "monotonic": true,
+            "sim_300k_mean": 299518.0,
+            "sim_300k_1m_mean": 292581.0,
+            "sim_300k_1m_dd": -6.12,
+            "robust_score": 2.3307,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F0_Base28",
+              "ensemble": "H4_Eq_+LGBVol_G15"
+            },
+            "pooled_rank_ic": 0.0982,
+            "mean_fold_ic": 0.084,
+            "top_n": 758,
+            "top_win_rate": 54.22,
+            "top_pf": 1.473,
+            "top_net_ret": 0.58,
+            "top_ex_n225": 0.587,
+            "port_sharpe": 3.084,
+            "port_max_dd": -2.19,
+            "monotonic": true,
+            "sim_300k_mean": 299700.0,
+            "sim_300k_1m_mean": 292422.0,
+            "sim_300k_1m_dd": -6.12,
+            "robust_score": 2.2095,
+            "is_selected": false
+          },
+          {
+            "params": {
+              "feature_set": "F0_Base28",
+              "ensemble": "H3_Eq_G15"
+            },
+            "pooled_rank_ic": 0.1011,
+            "mean_fold_ic": 0.0849,
+            "top_n": 716,
+            "top_win_rate": 54.33,
+            "top_pf": 1.448,
+            "top_net_ret": 0.562,
+            "top_ex_n225": 0.517,
+            "port_sharpe": 3.129,
+            "port_max_dd": -2.17,
+            "monotonic": true,
+            "sim_300k_mean": 299483.0,
+            "sim_300k_1m_mean": 292341.0,
+            "sim_300k_1m_dd": -6.12,
+            "robust_score": 2.1705,
+            "is_selected": false
+          }
+        ]
+      },
+      {
+        "iteration": 13,
+        "layer": "layer1",
+        "block_id": "Block9B",
+        "block_name": "Iter 13 / Block 9B: Layer 3 動的ポートフォリオ制御 (セクター上限×逆ATR優先×週末管理 27点)",
+        "holdout_sealed": true,
+        "seeds": [
+          42,
+          102,
+          202
+        ],
+        "n_trials": 27,
+        "n_monotonic_pass": 27,
+        "n_neighborhood_stable": 27,
+        "selected_params": {
+          "rank_mode": "score_div_atr",
+          "max_atr_pct": 0.032,
+          "max_per_sector": null
+        },
+        "trials": [
+          {
+            "grid_coord": [
+              2,
+              1,
+              2
+            ],
+            "name": "L3_sec1_score_div_atr_tp_atr40",
+            "params": {
+              "max_per_sector": 1,
+              "rank_mode": "score_div_atr",
+              "late_week_ctrl": "tp_atr40",
+              "late_week_sl_mult": null,
+              "tp_atr_mult": 4.0
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.74,
+            "top_pf": 1.554,
+            "top_net_ret": 0.678,
+            "top_ex_n225": 0.704,
+            "port_sharpe": 4.01,
+            "port_max_dd": -1.49,
+            "monotonic": true,
+            "sim_300k_mean": 303249.0,
+            "sim_300k_worst": 292062.0,
+            "sim_300k_win_wk": 52.4,
+            "sim_300k_1m_mean": 303026.0,
+            "sim_300k_1m_med": 295055.0,
+            "sim_300k_1m_win": 41.7,
+            "sim_300k_1m_dd": -4.91,
+            "score": 4.0197,
+            "neighborhood": {
+              "n_neighbors": 4,
+              "n_mono": 4,
+              "nb_mean_1m": 301884.0,
+              "nb_mean_score": 3.77,
+              "robust_score": 3.9325,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              0,
+              2,
+              0
+            ],
+            "name": "L3_secNone_score_x_liq_none",
+            "params": {
+              "max_per_sector": null,
+              "rank_mode": "score_x_liq",
+              "late_week_ctrl": "none",
+              "late_week_sl_mult": null,
+              "tp_atr_mult": null
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.59,
+            "top_pf": 1.562,
+            "top_net_ret": 0.69,
+            "top_ex_n225": 0.716,
+            "port_sharpe": 3.865,
+            "port_max_dd": -1.7,
+            "monotonic": true,
+            "sim_300k_mean": 302336.0,
+            "sim_300k_worst": 290954.0,
+            "sim_300k_win_wk": 57.1,
+            "sim_300k_1m_mean": 303153.0,
+            "sim_300k_1m_med": 300819.0,
+            "sim_300k_1m_win": 50.0,
+            "sim_300k_1m_dd": -5.52,
+            "score": 3.88,
+            "neighborhood": {
+              "n_neighbors": 3,
+              "n_mono": 3,
+              "nb_mean_1m": 302288.0,
+              "nb_mean_score": 3.81,
+              "robust_score": 3.8555,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              0,
+              2,
+              2
+            ],
+            "name": "L3_secNone_score_x_liq_tp_atr40",
+            "params": {
+              "max_per_sector": null,
+              "rank_mode": "score_x_liq",
+              "late_week_ctrl": "tp_atr40",
+              "late_week_sl_mult": null,
+              "tp_atr_mult": 4.0
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.74,
+            "top_pf": 1.554,
+            "top_net_ret": 0.678,
+            "top_ex_n225": 0.704,
+            "port_sharpe": 3.749,
+            "port_max_dd": -1.56,
+            "monotonic": true,
+            "sim_300k_mean": 302336.0,
+            "sim_300k_worst": 290954.0,
+            "sim_300k_win_wk": 57.1,
+            "sim_300k_1m_mean": 303153.0,
+            "sim_300k_1m_med": 300819.0,
+            "sim_300k_1m_win": 50.0,
+            "sim_300k_1m_dd": -5.52,
+            "score": 3.8504,
+            "neighborhood": {
+              "n_neighbors": 3,
+              "n_mono": 3,
+              "nb_mean_1m": 302806.0,
+              "nb_mean_score": 3.863,
+              "robust_score": 3.8549,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              0,
+              2,
+              1
+            ],
+            "name": "L3_secNone_score_x_liq_late_sl14",
+            "params": {
+              "max_per_sector": null,
+              "rank_mode": "score_x_liq",
+              "late_week_ctrl": "late_sl14",
+              "late_week_sl_mult": 1.4,
+              "tp_atr_mult": null
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.15,
+            "top_pf": 1.527,
+            "top_net_ret": 0.654,
+            "top_ex_n225": 0.68,
+            "port_sharpe": 3.833,
+            "port_max_dd": -1.87,
+            "monotonic": true,
+            "sim_300k_mean": 302360.0,
+            "sim_300k_worst": 291311.0,
+            "sim_300k_win_wk": 57.1,
+            "sim_300k_1m_mean": 303316.0,
+            "sim_300k_1m_med": 300819.0,
+            "sim_300k_1m_win": 50.0,
+            "sim_300k_1m_dd": -5.33,
+            "score": 3.8729,
+            "neighborhood": {
+              "n_neighbors": 4,
+              "n_mono": 4,
+              "nb_mean_1m": 302524.0,
+              "nb_mean_score": 3.808,
+              "robust_score": 3.8502,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              1,
+              2,
+              0
+            ],
+            "name": "L3_sec2_score_x_liq_none",
+            "params": {
+              "max_per_sector": 2,
+              "rank_mode": "score_x_liq",
+              "late_week_ctrl": "none",
+              "late_week_sl_mult": null,
+              "tp_atr_mult": null
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.59,
+            "top_pf": 1.562,
+            "top_net_ret": 0.69,
+            "top_ex_n225": 0.716,
+            "port_sharpe": 3.865,
+            "port_max_dd": -1.7,
+            "monotonic": true,
+            "sim_300k_mean": 302336.0,
+            "sim_300k_worst": 290954.0,
+            "sim_300k_win_wk": 57.1,
+            "sim_300k_1m_mean": 303153.0,
+            "sim_300k_1m_med": 300819.0,
+            "sim_300k_1m_win": 50.0,
+            "sim_300k_1m_dd": -5.52,
+            "score": 3.88,
+            "neighborhood": {
+              "n_neighbors": 4,
+              "n_mono": 4,
+              "nb_mean_1m": 302350.0,
+              "nb_mean_score": 3.779,
+              "robust_score": 3.8446,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              1,
+              2,
+              1
+            ],
+            "name": "L3_sec2_score_x_liq_late_sl14",
+            "params": {
+              "max_per_sector": 2,
+              "rank_mode": "score_x_liq",
+              "late_week_ctrl": "late_sl14",
+              "late_week_sl_mult": 1.4,
+              "tp_atr_mult": null
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.15,
+            "top_pf": 1.527,
+            "top_net_ret": 0.654,
+            "top_ex_n225": 0.68,
+            "port_sharpe": 3.833,
+            "port_max_dd": -1.87,
+            "monotonic": true,
+            "sim_300k_mean": 302360.0,
+            "sim_300k_worst": 291311.0,
+            "sim_300k_win_wk": 57.1,
+            "sim_300k_1m_mean": 303316.0,
+            "sim_300k_1m_med": 300819.0,
+            "sim_300k_1m_win": 50.0,
+            "sim_300k_1m_dd": -5.33,
+            "score": 3.8729,
+            "neighborhood": {
+              "n_neighbors": 5,
+              "n_mono": 5,
+              "nb_mean_1m": 302560.0,
+              "nb_mean_score": 3.782,
+              "robust_score": 3.8411,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              1,
+              2,
+              2
+            ],
+            "name": "L3_sec2_score_x_liq_tp_atr40",
+            "params": {
+              "max_per_sector": 2,
+              "rank_mode": "score_x_liq",
+              "late_week_ctrl": "tp_atr40",
+              "late_week_sl_mult": null,
+              "tp_atr_mult": 4.0
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.74,
+            "top_pf": 1.554,
+            "top_net_ret": 0.678,
+            "top_ex_n225": 0.704,
+            "port_sharpe": 3.749,
+            "port_max_dd": -1.56,
+            "monotonic": true,
+            "sim_300k_mean": 302336.0,
+            "sim_300k_worst": 290954.0,
+            "sim_300k_win_wk": 57.1,
+            "sim_300k_1m_mean": 303153.0,
+            "sim_300k_1m_med": 300819.0,
+            "sim_300k_1m_win": 50.0,
+            "sim_300k_1m_dd": -5.52,
+            "score": 3.8504,
+            "neighborhood": {
+              "n_neighbors": 4,
+              "n_mono": 4,
+              "nb_mean_1m": 302739.0,
+              "nb_mean_score": 3.811,
+              "robust_score": 3.8367,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              1,
+              1,
+              2
+            ],
+            "name": "L3_sec2_score_div_atr_tp_atr40",
+            "params": {
+              "max_per_sector": 2,
+              "rank_mode": "score_div_atr",
+              "late_week_ctrl": "tp_atr40",
+              "late_week_sl_mult": null,
+              "tp_atr_mult": 4.0
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.74,
+            "top_pf": 1.554,
+            "top_net_ret": 0.678,
+            "top_ex_n225": 0.704,
+            "port_sharpe": 4.01,
+            "port_max_dd": -1.49,
+            "monotonic": true,
+            "sim_300k_mean": 302660.0,
+            "sim_300k_worst": 292062.0,
+            "sim_300k_win_wk": 47.6,
+            "sim_300k_1m_mean": 301950.0,
+            "sim_300k_1m_med": 295055.0,
+            "sim_300k_1m_win": 41.7,
+            "sim_300k_1m_dd": -4.91,
+            "score": 3.8661,
+            "neighborhood": {
+              "n_neighbors": 5,
+              "n_mono": 5,
+              "nb_mean_1m": 301629.0,
+              "nb_mean_score": 3.774,
+              "robust_score": 3.8339,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              0,
+              1,
+              2
+            ],
+            "name": "L3_secNone_score_div_atr_tp_atr40",
+            "params": {
+              "max_per_sector": null,
+              "rank_mode": "score_div_atr",
+              "late_week_ctrl": "tp_atr40",
+              "late_week_sl_mult": null,
+              "tp_atr_mult": 4.0
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.74,
+            "top_pf": 1.554,
+            "top_net_ret": 0.678,
+            "top_ex_n225": 0.704,
+            "port_sharpe": 4.01,
+            "port_max_dd": -1.49,
+            "monotonic": true,
+            "sim_300k_mean": 302660.0,
+            "sim_300k_worst": 292062.0,
+            "sim_300k_win_wk": 47.6,
+            "sim_300k_1m_mean": 301950.0,
+            "sim_300k_1m_med": 295055.0,
+            "sim_300k_1m_win": 41.7,
+            "sim_300k_1m_dd": -4.91,
+            "score": 3.8661,
+            "neighborhood": {
+              "n_neighbors": 4,
+              "n_mono": 4,
+              "nb_mean_1m": 301280.0,
+              "nb_mean_score": 3.713,
+              "robust_score": 3.8124,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              2,
+              1,
+              0
+            ],
+            "name": "L3_sec1_score_div_atr_none",
+            "params": {
+              "max_per_sector": 1,
+              "rank_mode": "score_div_atr",
+              "late_week_ctrl": "none",
+              "late_week_sl_mult": null,
+              "tp_atr_mult": null
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.59,
+            "top_pf": 1.562,
+            "top_net_ret": 0.69,
+            "top_ex_n225": 0.716,
+            "port_sharpe": 4.11,
+            "port_max_dd": -1.64,
+            "monotonic": true,
+            "sim_300k_mean": 302540.0,
+            "sim_300k_worst": 292062.0,
+            "sim_300k_win_wk": 52.4,
+            "sim_300k_1m_mean": 301548.0,
+            "sim_300k_1m_med": 295055.0,
+            "sim_300k_1m_win": 41.7,
+            "sim_300k_1m_dd": -4.91,
+            "score": 3.8418,
+            "neighborhood": {
+              "n_neighbors": 4,
+              "n_mono": 4,
+              "nb_mean_1m": 301224.0,
+              "nb_mean_score": 3.7,
+              "robust_score": 3.7923,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              2,
+              1,
+              1
+            ],
+            "name": "L3_sec1_score_div_atr_late_sl14",
+            "params": {
+              "max_per_sector": 1,
+              "rank_mode": "score_div_atr",
+              "late_week_ctrl": "late_sl14",
+              "late_week_sl_mult": 1.4,
+              "tp_atr_mult": null
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.15,
+            "top_pf": 1.527,
+            "top_net_ret": 0.654,
+            "top_ex_n225": 0.68,
+            "port_sharpe": 4.074,
+            "port_max_dd": -1.79,
+            "monotonic": true,
+            "sim_300k_mean": 302539.0,
+            "sim_300k_worst": 292062.0,
+            "sim_300k_win_wk": 52.4,
+            "sim_300k_1m_mean": 301660.0,
+            "sim_300k_1m_med": 295055.0,
+            "sim_300k_1m_win": 41.7,
+            "sim_300k_1m_dd": -4.91,
+            "score": 3.7974,
+            "neighborhood": {
+              "n_neighbors": 5,
+              "n_mono": 5,
+              "nb_mean_1m": 301634.0,
+              "nb_mean_score": 3.753,
+              "robust_score": 3.782,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              2,
+              0,
+              2
+            ],
+            "name": "L3_sec1_score_tp_atr40",
+            "params": {
+              "max_per_sector": 1,
+              "rank_mode": "score",
+              "late_week_ctrl": "tp_atr40",
+              "late_week_sl_mult": null,
+              "tp_atr_mult": 4.0
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.74,
+            "top_pf": 1.554,
+            "top_net_ret": 0.678,
+            "top_ex_n225": 0.704,
+            "port_sharpe": 3.749,
+            "port_max_dd": -1.56,
+            "monotonic": true,
+            "sim_300k_mean": 302576.0,
+            "sim_300k_worst": 291581.0,
+            "sim_300k_win_wk": 57.1,
+            "sim_300k_1m_mean": 301389.0,
+            "sim_300k_1m_med": 295140.0,
+            "sim_300k_1m_win": 33.3,
+            "sim_300k_1m_dd": -4.91,
+            "score": 3.7626,
+            "neighborhood": {
+              "n_neighbors": 3,
+              "n_mono": 3,
+              "nb_mean_1m": 300994.0,
+              "nb_mean_score": 3.708,
+              "robust_score": 3.7434,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              2,
+              2,
+              0
+            ],
+            "name": "L3_sec1_score_x_liq_none",
+            "params": {
+              "max_per_sector": 1,
+              "rank_mode": "score_x_liq",
+              "late_week_ctrl": "none",
+              "late_week_sl_mult": null,
+              "tp_atr_mult": null
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.59,
+            "top_pf": 1.562,
+            "top_net_ret": 0.69,
+            "top_ex_n225": 0.716,
+            "port_sharpe": 3.865,
+            "port_max_dd": -1.7,
+            "monotonic": true,
+            "sim_300k_mean": 301655.0,
+            "sim_300k_worst": 290438.0,
+            "sim_300k_win_wk": 42.9,
+            "sim_300k_1m_mean": 302537.0,
+            "sim_300k_1m_med": 299699.0,
+            "sim_300k_1m_win": 50.0,
+            "sim_300k_1m_dd": -6.1,
+            "score": 3.6852,
+            "neighborhood": {
+              "n_neighbors": 3,
+              "n_mono": 3,
+              "nb_mean_1m": 302467.0,
+              "nb_mean_score": 3.8,
+              "robust_score": 3.7254,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              2,
+              2,
+              2
+            ],
+            "name": "L3_sec1_score_x_liq_tp_atr40",
+            "params": {
+              "max_per_sector": 1,
+              "rank_mode": "score_x_liq",
+              "late_week_ctrl": "tp_atr40",
+              "late_week_sl_mult": null,
+              "tp_atr_mult": 4.0
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.74,
+            "top_pf": 1.554,
+            "top_net_ret": 0.678,
+            "top_ex_n225": 0.704,
+            "port_sharpe": 3.749,
+            "port_max_dd": -1.56,
+            "monotonic": true,
+            "sim_300k_mean": 301655.0,
+            "sim_300k_worst": 290438.0,
+            "sim_300k_win_wk": 42.9,
+            "sim_300k_1m_mean": 302537.0,
+            "sim_300k_1m_med": 299699.0,
+            "sim_300k_1m_win": 50.0,
+            "sim_300k_1m_dd": -6.1,
+            "score": 3.6557,
+            "neighborhood": {
+              "n_neighbors": 3,
+              "n_mono": 3,
+              "nb_mean_1m": 302960.0,
+              "nb_mean_score": 3.85,
+              "robust_score": 3.7235,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              2,
+              2,
+              1
+            ],
+            "name": "L3_sec1_score_x_liq_late_sl14",
+            "params": {
+              "max_per_sector": 1,
+              "rank_mode": "score_x_liq",
+              "late_week_ctrl": "late_sl14",
+              "late_week_sl_mult": 1.4,
+              "tp_atr_mult": null
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.15,
+            "top_pf": 1.527,
+            "top_net_ret": 0.654,
+            "top_ex_n225": 0.68,
+            "port_sharpe": 3.833,
+            "port_max_dd": -1.87,
+            "monotonic": true,
+            "sim_300k_mean": 301679.0,
+            "sim_300k_worst": 290438.0,
+            "sim_300k_win_wk": 42.9,
+            "sim_300k_1m_mean": 302701.0,
+            "sim_300k_1m_med": 299699.0,
+            "sim_300k_1m_win": 50.0,
+            "sim_300k_1m_dd": -5.9,
+            "score": 3.6785,
+            "neighborhood": {
+              "n_neighbors": 4,
+              "n_mono": 4,
+              "nb_mean_1m": 302512.0,
+              "nb_mean_score": 3.753,
+              "robust_score": 3.7045,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              1,
+              1,
+              0
+            ],
+            "name": "L3_sec2_score_div_atr_none",
+            "params": {
+              "max_per_sector": 2,
+              "rank_mode": "score_div_atr",
+              "late_week_ctrl": "none",
+              "late_week_sl_mult": null,
+              "tp_atr_mult": null
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.59,
+            "top_pf": 1.562,
+            "top_net_ret": 0.69,
+            "top_ex_n225": 0.716,
+            "port_sharpe": 4.11,
+            "port_max_dd": -1.64,
+            "monotonic": true,
+            "sim_300k_mean": 301914.0,
+            "sim_300k_worst": 292062.0,
+            "sim_300k_win_wk": 47.6,
+            "sim_300k_1m_mean": 300395.0,
+            "sim_300k_1m_med": 295055.0,
+            "sim_300k_1m_win": 41.7,
+            "sim_300k_1m_dd": -4.91,
+            "score": 3.6774,
+            "neighborhood": {
+              "n_neighbors": 5,
+              "n_mono": 5,
+              "nb_mean_1m": 300711.0,
+              "nb_mean_score": 3.669,
+              "robust_score": 3.6746,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              0,
+              1,
+              0
+            ],
+            "name": "L3_secNone_score_div_atr_none",
+            "params": {
+              "max_per_sector": null,
+              "rank_mode": "score_div_atr",
+              "late_week_ctrl": "none",
+              "late_week_sl_mult": null,
+              "tp_atr_mult": null
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.59,
+            "top_pf": 1.562,
+            "top_net_ret": 0.69,
+            "top_ex_n225": 0.716,
+            "port_sharpe": 4.11,
+            "port_max_dd": -1.64,
+            "monotonic": true,
+            "sim_300k_mean": 301914.0,
+            "sim_300k_worst": 292062.0,
+            "sim_300k_win_wk": 47.6,
+            "sim_300k_1m_mean": 300395.0,
+            "sim_300k_1m_med": 295055.0,
+            "sim_300k_1m_win": 41.7,
+            "sim_300k_1m_dd": -4.91,
+            "score": 3.6774,
+            "neighborhood": {
+              "n_neighbors": 4,
+              "n_mono": 4,
+              "nb_mean_1m": 300502.0,
+              "nb_mean_score": 3.626,
+              "robust_score": 3.6595,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              1,
+              1,
+              1
+            ],
+            "name": "L3_sec2_score_div_atr_late_sl14",
+            "params": {
+              "max_per_sector": 2,
+              "rank_mode": "score_div_atr",
+              "late_week_ctrl": "late_sl14",
+              "late_week_sl_mult": 1.4,
+              "tp_atr_mult": null
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.15,
+            "top_pf": 1.527,
+            "top_net_ret": 0.654,
+            "top_ex_n225": 0.68,
+            "port_sharpe": 4.074,
+            "port_max_dd": -1.79,
+            "monotonic": true,
+            "sim_300k_mean": 301898.0,
+            "sim_300k_worst": 292062.0,
+            "sim_300k_win_wk": 47.6,
+            "sim_300k_1m_mean": 300476.0,
+            "sim_300k_1m_med": 295055.0,
+            "sim_300k_1m_win": 41.7,
+            "sim_300k_1m_dd": -4.91,
+            "score": 3.6287,
+            "neighborhood": {
+              "n_neighbors": 6,
+              "n_mono": 6,
+              "nb_mean_1m": 300982.0,
+              "nb_mean_score": 3.686,
+              "robust_score": 3.6488,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              0,
+              1,
+              1
+            ],
+            "name": "L3_secNone_score_div_atr_late_sl14",
+            "params": {
+              "max_per_sector": null,
+              "rank_mode": "score_div_atr",
+              "late_week_ctrl": "late_sl14",
+              "late_week_sl_mult": 1.4,
+              "tp_atr_mult": null
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.15,
+            "top_pf": 1.527,
+            "top_net_ret": 0.654,
+            "top_ex_n225": 0.68,
+            "port_sharpe": 4.074,
+            "port_max_dd": -1.79,
+            "monotonic": true,
+            "sim_300k_mean": 301898.0,
+            "sim_300k_worst": 292062.0,
+            "sim_300k_win_wk": 47.6,
+            "sim_300k_1m_mean": 300476.0,
+            "sim_300k_1m_med": 295055.0,
+            "sim_300k_1m_win": 41.7,
+            "sim_300k_1m_dd": -4.91,
+            "score": 3.6287,
+            "neighborhood": {
+              "n_neighbors": 5,
+              "n_mono": 5,
+              "nb_mean_1m": 300847.0,
+              "nb_mean_score": 3.664,
+              "robust_score": 3.6411,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              2,
+              0,
+              0
+            ],
+            "name": "L3_sec1_score_none",
+            "params": {
+              "max_per_sector": 1,
+              "rank_mode": "score",
+              "late_week_ctrl": "none",
+              "late_week_sl_mult": null,
+              "tp_atr_mult": null
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.59,
+            "top_pf": 1.562,
+            "top_net_ret": 0.69,
+            "top_ex_n225": 0.716,
+            "port_sharpe": 3.865,
+            "port_max_dd": -1.7,
+            "monotonic": true,
+            "sim_300k_mean": 302056.0,
+            "sim_300k_worst": 291581.0,
+            "sim_300k_win_wk": 57.1,
+            "sim_300k_1m_mean": 300306.0,
+            "sim_300k_1m_med": 295140.0,
+            "sim_300k_1m_win": 33.3,
+            "sim_300k_1m_dd": -4.91,
+            "score": 3.6418,
+            "neighborhood": {
+              "n_neighbors": 3,
+              "n_mono": 3,
+              "nb_mean_1m": 299983.0,
+              "nb_mean_score": 3.586,
+              "robust_score": 3.6224,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              2,
+              0,
+              1
+            ],
+            "name": "L3_sec1_score_late_sl14",
+            "params": {
+              "max_per_sector": 1,
+              "rank_mode": "score",
+              "late_week_ctrl": "late_sl14",
+              "late_week_sl_mult": 1.4,
+              "tp_atr_mult": null
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.15,
+            "top_pf": 1.527,
+            "top_net_ret": 0.654,
+            "top_ex_n225": 0.68,
+            "port_sharpe": 3.833,
+            "port_max_dd": -1.87,
+            "monotonic": true,
+            "sim_300k_mean": 302055.0,
+            "sim_300k_worst": 291581.0,
+            "sim_300k_win_wk": 57.1,
+            "sim_300k_1m_mean": 300418.0,
+            "sim_300k_1m_med": 295140.0,
+            "sim_300k_1m_win": 33.3,
+            "sim_300k_1m_dd": -4.91,
+            "score": 3.598,
+            "neighborhood": {
+              "n_neighbors": 4,
+              "n_mono": 4,
+              "nb_mean_1m": 300363.0,
+              "nb_mean_score": 3.619,
+              "robust_score": 3.6054,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              1,
+              0,
+              2
+            ],
+            "name": "L3_sec2_score_tp_atr40",
+            "params": {
+              "max_per_sector": 2,
+              "rank_mode": "score",
+              "late_week_ctrl": "tp_atr40",
+              "late_week_sl_mult": null,
+              "tp_atr_mult": 4.0
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.74,
+            "top_pf": 1.554,
+            "top_net_ret": 0.678,
+            "top_ex_n225": 0.704,
+            "port_sharpe": 3.749,
+            "port_max_dd": -1.56,
+            "monotonic": true,
+            "sim_300k_mean": 301777.0,
+            "sim_300k_worst": 286783.0,
+            "sim_300k_win_wk": 52.4,
+            "sim_300k_1m_mean": 299539.0,
+            "sim_300k_1m_med": 295140.0,
+            "sim_300k_1m_win": 33.3,
+            "sim_300k_1m_dd": -4.95,
+            "score": 3.5054,
+            "neighborhood": {
+              "n_neighbors": 4,
+              "n_mono": 4,
+              "nb_mean_1m": 300244.0,
+              "nb_mean_score": 3.602,
+              "robust_score": 3.5393,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              0,
+              0,
+              2
+            ],
+            "name": "L3_secNone_score_tp_atr40",
+            "params": {
+              "max_per_sector": null,
+              "rank_mode": "score",
+              "late_week_ctrl": "tp_atr40",
+              "late_week_sl_mult": null,
+              "tp_atr_mult": 4.0
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.74,
+            "top_pf": 1.554,
+            "top_net_ret": 0.678,
+            "top_ex_n225": 0.704,
+            "port_sharpe": 3.749,
+            "port_max_dd": -1.56,
+            "monotonic": true,
+            "sim_300k_mean": 301777.0,
+            "sim_300k_worst": 286783.0,
+            "sim_300k_win_wk": 52.4,
+            "sim_300k_1m_mean": 299539.0,
+            "sim_300k_1m_med": 295140.0,
+            "sim_300k_1m_win": 33.3,
+            "sim_300k_1m_dd": -4.95,
+            "score": 3.5054,
+            "neighborhood": {
+              "n_neighbors": 3,
+              "n_mono": 3,
+              "nb_mean_1m": 299862.0,
+              "nb_mean_score": 3.549,
+              "robust_score": 3.5206,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              1,
+              0,
+              0
+            ],
+            "name": "L3_sec2_score_none",
+            "params": {
+              "max_per_sector": 2,
+              "rank_mode": "score",
+              "late_week_ctrl": "none",
+              "late_week_sl_mult": null,
+              "tp_atr_mult": null
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.59,
+            "top_pf": 1.562,
+            "top_net_ret": 0.69,
+            "top_ex_n225": 0.716,
+            "port_sharpe": 3.865,
+            "port_max_dd": -1.7,
+            "monotonic": true,
+            "sim_300k_mean": 301031.0,
+            "sim_300k_worst": 286783.0,
+            "sim_300k_win_wk": 52.4,
+            "sim_300k_1m_mean": 297984.0,
+            "sim_300k_1m_med": 295140.0,
+            "sim_300k_1m_win": 25.0,
+            "sim_300k_1m_dd": -4.95,
+            "score": 3.319,
+            "neighborhood": {
+              "n_neighbors": 4,
+              "n_mono": 4,
+              "nb_mean_1m": 299195.0,
+              "nb_mean_score": 3.478,
+              "robust_score": 3.3748,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              0,
+              0,
+              0
+            ],
+            "name": "L3_secNone_score_none",
+            "params": {
+              "max_per_sector": null,
+              "rank_mode": "score",
+              "late_week_ctrl": "none",
+              "late_week_sl_mult": null,
+              "tp_atr_mult": null
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.59,
+            "top_pf": 1.562,
+            "top_net_ret": 0.69,
+            "top_ex_n225": 0.716,
+            "port_sharpe": 3.865,
+            "port_max_dd": -1.7,
+            "monotonic": true,
+            "sim_300k_mean": 301031.0,
+            "sim_300k_worst": 286783.0,
+            "sim_300k_win_wk": 52.4,
+            "sim_300k_1m_mean": 297984.0,
+            "sim_300k_1m_med": 295140.0,
+            "sim_300k_1m_win": 25.0,
+            "sim_300k_1m_dd": -4.95,
+            "score": 3.319,
+            "neighborhood": {
+              "n_neighbors": 3,
+              "n_mono": 3,
+              "nb_mean_1m": 298825.0,
+              "nb_mean_score": 3.424,
+              "robust_score": 3.3557,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              1,
+              0,
+              1
+            ],
+            "name": "L3_sec2_score_late_sl14",
+            "params": {
+              "max_per_sector": 2,
+              "rank_mode": "score",
+              "late_week_ctrl": "late_sl14",
+              "late_week_sl_mult": 1.4,
+              "tp_atr_mult": null
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.15,
+            "top_pf": 1.527,
+            "top_net_ret": 0.654,
+            "top_ex_n225": 0.68,
+            "port_sharpe": 3.833,
+            "port_max_dd": -1.87,
+            "monotonic": true,
+            "sim_300k_mean": 301030.0,
+            "sim_300k_worst": 286783.0,
+            "sim_300k_win_wk": 52.4,
+            "sim_300k_1m_mean": 298096.0,
+            "sim_300k_1m_med": 295140.0,
+            "sim_300k_1m_win": 25.0,
+            "sim_300k_1m_dd": -4.95,
+            "score": 3.2751,
+            "neighborhood": {
+              "n_neighbors": 5,
+              "n_mono": 5,
+              "nb_mean_1m": 299303.0,
+              "nb_mean_score": 3.465,
+              "robust_score": 3.3416,
+              "stable_pass": false
+            }
+          },
+          {
+            "grid_coord": [
+              0,
+              0,
+              1
+            ],
+            "name": "L3_secNone_score_late_sl14",
+            "params": {
+              "max_per_sector": null,
+              "rank_mode": "score",
+              "late_week_ctrl": "late_sl14",
+              "late_week_sl_mult": 1.4,
+              "tp_atr_mult": null
+            },
+            "pooled_rank_ic": 0.0974,
+            "mean_fold_ic": 0.0828,
+            "top_n": 675,
+            "top_win_rate": 56.15,
+            "top_pf": 1.527,
+            "top_net_ret": 0.654,
+            "top_ex_n225": 0.68,
+            "port_sharpe": 3.833,
+            "port_max_dd": -1.87,
+            "monotonic": true,
+            "sim_300k_mean": 301030.0,
+            "sim_300k_worst": 286783.0,
+            "sim_300k_win_wk": 52.4,
+            "sim_300k_1m_mean": 298096.0,
+            "sim_300k_1m_med": 295140.0,
+            "sim_300k_1m_win": 25.0,
+            "sim_300k_1m_dd": -4.95,
+            "score": 3.2751,
+            "neighborhood": {
+              "n_neighbors": 4,
+              "n_mono": 4,
+              "nb_mean_1m": 299024.0,
+              "nb_mean_score": 3.432,
+              "robust_score": 3.33,
+              "stable_pass": false
+            }
+          }
+        ]
       }
     ]
   },
@@ -18745,6 +20694,19 @@
       "trade_count": 25,
       "leak_audit": "PASSED (L2 全37特徴量・34,174約定可能バー / weekend_crossings=0 / 3時点Truncation max_diff=0.0 / 25モデル再読込誤差 8.70e-08 / 封印Holdout完全未参照)",
       "sim_300k_mean": 299800.1520111084
+    },
+    {
+      "iteration": 13,
+      "title": "J-Quants 過去2大決算ピーク遡及拡充（2024-10〜2025-02・6-Fold Purged WF）＋ ライブ互換新因果33特徴量 ＋ 平滑線形外挿統合・均等5系統異種アンサンブル（`LGBM_L1 + CatBoost_Huber + XGB_PseudoHuber + LGBM_VolHuber + Huber_RG`）＋ Layer 3 逆ATR優先・ATR上限3.2% ＋ Layer 2 再同期",
+      "date": "2026-12-11",
+      "adopted": true,
+      "status_label": "**ADOPTED（Layer 1: `Iter13_L1_F33_Hetero5Eq_G15_ATR32_InvATRPrio`［5系統×5シード＝計25モデル・均等重み `1/5`・不一致ペナルティ `gamma=0.15`・ライブ互換33特徴量・Layer 3 因果ATR上限 `<=3.2%` & 逆ATR確信度優先順位 `score_div_atr`］を採用・保存。Layer 2: Iter 12 均等5系統25モデルを新 Layer 1 スケールへ完全再同期済み）**",
+      "hypothesis": "J-Quants過去2大決算ピーク34平日追記(6-Fold/23,937件) + ライブ互換新因果33特徴量 + 平滑線形Huber_RG & LGBM_VolHuber統合の均等5系統25モデル(gamma=0.15) + Layer 3 逆ATR優先順位(score_div_atr) & ATR上限3.2% + Layer 2 25モデル再同期。",
+      "win_rate": 61.43187066974596,
+      "pf": 2.2571832606422135,
+      "trade_count": 433,
+      "leak_audit": "PASSED (L1全46特徴量/26,070件 weekend_crossings=0, trunc<=8.88e-16, reload<=1.57e-07; L2再同期 weekend_crossings=0, trunc<=5.55e-16, reload<=7.45e-08; auto_monitor_v2 offline-replay 6/6 PASS)",
+      "sim_300k_mean": 302602.2034287385
     }
   ],
   "tdnet_feed": [
